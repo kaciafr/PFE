@@ -11,15 +11,14 @@ namespace Goblfin.CharactersSystem.Player.Component
         [SerializeField] private Transform releasePoint;
 
         [Header("Throw")]
-        [SerializeField, Min(0f), Tooltip("Vitesse de départ quand on ramasse un objet.")]
+        [SerializeField, Min(0f)]
         private float throwSpeed = 10f;
         [SerializeField, Range(0f, 1f)] private float upwardBias = 0.3f;
 
-        [Header("Puissance (charge)")]
         [SerializeField, Min(0f)] private float minThrowSpeed = 5f;
         [SerializeField, Min(0f)] private float maxThrowSpeed = 15f;
-        [SerializeField, Min(0.1f)] private float chargeTime = 1.5f;
-        [SerializeField, Min(0f), Tooltip("Temps pendant lequel l'objet lâché ne touche pas le joueur (évite qu'il le pousse en l'air).")]
+        [SerializeField, Min(0.1f)] private float chargeTime = 8f;
+        [SerializeField, Min(0f)]
         private float ignorePlayerTime = 0.3f;
 
 
@@ -130,8 +129,19 @@ namespace Goblfin.CharactersSystem.Player.Component
 
         public void ChargePower(float deltaTime)
         {
-            float speedPerSecond =  (currentMaxSpeed - minThrowSpeed) / chargeTime;
-            currentSpeed = Mathf.MoveTowards(currentSpeed,currentMaxSpeed, speedPerSecond * deltaTime);
+            float range = currentMaxSpeed - minThrowSpeed;
+
+            if (range <= 0f)
+            {
+                currentSpeed = currentMaxSpeed;
+                return;
+            }
+
+            float speedPerSecond = range / chargeTime;
+            currentSpeed += speedPerSecond * deltaTime;
+
+            if (currentSpeed > currentMaxSpeed)
+                currentSpeed = minThrowSpeed + (currentSpeed - minThrowSpeed) % range;
         }
 
         public void ResetPower()
