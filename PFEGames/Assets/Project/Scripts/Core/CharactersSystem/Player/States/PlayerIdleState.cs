@@ -20,13 +20,13 @@ namespace Goblfin.CharactersSystem.Player.States
                 ctx.SwitchState(ctx.FallState);
                 return;
             }
-            if (ctx.Player.Input.GrabHeld && ctx.Player.CanGrab)
+            if (ctx.Player.Input.GrabPressed && PlayerGrabState.CanEnterAgain && ctx.Player.CanGrab)
             {
                 ctx.SwitchState(ctx.GrabState);
                 return;
             }
 
-            if (ctx.Player.Input.GrabHeld && ctx.Player.CanGrabRagdoll)
+            if (ctx.Player.Input.GrabPressed && PlayerGrabState.CanEnterAgain && ctx.Player.CanGrabRagdoll)
             {
                 ctx.SwitchState(ctx.GrabRagdollState);
                 return;

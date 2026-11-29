@@ -13,6 +13,7 @@ namespace Goblfin.CharactersSystem.Player.States
         private float throwTimer;
         private float holdTimer;
         private bool pickupRelease;
+        private bool keepHeld; 
         private const float MinHoldTime = 0.2f;
 
         public override void Enter(PlayerStateMachine ctx)
@@ -21,6 +22,7 @@ namespace Goblfin.CharactersSystem.Player.States
             isThrowing = false;
             throwTimer = 0f;
             holdTimer = 0f;
+            keepHeld = false;
             pickupRelease = player.Input.InteractHeld;
             player.SetAiming(false);
 
@@ -28,7 +30,7 @@ namespace Goblfin.CharactersSystem.Player.States
                 player.AnimEvents.ThrowRelease += OnThrowRelease;
 
             isMoving = HasMoveInput(ctx);
-            player.Animator.Play(isMoving ? AnimIds.HoldWalk : AnimIds.Hold , 0.2f);
+            player.Animator.Play(isMoving ? AnimIds.Move : AnimIds.Hold, 0.2f);
         }
 
         public override void Tick(PlayerStateMachine ctx)
@@ -42,6 +44,20 @@ namespace Goblfin.CharactersSystem.Player.States
             if (!player.IsHolding)
             {
                 ctx.SwitchState(ctx.IdleState);
+                return;
+            }
+
+            if (player.Input.CrouchPressed && player.CanStand)
+            {
+                keepHeld = true;
+                ctx.SwitchState(ctx.CrouchState);
+                return;
+            }
+
+            if (player.WantsJump)
+            {
+                keepHeld = true;
+                ctx.SwitchState(ctx.JumpState);
                 return;
             }
 
@@ -61,7 +77,7 @@ namespace Goblfin.CharactersSystem.Player.States
                 {
                     isThrowing = true;
                     throwTimer = 0f;
-                    player.Animator.Play(AnimIds.Throw , 0.05f);
+                    player.Animator.Play(AnimIds.Throw, 0.05f);
                     return;
                 }
 
@@ -81,7 +97,7 @@ namespace Goblfin.CharactersSystem.Player.States
             if (moving != isMoving)
             {
                 isMoving = moving;
-                player.Animator.Play(isMoving ? AnimIds.HoldWalk : AnimIds.Hold , 0.2f);
+                player.Animator.Play(isMoving ? AnimIds.HoldWalk : AnimIds.Hold, 0.2f);
             }
         }
 
@@ -98,9 +114,7 @@ namespace Goblfin.CharactersSystem.Player.States
             if (throwTimer < player.Settings.Throw.ThrowDuration) return;
 
             if (player.IsHolding)
-            {
                 player.Throw();
-            }
 
             ctx.SwitchState(HasMoveInput(ctx) ? ctx.MoveState : ctx.IdleState);
         }
@@ -121,8 +135,10 @@ namespace Goblfin.CharactersSystem.Player.States
             if (player.AnimEvents != null)
                 player.AnimEvents.ThrowRelease -= OnThrowRelease;
 
-            if (player.IsHolding)
+            if (player.IsHolding && !keepHeld)
                 player.DropObject();
+
+            keepHeld = false;
         }
     }
 }

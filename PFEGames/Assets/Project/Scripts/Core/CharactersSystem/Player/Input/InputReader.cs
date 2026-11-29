@@ -58,7 +58,11 @@ namespace Goblfin.CharactersSystem.Player.Input
         public bool InteractHeld => _playerInput != null && _playerInput.Player.Interact.IsPressed();
         
         public bool InteractReleased => _playerInput != null && _playerInput.Player.Interact.WasReleasedThisFrame();
-
+        
+        public bool GrabPressed => _playerInput != null && _playerInput.Player.Grab.IsPressed();
+        
+        
+        
         public float AimScroll => _playerInput != null ? _playerInput.Player.Aim.ReadValue<float>() : 0f;
 
         private PlayerAction _playerInput;

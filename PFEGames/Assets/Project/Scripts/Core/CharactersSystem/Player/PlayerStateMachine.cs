@@ -75,6 +75,10 @@ namespace Goblfin.CharactersSystem.Player
 
         public void SwitchState(PlayerState nextState)
         {
+            if (Player.IsHolding &&
+                (nextState == IdleState || nextState == MoveState || nextState == SprintState))
+                nextState = ThrowState;
+
             if (nextState == null || nextState == Current) return;
 
             Current?.Exit(this);

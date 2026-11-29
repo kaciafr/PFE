@@ -17,7 +17,6 @@ namespace Goblfin.CharactersSystem.Player.States
 
         public override void Tick(PlayerStateMachine ctx)
         {
-
             if (IsFalling(ctx))
             {
                 ctx.SwitchState(ctx.FallState);
@@ -25,7 +24,7 @@ namespace Goblfin.CharactersSystem.Player.States
             }
             ctx.Player.Animator.SetMoveSpeed(ctx.Player.HorizontalSpeed / ctx.Player.Settings.Crouch.Speed);
 
-            if (WantsToClimb(ctx))
+            if (!ctx.Player.IsHolding && WantsToClimb(ctx))
             {
                 ctx.SwitchState(ctx.ClimbState);
                 return;
@@ -33,7 +32,10 @@ namespace Goblfin.CharactersSystem.Player.States
 
             if (ctx.Player.Input.CrouchPressed && ctx.Player.CanStand)
             {
-                ctx.SwitchState(HasMoveInput(ctx) ? ctx.MoveState : ctx.IdleState);
+                if (ctx.Player.IsHolding)
+                    ctx.SwitchState(ctx.ThrowState); 
+                else
+                    ctx.SwitchState(HasMoveInput(ctx) ? ctx.MoveState : ctx.IdleState);
                 return;
             }
 
@@ -63,9 +65,6 @@ namespace Goblfin.CharactersSystem.Player.States
                 return;
             }
 
-            // Pas de sol devant : on essaie de glisser le long du bord.
-            // On découpe la direction selon les axes de la CAMÉRA (gauche/droite et avant/arrière),
-            // pas selon les axes X/Z du monde, sinon en vue de profondeur il part sur le côté.
             Vector2 input = ctx.Player.MoveInput;
             Vector3 dirSide = ctx.Player.Motor.GetMoveDirection(new Vector2(input.x, 0f));
             Vector3 dirDepth = ctx.Player.Motor.GetMoveDirection(new Vector2(0f, input.y));
@@ -82,7 +81,5 @@ namespace Goblfin.CharactersSystem.Player.States
         {
             ctx.Player.UnCrouch();
         }
-        
-
     }
 }

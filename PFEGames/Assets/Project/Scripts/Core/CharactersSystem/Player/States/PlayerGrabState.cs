@@ -7,10 +7,16 @@ namespace Goblfin.CharactersSystem.Player.States
     {
         private const float MoveThreshold = 0.1f;
         private const float PullThreshold = -0.1f;
+        private const float RegrabDelay = 0.3f;
+
+        public static float LastExitTime = -10f;
+        public static bool CanEnterAgain => Time.time - LastExitTime > RegrabDelay;
+
         private float pushOrPull;
-        private Vector3 moveDir;    
+        private Vector3 moveDir;
         private bool isPulling;
         private bool tooHeavy;
+        private bool prevGrabPressed;
 
         public override void Enter(PlayerStateMachine ctx)
         {
@@ -18,20 +24,26 @@ namespace Goblfin.CharactersSystem.Player.States
             moveDir = Vector3.zero;
             isPulling = false;
 
+            prevGrabPressed = ctx.Player.Input.GrabPressed;
+
             Rigidbody crate = ctx.Player.Sensor.CrateInFront;
             tooHeavy = crate != null && crate.mass > ctx.Player.Settings.Grab.MaxGrabMass;
 
             ctx.Player.Grab();
 
-            ctx.Player.Animator.Play(AnimIds.Grab , 0.15f);
+            ctx.Player.Animator.Play(AnimIds.Grab, 0.15f);
             ctx.Player.Animator.SetGrabSpeed(0f);
         }
 
         public override void Tick(PlayerStateMachine ctx)
         {
-            if (!ctx.Player.Input.GrabHeld)
+            bool grabNow = ctx.Player.Input.GrabPressed;
+            bool grabEdge = grabNow && !prevGrabPressed;
+            prevGrabPressed = grabNow;
+
+            if (grabEdge)
             {
-                ctx.SwitchState(ctx.IdleState);
+                ctx.SwitchState(HasMoveInput(ctx) ? ctx.MoveState : ctx.IdleState);
                 return;
             }
 
@@ -52,7 +64,7 @@ namespace Goblfin.CharactersSystem.Player.States
             if (pulling != isPulling)
             {
                 isPulling = pulling;
-                ctx.Player.Animator.Play(isPulling ? AnimIds.Pull : AnimIds.Grab ,0.15f );
+                ctx.Player.Animator.Play(isPulling ? AnimIds.Pull : AnimIds.Grab, 0.15f);
             }
 
             float animSpeed = tooHeavy
@@ -74,6 +86,8 @@ namespace Goblfin.CharactersSystem.Player.States
 
         public override void Exit(PlayerStateMachine ctx)
         {
+            LastExitTime = Time.time;
+
             ctx.Player.UnGrab();
             ctx.Player.Animator.SetGrabSpeed(0f);
         }

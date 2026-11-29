@@ -16,7 +16,8 @@ namespace Goblfin.CharactersSystem.Player.States
 
             ctx.Player.ConsumeJump();
 
-            airSpeed = ctx.Player.Input.SprintHeld
+            bool sprint = ctx.Player.Input.SprintHeld && !ctx.Player.IsHolding;
+            airSpeed = sprint
                 ? ctx.Player.Settings.Movement.SprintSpeed
                 : ctx.Player.Settings.Movement.WalkSpeed;
 
@@ -30,7 +31,7 @@ namespace Goblfin.CharactersSystem.Player.States
 
         public override void Tick(PlayerStateMachine ctx)
         {
-            if (WantsToClimb(ctx))
+            if (!ctx.Player.IsHolding && WantsToClimb(ctx))
             {
                 ctx.SwitchState(ctx.ClimbState);
                 return;
@@ -51,7 +52,6 @@ namespace Goblfin.CharactersSystem.Player.States
 
         public override void Exit(PlayerStateMachine ctx)
         {
-
         }
     }
 }

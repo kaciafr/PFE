@@ -354,5 +354,7 @@ namespace Goblfin.Player
         {
             Die();
         }
+        
+        
     }
 }
