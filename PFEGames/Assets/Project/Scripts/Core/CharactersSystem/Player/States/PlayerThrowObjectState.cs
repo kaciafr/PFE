@@ -77,7 +77,7 @@ namespace Goblfin.CharactersSystem.Player.States
                 {
                     isThrowing = true;
                     throwTimer = 0f;
-                    player.Animator.Play(AnimIds.Throw, 0.05f);
+                    player.Animator.Play(player.IsHoldingCorpse ? AnimIds.ThrowIn : AnimIds.Throw, 0.05f);
                     return;
                 }
 

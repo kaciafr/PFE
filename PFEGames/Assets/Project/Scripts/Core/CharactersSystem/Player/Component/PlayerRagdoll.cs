@@ -30,6 +30,7 @@ namespace Goblfin.CharactersSystem.Player.Component
         private readonly Queue<PlayerCorpse> corpses = new();
 
         private Animator animator;
+        private bool isDead;
         private float deathPush;
         private Rigidbody playerBody;
         private Collider playerCollider;
@@ -136,6 +137,7 @@ namespace Goblfin.CharactersSystem.Player.Component
 
         private void BecomeRagdoll()
         {
+            isDead = true;
             Vector3 velocity = playerBody.linearVelocity - animator.transform.forward * deathPush;
             velocity = Vector3.ClampMagnitude(velocity, maxDeathVelocity);
 
@@ -207,6 +209,9 @@ namespace Goblfin.CharactersSystem.Player.Component
 
         public void Revive()
         {
+            if (!isDead) return;
+            isDead = false;
+
             LeaveCorpse();
 
             SetBonesPhysics(false);

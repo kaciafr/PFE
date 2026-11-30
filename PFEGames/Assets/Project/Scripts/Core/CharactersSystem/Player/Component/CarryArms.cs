@@ -117,9 +117,16 @@ namespace Goblfin.CharactersSystem.Player.Component
         private static Quaternion HandFrame(Animator animator, bool isRight)
         {
             Transform hand = animator.GetBoneTransform(isRight ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand);
-            Vector3 middle = animator.GetBoneTransform(isRight ? HumanBodyBones.RightMiddleProximal : HumanBodyBones.LeftMiddleProximal).position;
-            Vector3 index = animator.GetBoneTransform(isRight ? HumanBodyBones.RightIndexProximal : HumanBodyBones.LeftIndexProximal).position;
-            Vector3 pinky = animator.GetBoneTransform(isRight ? HumanBodyBones.RightLittleProximal : HumanBodyBones.LeftLittleProximal).position;
+            Transform middleBone = animator.GetBoneTransform(isRight ? HumanBodyBones.RightMiddleProximal : HumanBodyBones.LeftMiddleProximal);
+            Transform indexBone = animator.GetBoneTransform(isRight ? HumanBodyBones.RightIndexProximal : HumanBodyBones.LeftIndexProximal);
+            Transform pinkyBone = animator.GetBoneTransform(isRight ? HumanBodyBones.RightLittleProximal : HumanBodyBones.LeftLittleProximal);
+
+            if (middleBone == null || indexBone == null || pinkyBone == null)
+                return Quaternion.LookRotation(hand.GetChild(0).localPosition, Vector3.forward);
+
+            Vector3 middle = middleBone.position;
+            Vector3 index = indexBone.position;
+            Vector3 pinky = pinkyBone.position;
 
             Vector3 fingers = hand.InverseTransformDirection(middle - hand.position);
             Vector3 across = hand.InverseTransformDirection(index - pinky);

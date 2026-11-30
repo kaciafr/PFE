@@ -1372,8 +1372,8 @@
     "m_ObjectId": "cd7f0287d21d4dd48895a29d1c83a84b",
     "m_DecalData": {
         "affectsAlbedo": true,
-        "affectsNormalBlend": true,
-        "affectsNormal": true,
+        "affectsNormalBlend": false,
+        "affectsNormal": false,
         "affectsMAOS": false,
         "affectsEmission": true,
         "drawOrder": 0,
