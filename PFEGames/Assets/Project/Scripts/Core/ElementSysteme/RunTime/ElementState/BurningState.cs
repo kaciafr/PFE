@@ -9,10 +9,9 @@ namespace Goblfin
 		public void Enter(ElementSimulation element)
 		{
 			Debug.Log("Entering BurningState");
-			element.burn.Play();
+			
 			currentHealth = element.GetInfo<Health>();
-			currentHealth.SetDeathVisual(DeathVisual.Burned);
-			ProblemRegistry.RegisterProblem(element, TypeOfProblem.Burn);
+			element.vfxManager.VfxState(VFXManager.States.fire);
 		}
 
 		public void Update(ElementSimulation element)
@@ -21,15 +20,12 @@ namespace Goblfin
 			element.FirePropagation();
 			if (element.Heat <= 0.1f)
 			{
-				ProblemRegistry.UnregisterProblem(element,TypeOfProblem.Burn);
 				element.ChangeState(new NormalState());
 			}
 		}
 
 		public void Exit(ElementSimulation element)
 		{
-			ProblemRegistry.UnregisterProblem(element,TypeOfProblem.Burn);
-			element.burn.Stop();
 		}
 	}
 }

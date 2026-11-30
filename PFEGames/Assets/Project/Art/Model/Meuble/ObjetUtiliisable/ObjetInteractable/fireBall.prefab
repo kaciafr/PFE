@@ -33990,7 +33990,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: b30657156de84135aa3f775b66bb5433
   m_Mesh: {fileID: 4300000, guid: c76e65ee4c6a0f04da168bf27c72e67d, type: 2}
-  m_VersionIndex: 863
+  m_VersionIndex: 865
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -34210,7 +34210,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64d153aec9694951a274f4401333ae2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Core::Goblfin.FireSource
-  heatPerSecond: 10
+  heatPerSecond: 21.22
 --- !u!4 &2814878824803270698 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2359539893049856189, guid: e2650e469ef7d9948918dbc0473929f9, type: 3}

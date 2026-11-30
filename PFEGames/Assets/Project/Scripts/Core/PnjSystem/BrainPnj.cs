@@ -33,6 +33,7 @@ namespace Goblfin.PnjSystem
 		#endregion
 		#region Configuration
 
+		private float targetSpeed;
 		private void Awake()
 		{
 			Agent = GetComponent<NavMeshAgent>();
@@ -58,6 +59,7 @@ namespace Goblfin.PnjSystem
 			Vision = GetAptitude<VisionCone>();
 			KillZone = GetAptitude<KillZone>();
 			KillZone.enabled =  false;
+			
 			//Patience = GetAptitude<PnjPatience>();
 			if (Vision == null)
 			{
@@ -149,13 +151,20 @@ namespace Goblfin.PnjSystem
 				}
 			}
 			PnjStates.UpdateState(this);
+			UpdateSpeed();
 		}
 		private void FixedUpdate()
 		{
-			if (findProblem == null || !CanEnter(StatePriority.Resolve)) return;
-
-			if (findProblem.TryFindProblem(out ElementSimulation element, out TypeOfProblem type) && !Communication.SomeoneIsIn(this))
+			if (findProblem != null
+			    && CanEnter(StatePriority.Resolve)  
+			    && Communication.IsFree
+			    && findProblem.TryFindProblem(out ElementSimulation element, out TypeOfProblem type)
+			    && Communication.TryTake(this))
+			{
 				RequestState(new FindAResolveState(element, type));
+			}
+			
+			
 			if (CanEnter(StatePriority.Following) && TryFindChasingFriend(out BrainPnj friend))
 				RequestState(new FollowFriend(friend));
 			
@@ -166,6 +175,7 @@ namespace Goblfin.PnjSystem
 		{
 			PnjStates?.ExitState(this);
 			PnjStates = state;
+			targetSpeed = state.AgentSpeed;    
 			PnjStates?.EnterState(this);
 			OnStatesChanged?.Invoke(PnjStates);
 		}
@@ -239,6 +249,19 @@ namespace Goblfin.PnjSystem
 				}
 			}
 			return false;
+		}
+		private void UpdateSpeed()
+		{
+			if (!Agent.enabled) return;
+
+			float rate = targetSpeed > Agent.speed ? 3 : 8;
+			Agent.speed = Mathf.MoveTowards(Agent.speed, targetSpeed, rate * Time.deltaTime);
+		}
+		
+		public void SetSpeedImmediate(float speed)
+		{
+			targetSpeed = speed;
+			Agent.speed = speed;
 		}
 		#endregion
 	}

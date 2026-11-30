@@ -28,7 +28,6 @@ namespace Goblfin.PnjSystem
           grabThings = brain.GetAptitude<GrabThings>();
           resolveProblem = brain.GetAptitude<ResolveProblem>();
 
-          brain.Agent.speed = AgentSpeed;
           brain.Agent.isStopped = false;
           brain.Agent.SetDestination(resolutionSource.transform.position);
           phase = Phase.GoToSource;
@@ -37,8 +36,8 @@ namespace Goblfin.PnjSystem
 
        public void UpdateState(BrainPnj brain)
        {
-          if (grabThings == null || resolveProblem == null || elementSim == null || resolutionSource == null
-              || elementSim.CurrentState is not BurningState)
+          if (resolveProblem == null || elementSim == null || resolutionSource == null
+              || !elementSim.IsOnFire)
           {
              brain.PnjGoTo(new PatrolState(brain));
              return;

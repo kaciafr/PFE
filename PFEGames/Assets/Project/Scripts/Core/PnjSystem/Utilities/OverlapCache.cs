@@ -17,13 +17,11 @@ namespace Goblfin.PnjSystem
             var marker = gameObject.AddComponent<OverlapCacheMarker>();
             marker.Setup(Unregister);
             
-            Debug.Log($"Registering  {marker.gameObject.name} for {typeof(T).Name} overlaps detection");
             return cache.TryAdd(gameObject, result);
         }
 
         private static bool Unregister(GameObject gameObject)
         {
-            Debug.Log($"Unregistering  {gameObject.name} for {typeof(T).Name} overlaps detection");
             return Unregister(gameObject, out _);
         }
 

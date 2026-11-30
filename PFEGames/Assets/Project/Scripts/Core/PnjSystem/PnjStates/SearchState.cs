@@ -29,7 +29,6 @@ namespace Goblfin.PnjSystem
           currentSearchIndex = 0;
           isWaiting = false;
           
-          guard.Agent.speed = AgentSpeed;
           searchPointCount += 1;
           searchPoints = GameMetrix.SearchPointsGenerated(lastTargetPos, GameMetrix.SearchRadius, searchPointCount);
 

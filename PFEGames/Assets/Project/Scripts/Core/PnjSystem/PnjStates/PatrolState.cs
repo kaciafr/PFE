@@ -20,7 +20,6 @@ namespace Goblfin.PnjSystem
 		{
 			
 			Debug.Log("PatrolState");
-			brainPnj.Agent.speed = AgentSpeed;
 			GoToCurrentPoint();
 		}
 

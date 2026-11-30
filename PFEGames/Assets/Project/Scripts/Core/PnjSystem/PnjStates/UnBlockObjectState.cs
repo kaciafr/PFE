@@ -15,7 +15,6 @@ namespace Goblfin.PnjSystem
         public void EnterState(BrainPnj brainPnj)
         {
             Communication.SomeoneIsIn(brainPnj);
-            brainPnj.Agent.speed = AgentSpeed;
             brainPnj.transform.LookAt(objectblock.transform);
         }
         

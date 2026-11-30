@@ -3,73 +3,74 @@ using UnityEngine;
 
 namespace Goblfin.PnjSystem
 {
-	public class ProblemAttraction : PnjAptitude
-	{
-		[SerializeField] private float scanInterval = 0.25f;
-		[SerializeField] private TypeOfProblem[] handledTypes = { TypeOfProblem.Burn, TypeOfProblem.Broke };
-		[SerializeField] private TypeOfResolution[] handledResolutions = { TypeOfResolution.Reparation, TypeOfResolution.Water, TypeOfResolution.None  };
+   public class ProblemAttraction : PnjAptitude
+   {
+      [SerializeField] private float scanInterval = 0.25f;
+      [SerializeField] private TypeOfProblem[] handledTypes = { TypeOfProblem.Burn, TypeOfProblem.Broke };
 
-		private float nextScan;
-		private VisionCone visionCone;
+      private float nextProblemScan;
+      private float nextResolutionScan;
+      private VisionCone visionCone;
 
-		private void Awake() => visionCone = GetComponent<VisionCone>();
+      private void Awake() => visionCone = GetComponent<VisionCone>();
 
-		public bool TryFindProblem(out ElementSimulation target, out TypeOfProblem type)
-		{
-			target = null;
-			type = default;
+      public bool TryFindProblem(out ElementSimulation target, out TypeOfProblem type)
+      {
+         target = null;
+         type = default;
 
-			if (Time.time < nextScan) return false;
-			nextScan = Time.time + scanInterval;
+         if (Time.time < nextProblemScan) return false;
+         nextProblemScan = Time.time + scanInterval;
 
-			float bestSqr = float.MaxValue;
+         float bestSqr = float.MaxValue;
 
-			foreach (TypeOfProblem problem in handledTypes)
-			{
-				foreach (ElementSimulation sim in ProblemRegistry.GetProblems(problem))
-				{
-					Vector3 pos = sim.transform.position;
-					float sqr = (pos - transform.position).sqrMagnitude;
-					if (sqr >= bestSqr) continue;
+         foreach (TypeOfProblem problem in handledTypes)
+         {
+            foreach (ElementSimulation sim in ProblemRegistry.GetProblems(problem))
+            {
+               if (sim == null || !sim.gameObject.activeInHierarchy) continue; 
 
-					if (visionCone.CanSeePoint(pos, sim.Root.transform))
-					{
-						target = sim;
-						type = problem;
-						bestSqr = sqr;
-					}
-				}
-			}
-			return target != null;
-		}
+               float sqr = (sim.transform.position - transform.position).sqrMagnitude;
+               if (sqr >= bestSqr) continue;
 
-		public bool TryFindResolution( out ResolutionSource target, out TypeOfResolution type)
-		{
-			target = null;
-			type = default;
+               if (visionCone.CanSeePoint(AimPoint(sim), sim.Root.transform))
+               {
+                  target = sim;
+                  type = problem;
+                  bestSqr = sqr;
+               }
+            }
+         }
 
-			if (Time.time < nextScan) return false;
-			nextScan = Time.time + scanInterval;
+         return target != null;
+      }
+      public bool TryFindResolution(TypeOfResolution wanted, out ResolutionSource target)
+      {
+         target = null;
 
-			float bestSqr = float.MaxValue;
+         if (Time.time < nextResolutionScan) return false;
+         nextResolutionScan = Time.time + scanInterval;
 
-			foreach (TypeOfResolution problem in handledResolutions)
-			{
-				foreach (ResolutionSource resolutionSource in ResolveRegistry.GetResolve(problem))
-				{
-					Vector3 pos = resolutionSource.transform.position;
-					float sqr = (pos - transform.position).sqrMagnitude;
-					if (sqr >= bestSqr) continue;
+         float bestSqr = float.MaxValue;
 
-					if (visionCone.CanSeePoint(pos, resolutionSource.transform))
-					{
-						target = resolutionSource;
-						type = problem;
-						bestSqr = sqr;
-					}
-				}
-			}
-			return target != null;
-		}
-	}
+         foreach (ResolutionSource source in ResolveRegistry.GetResolve(wanted))
+         {
+            if (source == null || !source.gameObject.activeInHierarchy) continue;
+
+            float sqr = (source.transform.position - transform.position).sqrMagnitude;
+            if (sqr >= bestSqr) continue;
+
+            if (visionCone.CanSeePoint(source.transform.position + Vector3.up * 0.5f, source.transform))
+            {
+               target = source;
+               bestSqr = sqr;
+            }
+         }
+
+         return target != null;
+      }
+
+      private static Vector3 AimPoint(ElementSimulation sim) =>
+         sim.Collider != null ? sim.Collider.bounds.center : sim.transform.position + Vector3.up * 0.5f;
+   }
 }

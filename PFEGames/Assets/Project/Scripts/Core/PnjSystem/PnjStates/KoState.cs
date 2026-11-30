@@ -15,7 +15,6 @@ namespace Goblfin.PnjSystem
 			brainPnj.Agent.enabled = false; 
 			brainPnj.SetRagdollPhysics(true);
 			wakeUpTime = 0;
-			brainPnj.Agent.speed = AgentSpeed;
 		}
 
 		public void UpdateState(BrainPnj brainPnj)

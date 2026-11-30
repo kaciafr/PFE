@@ -17,7 +17,6 @@ namespace Goblfin.PnjSystem
 		public void EnterState(BrainPnj brainPnj)
 		{
 			Debug.Log("Broke state entered");
-			brainPnj.Agent.speed = AgentSpeed;
 			brainPnj.Animator.SetBool("ResolveAction", isResolving);
 			brainPnj.Agent.SetDestination(problem.transform.position);
 			resolveAptitude = brainPnj.GetAptitude<ResolveProblem>();

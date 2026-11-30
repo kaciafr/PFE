@@ -18,11 +18,10 @@ namespace Goblfin
 
 		public static void RegisterProblem(ElementSimulation simulation, TypeOfProblem type)
 		{
-			if(!problems.TryGetValue(type, out var result))
-				{
-					problems[type] = result = new HashSet<ElementSimulation>();
-					result.Add(simulation);
-				}
+			if (!problems.TryGetValue(type, out var set))
+				problems[type] = set = new HashSet<ElementSimulation>();
+
+			set.Add(simulation);
 		}
 
 		public static void UnregisterProblem(ElementSimulation simulation, TypeOfProblem type)
