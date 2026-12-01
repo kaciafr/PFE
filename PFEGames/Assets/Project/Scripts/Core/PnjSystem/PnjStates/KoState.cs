@@ -3,32 +3,57 @@ using UnityEngine;
 
 namespace Goblfin.PnjSystem
 {
-	public class KoState : IPnjStates
-	{
-		public StatePriority Priority => StatePriority.Ko;
-		public float AgentSpeed => 0;
-		private float wakeUpTime;
-		private float maxWakeUpTime = GameMetrix.WakeUpTime;
-		public void EnterState(BrainPnj brainPnj)
-		{
-			
-			brainPnj.Agent.enabled = false; 
-			brainPnj.SetRagdollPhysics(true);
-			wakeUpTime = 0;
-		}
+    public class KoState : IPnjStates
+    {
+        private static readonly int WakeUpHash = Animator.StringToHash("WakeUp");
+        private const float WakeUpTimeout = 5f; // Sécurité anti-blocage si la transition est absente
 
-		public void UpdateState(BrainPnj brainPnj)
-		{
-			wakeUpTime += Time.deltaTime;
-			if (wakeUpTime > maxWakeUpTime)
-			{
-				brainPnj.PnjGoTo(new SearchState( brainPnj,brainPnj.transform.position));
-			}
-		}
+        public StatePriority Priority => StatePriority.Ko;
+        public float AgentSpeed => 0;
 
-		public void ExitState(BrainPnj brainPnj)
-		{
-			brainPnj.WakeUp(brainPnj.Animator);
-		}
-	}
+        private float wakeUpTime;
+        private float maxWakeUpTime = GameMetrix.WakeUpTime;
+        private bool isWakingUp;
+        private readonly AnimWait anim = new AnimWait();
+
+        public void EnterState(BrainPnj brainPnj)
+        {
+            brainPnj.Agent.enabled = false;
+            brainPnj.Animator.SetTrigger("KO");
+            wakeUpTime = 0f;
+            isWakingUp = false;
+        }
+
+        public void UpdateState(BrainPnj brainPnj)
+        {
+            if (!isWakingUp)
+            {
+                wakeUpTime += Time.deltaTime;
+                if (wakeUpTime > maxWakeUpTime)
+                {
+                    isWakingUp = true;
+                    anim.Begin(brainPnj.Animator, WakeUpHash, WakeUpTimeout);
+                }
+                return;
+            }
+
+            // Tant que l'animation WakeUp n'est pas finie, on reste dans KoState
+            if (!anim.Tick(Time.deltaTime))
+                return;
+
+            isWakingUp = false;
+            brainPnj.PnjGoTo(new SearchState(brainPnj, brainPnj.transform.position));
+        }
+
+        public void ExitState(BrainPnj brainPnj)
+        {
+            if (isWakingUp && brainPnj.Animator != null)
+            {
+                anim.Cancel(WakeUpHash);
+                isWakingUp = false;
+            }
+
+            brainPnj.Agent.enabled = true;
+        }
+    }
 }
