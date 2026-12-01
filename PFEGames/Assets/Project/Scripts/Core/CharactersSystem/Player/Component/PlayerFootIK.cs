@@ -20,7 +20,9 @@ namespace Goblfin
         private void OnAnimatorIK(int layerIndex)
         {
             float weight;
-            if (!playerManager.IsGrounded || playerManager.IsClimbing)
+            if (!playerManager.IsGrounded || playerManager.IsClimbing
+                || playerManager.IsInState(playerManager.StateMachine.JumpState)
+                || transform.localScale != Vector3.one)
                 weight = 0;
             else
                 weight = 1f - Mathf.Clamp01(playerManager.HorizontalSpeed / playerManager.Settings.Movement.WalkSpeed);

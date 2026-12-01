@@ -68,7 +68,8 @@ namespace Goblfin.CharactersSystem.Player.Component
                 body.maxAngularVelocity = 7f;
                 body.solverIterations = 20;
                 body.solverVelocityIterations = 10;
-                body.sleepThreshold = 0.005f;            }
+                body.sleepThreshold = 0.005f;
+            }
 
             if (ignoreSelfCollisions)
                 IgnoreSelfCollisions();
@@ -200,7 +201,8 @@ namespace Goblfin.CharactersSystem.Player.Component
             if (corpses.Count >= maxCorpses)
                 PrefabPool.Release(corpses.Dequeue().gameObject);
 
-            GameObject corpseObject = PrefabPool.Get(corpsePrefab.gameObject, animator.transform.position, animator.transform.rotation);
+            Transform playerRoot = animator.transform.parent;
+            GameObject corpseObject = PrefabPool.Get(corpsePrefab.gameObject, playerRoot.position, playerRoot.rotation);
             PlayerCorpse corpse = corpseObject.GetComponent<PlayerCorpse>();
             corpse.CopyPose(animator.transform);
             corpse.IgnoreCollisionWith(playerCollider);
