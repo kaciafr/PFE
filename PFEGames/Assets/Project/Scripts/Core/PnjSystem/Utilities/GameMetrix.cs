@@ -9,7 +9,7 @@ namespace Goblfin.PnjSystem
 
 		[Header("GardeSettings")]
 		public static float GuardPatrolSpeed { get; private set; } = 1f;
-		public static float GuardChaseSpeed { get; private set; } = 2;
+		public static float GuardChaseSpeed { get; private set; } = 3;
 		public static float TimeToBeSurprise { get; private set; } = 0.3f;
 		public static float WakeUpTime { get; private set; } = 5f;
 		public static int SearchPointCount = 3;
