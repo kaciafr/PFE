@@ -1,5 +1,6 @@
 using Goblfin.PnjSystem;
 using Runtime.Project.Scripts.Core;
+using UnityEngine;
 
 namespace Goblfin
 {
@@ -7,15 +8,20 @@ namespace Goblfin
 	{
 		public void Enter(ElementSimulation element)
 		{
-			element.hot.Play();
+			Debug.Log("Entering HotState");
+			element.vfxManager.VfxState(VFXManager.States.smoke);
 		}
 
 		public void Update(ElementSimulation element)
 		{
 			if (element.Heat > element.ElementData.Burn)
 			{
-				element.hot.Stop();
 				element.ChangeState(new BurningState());
+			}
+
+			if (element.Heat <= element.ElementData.Hot)
+			{
+				element.ChangeState(new NormalState());
 			}
 		}
 

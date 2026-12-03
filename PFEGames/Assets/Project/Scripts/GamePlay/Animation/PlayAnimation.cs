@@ -19,8 +19,7 @@ namespace Goblfin.Gameplay.Animation
 		
 		private void Update()
 		{
-			currentSpeed = brainPnj.Agent.speed;
-			animator.SetFloat("Speed", currentSpeed);
+			animator.SetFloat("Speed", brainPnj.Agent.velocity.magnitude, 0.15f, Time.deltaTime);
 		}
 		
 		public void AnimationEvent_ThrowStone()

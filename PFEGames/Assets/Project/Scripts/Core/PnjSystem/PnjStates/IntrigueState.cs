@@ -55,6 +55,11 @@ namespace Goblfin.PnjSystem
 			
 			if (!brainPnj.Agent.pathPending && brainPnj.Agent.remainingDistance < 0.2f /*&& brainPnj.Patience.CurrentPatienceType >= PnjPatience.PatienceType.Anxious*/)
 				brainPnj.PnjGoTo(new SearchState(brainPnj,targetPosition));
+
+			if (targetPosition == null)
+			{
+				brainPnj.PnjGoTo((new PatrolState(brainPnj)));
+			}
 			
 		}
 

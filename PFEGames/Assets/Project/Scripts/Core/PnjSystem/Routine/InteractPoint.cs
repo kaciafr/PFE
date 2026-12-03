@@ -37,7 +37,6 @@ namespace Goblfin.PnjSystem
 
         private void Boycott()
         {
-            Debug.Log("Boycott");
             ItBoycott = true;
             IsBoycotted?.Invoke();
         }
@@ -54,10 +53,16 @@ namespace Goblfin.PnjSystem
             pnj = null;
         }
 
+        public void Interact(BrainPnj target)
+        {
+            pnj = target;
+            Debug.Log(pnj);
+            Interact();
+        }
+
         public void Interact()
         {
             if(!ItBoycott) return;
-            
             pnj.PnjGoTo(new KoState());
         }
     }

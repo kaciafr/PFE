@@ -22,7 +22,6 @@ namespace Goblfin.PnjSystem
 		{
 			Debug.Log("Chase State");
 			brainPnj.KillZone.enabled = true;
-			brainPnj.Agent.speed = AgentSpeed;
 			thrower = brainPnj.GetAptitude<ThrowThingsManager>();
 			nextReachCheck = Time.time + 0.5f;
 		}

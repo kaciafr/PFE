@@ -33,7 +33,6 @@ namespace Goblfin.PnjSystem
             previousSpeed = brainPnj.Agent.speed;
             brainPnj.Agent.ResetPath();
             brainPnj.Agent.velocity = Vector3.zero;      
-            brainPnj.Agent.speed = AgentSpeed;
 
             nextReachCheck = Time.time + 0.5f;
             nextThrowTime = Time.time;                    

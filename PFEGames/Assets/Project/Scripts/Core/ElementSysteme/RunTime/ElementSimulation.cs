@@ -18,11 +18,15 @@ namespace Goblfin
 
 		public ParticleSystem hot;
 		public ParticleSystem burn;
-		
+
+		public bool IsOnFire => CurrentState is HotState or BurningState;
 		private float currentDegrees;
 		public IElementState CurrentState { get; private set; }
 		[Header("References")]
 		[SerializeField] private GameObject root;
+		
+		[field:SerializeField] public VFXManager  vfxManager;
+
 		public GameObject Root
 		{
 			get
@@ -62,6 +66,7 @@ namespace Goblfin
 		}
 
 		private void OnEnable() => ResetSimulation();
+		private void OnDisable() => ProblemRegistry.UnregisterProblem(this, TypeOfProblem.Burn);
 
 		private void ResetSimulation()
 		{
@@ -84,9 +89,13 @@ namespace Goblfin
 		
 		public void ChangeState(IElementState state)
 		{
-			state.Exit(this);
+			CurrentState?.Exit(this);
 			CurrentState = state;
-			state.Enter(this);
+			
+			if (IsOnFire) ProblemRegistry.RegisterProblem(this, TypeOfProblem.Burn);
+			else          ProblemRegistry.UnregisterProblem(this, TypeOfProblem.Burn);
+
+			CurrentState.Enter(this);
 		}
 		private void LogicWeather()
 		{

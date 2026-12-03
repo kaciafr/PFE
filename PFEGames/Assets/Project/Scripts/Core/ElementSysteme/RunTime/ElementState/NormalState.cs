@@ -1,6 +1,5 @@
 using Runtime.Project.Scripts.Core;
 using UnityEngine;
-using UnityEngine.Audio;
 
 namespace Goblfin
 {
@@ -10,6 +9,8 @@ namespace Goblfin
 	    
         public void Enter(ElementSimulation element)
         {
+            Debug.Log("Entering NormalState");
+            element.vfxManager.VfxState(VFXManager.States.normal);
         }
 
         public void Update(ElementSimulation element)

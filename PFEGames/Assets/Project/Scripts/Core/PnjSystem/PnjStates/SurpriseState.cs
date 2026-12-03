@@ -20,7 +20,6 @@ namespace Goblfin.PnjSystem
 		{
 			time = 0;
 
-			brainPnj.Agent.speed = AgentSpeed;
 			pnjPos = brainPnj.transform.position;
 			brainPnj.Agent.updatePosition = false;    
 			brainPnj.Agent.updateRotation = false;

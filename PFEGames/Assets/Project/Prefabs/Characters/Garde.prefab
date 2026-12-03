@@ -3517,7 +3517,6 @@ GameObject:
   - component: {fileID: 3564656795183459671}
   - component: {fileID: 7274633667537882091}
   - component: {fileID: 2795274875025048836}
-  - component: {fileID: 2665006954767867512}
   m_Layer: 12
   m_Name: Garde
   m_TagString: Guard
@@ -3611,7 +3610,7 @@ MonoBehaviour:
   detectedTargets: []
   <LastPos>k__BackingField: {x: 0, y: 0, z: 0}
   <ViewRadius>k__BackingField: 4.3
-  <ViewAngle>k__BackingField: 57.5
+  <ViewAngle>k__BackingField: 110.5
   contactDistance: 0.2
   fillSpeed: 3
   decaySpeed: 0.2
@@ -3639,8 +3638,8 @@ MonoBehaviour:
   scanInterval: 0.1
   detectedTargets: []
   <LastPos>k__BackingField: {x: 0, y: 0, z: 0}
-  <DangerHearingRadius>k__BackingField: 4
-  <HearingRadius>k__BackingField: 7
+  <DangerHearingRadius>k__BackingField: 1.91
+  <HearingRadius>k__BackingField: 5.89
 --- !u!114 &5865955604385915622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3663,7 +3662,7 @@ MonoBehaviour:
   scanInterval: 0.05
   detectedTargets: []
   <LastPos>k__BackingField: {x: 0, y: 0, z: 0}
-  killRadius: 0.39
+  killRadius: 0.93
 --- !u!114 &2715845544373113073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3710,7 +3709,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::Runtime.Project.Scripts.Core.ProblemeAttraction
   scanInterval: 0.25
   handledTypes: 0000000001000000i
-  handledResolutions: 010000000000000002000000i
 --- !u!114 &3564656795183459671
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3756,34 +3754,12 @@ MonoBehaviour:
   maxRocks: 15
   throwCooldown: 1.5
   rockLifeTime: 3.25
-  throwAngular: 12
+  throwAngular: 10
   maxThrowRange: 22
   minThrowRange: 4
   vagueness: 0
-  aimHeight: 0.75
+  aimHeight: 0
   <TargetPos>k__BackingField: {x: 0, y: 0, z: 0}
---- !u!95 &2665006954767867512
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7855507035447891060}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a538f527c38682e46954af0f1970c29f, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7901568672524225800
 GameObject:
   m_ObjectHideFlags: 0

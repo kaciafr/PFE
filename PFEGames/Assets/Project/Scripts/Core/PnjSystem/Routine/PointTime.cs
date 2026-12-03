@@ -1,56 +1,30 @@
-using System.Collections;
 using UnityEngine;
 
 namespace Goblfin.PnjSystem
 {
-    public class PointTime : OverlapTrigger<BrainPnj>
+    public class PointTime : MonoBehaviour
     {
-        [field: SerializeField] public float MinTime { get; private set; }
-        [field: SerializeField] public Quaternion targetRotation;
+        [field: SerializeField] public Quaternion TargetRotation{ get; private set; }
+        [field: SerializeField] public float MinTime { get; set; }
         [SerializeField] private string targetAnimName;
-        [SerializeField] private float animDuration = 1f;
+        [SerializeField] private float animDuration = 2f;      
         [SerializeField] private InteractPoint interactPoint;
 
-        private Coroutine enterRoutine;
+        private int triggerHash;
+        private bool interacted;
 
-        protected override void OnZoneEnter(BrainPnj target)
+        public float AnimDuration => animDuration;
+        public int TriggerHash => triggerHash;
+        public bool HasAnimName => !string.IsNullOrWhiteSpace(targetAnimName);
+        
+
+        private void Awake() => triggerHash = Animator.StringToHash(targetAnimName);
+
+        public void Finish(BrainPnj pnj)
         {
-            base.OnZoneEnter(target);
-
-            if (enterRoutine != null)
-                StopCoroutine(enterRoutine);
-
-            enterRoutine = StartCoroutine(PlayAnimThenInteract(target));
-        }
-
-        private IEnumerator PlayAnimThenInteract(BrainPnj target)
-        {
-            target.Animator.SetTrigger(targetAnimName);
-
-            yield return null;
-
-            AnimatorStateInfo stateInfo = target.Animator.GetCurrentAnimatorStateInfo(0);
-            float waitTime = stateInfo.length > 0f && !stateInfo.loop ? stateInfo.length : animDuration;
-
-            yield return new WaitForSeconds(waitTime);
-
-            if (interactPoint != null)
-                interactPoint.Interact();
-
-            enterRoutine = null;
-        }
-
-        protected override void OnZoneExit(BrainPnj target)
-        {
-            base.OnZoneExit(target);
-
-            if (enterRoutine != null)
-            {
-                StopCoroutine(enterRoutine);
-                enterRoutine = null;
-            }
-
-            target.Animator.SetTrigger(targetAnimName);
+            if (interacted || interactPoint == null || pnj == null) return;
+            interacted = true;
+            interactPoint.Interact(pnj);
         }
     }
 }
