@@ -323,6 +323,8 @@ namespace Goblfin.Player
                 if (r is not LineRenderer) r.enabled = visible;
         }
 
+
+        public CameraState CameraDialogue;
         #endregion
 
         #region Throwing

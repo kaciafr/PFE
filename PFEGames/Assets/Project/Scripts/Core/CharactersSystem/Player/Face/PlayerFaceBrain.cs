@@ -18,6 +18,11 @@ namespace Goblfin
             sm = GetComponent<PlayerStateMachine>();
         }
 
+        private void Start()
+        {
+            BlinkLoop();
+        }
+
 
         private void OnEnable() => sm.StateChanged += OnStateChanged;
         private void OnDisable() => sm.StateChanged -= OnStateChanged;
@@ -36,5 +41,19 @@ namespace Goblfin
             };
             player.Face.SetFace(eyes, mouth);
         }
-    }
+        
+        
+        private async void BlinkLoop()
+        {
+            try
+            {
+                while (true)
+                {
+                    await Awaitable.WaitForSecondsAsync(Random.Range(blinkInterval.x, blinkInterval.y), destroyCancellationToken);
+                    if (sm.Current is not PlayerDieState)
+                        player.Face.Blink();
+                }
+            }
+            catch (System.OperationCanceledException) { }
+        }    }
 }

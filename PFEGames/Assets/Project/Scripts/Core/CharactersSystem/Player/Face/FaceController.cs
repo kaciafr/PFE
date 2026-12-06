@@ -38,6 +38,8 @@ namespace Goblfin
 
         public void Blink()
         {
+            if (leftEye.IsShowingTemporary || rightEye.IsShowingTemporary) return;
+
             leftEye.ShowFor(EyesExpression.Closed, blinkDuration);
             rightEye.ShowFor(EyesExpression.Closed, blinkDuration);
         }

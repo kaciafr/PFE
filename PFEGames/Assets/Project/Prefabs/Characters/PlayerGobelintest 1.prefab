@@ -2638,9 +2638,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7259ceebe6499793269db44889ec07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Core::Goblfin.FaceController
-  leftEye: {fileID: 0}
-  rightEye: {fileID: 0}
-  mouthexpression: {fileID: 0}
+  leftEye: {fileID: 1839872638515682603}
+  rightEye: {fileID: 7685490068553441882}
+  mouthexpression: {fileID: 3021261653856396324}
   blinkDuration: 0.15
 --- !u!1 &5650189878315532325
 GameObject:
@@ -3672,6 +3672,7 @@ GameObject:
   - component: {fileID: 3423361769417175524}
   - component: {fileID: 2746307961173015258}
   - component: {fileID: 1501733694021999247}
+  - component: {fileID: 7503450448266052967}
   m_Layer: 10
   m_Name: PlayerGobelintest 1
   m_TagString: Player
@@ -3786,6 +3787,7 @@ MonoBehaviour:
   landNoise: 8
   landNoiseDuration: 0.5
   deathFallHeight: 11.16
+  CameraDialogue: {fileID: 11400000, guid: 903e399f06c29bb45ab748847dd79336, type: 2}
 --- !u!114 &7874757174383331070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4265,6 +4267,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Core::Weight
   kg: 8
+--- !u!114 &7503450448266052967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7799460936557876916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 570315c20eb44554b383899c2a6172ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::Goblfin.PlayerFaceBrain
+  blinkInterval: {x: 2, y: 5}
 --- !u!1 &7983833521040421390
 GameObject:
   m_ObjectHideFlags: 0

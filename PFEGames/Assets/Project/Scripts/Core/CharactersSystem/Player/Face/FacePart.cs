@@ -10,6 +10,7 @@ namespace Goblfin
         public T CurrentExpression {get; private set;}
         private bool isShowingTemporary;
         private int showVersion;
+        public bool IsShowingTemporary => isShowingTemporary;
 
 
         protected virtual void Start()
@@ -45,5 +46,7 @@ namespace Goblfin
         
         protected abstract void Apply(T expression);
 
+
+        
     }
 }
