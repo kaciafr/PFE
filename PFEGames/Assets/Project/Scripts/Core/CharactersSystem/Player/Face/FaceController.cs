@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Goblfin
 {
-    public class FaceController
+    public class FaceController : MonoBehaviour
     {
         [SerializeField] private FacePart<EyesExpression> leftEye;
         [SerializeField] private FacePart<EyesExpression> rightEye;
@@ -15,23 +15,23 @@ namespace Goblfin
             SetMouth(mouthExpression);
         }
 
-        private void SetEyes(EyesExpression left, EyesExpression right)
+        public void SetEyes(EyesExpression left, EyesExpression right)
         {
             leftEye.SetExpression(left);
             rightEye.SetExpression(right);
         }
 
-        private void SetMouth(MouthExpression mouth)
+        public void SetMouth(MouthExpression mouth)
         {
             mouthexpression.SetExpression(mouth);
         }
 
-        private void SetEyesLeft(EyesExpression left)
+        public void SetEyesLeft(EyesExpression left)
         {
             leftEye.SetExpression(left);
         }
 
-        private void SetEyesRight(EyesExpression right)
+        public void SetEyesRight(EyesExpression right)
         {
             rightEye.SetExpression(right);
         }
@@ -39,11 +39,11 @@ namespace Goblfin
         public void Blink()
         {
             leftEye.ShowFor(EyesExpression.Closed, blinkDuration);
-            rightEye.ShowFor(EyesExpression.Closed, blinkDuration); 
+            rightEye.ShowFor(EyesExpression.Closed, blinkDuration);
         }
-        
+
         public void WinkLeft() => leftEye.ShowFor(EyesExpression.Closed, blinkDuration);
 
-        
+
     }
 }

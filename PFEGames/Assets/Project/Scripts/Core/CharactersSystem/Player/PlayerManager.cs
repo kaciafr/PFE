@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace Goblfin.Player
 {
-    public class PlayerManager : MonoBehaviour, IDie, IDetected, ISondDetected,IPrey,IBoycott
+    public class PlayerManager : MonoBehaviour, IDie, IDetected, ISondDetected, IPrey, IBoycott
     {
         #region References
         public Transform Transform => transform;
@@ -49,11 +49,13 @@ namespace Goblfin.Player
         private NoiseRadius noise;
         [field: SerializeField] public Vector3 startPosition { get; private set; }
         [field: SerializeField] public Quaternion startRotation { get; private set; }
-        
+
         [field: SerializeField] public PlayerVFX VFX { get; private set; }
-        
+
+        [field: SerializeField] public FaceController Face { get; private set; }
+
         [Header("Bruit")]
-        
+
         [SerializeField, Range(0, 1), Tooltip("Bruit en crouch (0 = silence total).")]
         private float crouchNoiseMultiplier = 0.2f;
         [SerializeField, Tooltip("Bruit d'une grosse réception (même échelle qu'une vitesse en m/s).")]
@@ -123,7 +125,7 @@ namespace Goblfin.Player
 
             if (!Sensor.IsGrounded)
             {
-                if (!wasInAir) highestAirY = y; 
+                if (!wasInAir) highestAirY = y;
                 highestAirY = Mathf.Max(highestAirY, y);
                 wasInAir = true;
                 return;
@@ -133,8 +135,8 @@ namespace Goblfin.Player
             {
                 wasInAir = false;
                 float fallHeight = highestAirY - y;
-               if (fallHeight >= deathFallHeight)
-                                   Die();
+                if (fallHeight >= deathFallHeight)
+                    Die();
             }
         }
 
@@ -172,13 +174,13 @@ namespace Goblfin.Player
 
         #region Movement
 
-        public void Move(Vector2 input, float speed , float rotationMultiplier = 1f) => Motor.Move(input, speed, !Grabber.IsGrabbing, 1f, true , rotationMultiplier );
+        public void Move(Vector2 input, float speed, float rotationMultiplier = 1f) => Motor.Move(input, speed, !Grabber.IsGrabbing, 1f, true, rotationMultiplier);
         public void MoveWorld(Vector3 dir, float speed) => Motor.MoveWorld(dir, speed, false);
 
-        public void MoveinAir(Vector2 input, float speed) => Motor.Move(input, speed, true, Settings.Jump.AirControl , false , Settings.Movement.AirRotationMultiplier);
-        
-        
-        
+        public void MoveinAir(Vector2 input, float speed) => Motor.Move(input, speed, true, Settings.Jump.AirControl, false, Settings.Movement.AirRotationMultiplier);
+
+
+
         public void Jump() => Motor.Jump(Settings.Jump.Force);
 
         private float lastGroundedTime = -1f;
@@ -334,9 +336,9 @@ namespace Goblfin.Player
         public void SetAiming(bool aim) => Thrower.SetAiming(aim);
         public void Throw() => Thrower.Release();
         public void DropObject() => Thrower.Drop();
-        
+
         public void ChargeThrowPower(float deltaTime) => Thrower.ChargePower(deltaTime);
-        
+
         public void ResetThrowPower() => Thrower.ResetPower();
         #endregion
 
@@ -354,7 +356,8 @@ namespace Goblfin.Player
         {
             Die();
         }
-        
-        
+
+
+
     }
 }

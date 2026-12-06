@@ -9,6 +9,7 @@ namespace Goblfin
         Tense,
         Shocked,
         Talking,
-        Closed
+        Closed, 
+        Shine
     }
 }

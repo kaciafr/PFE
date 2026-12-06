@@ -2829,6 +2829,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5423192769069597754}
   - component: {fileID: 4814849270326404626}
+  - component: {fileID: 677061800335047892}
   m_Layer: 10
   m_Name: PlayerCorpseGobelin
   m_TagString: Player
@@ -2874,6 +2875,19 @@ MonoBehaviour:
   angularDamping: 5
   maxDepenetrationVelocity: 1
   logMissingBones: 1
+--- !u!114 &677061800335047892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8182241965972960651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a47e3c205a6234fb33336a24e097a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::Weight
+  kg: 8
 --- !u!1 &8603980303647059330
 GameObject:
   m_ObjectHideFlags: 0
