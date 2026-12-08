@@ -3,6 +3,7 @@ using Goblfin.CharactersSystem.Player.States;
 using Goblfin.Player;
 using Goblfin.Player.States;
 using UnityEngine;
+using System;
 
 namespace Goblfin.CharactersSystem.Player
 {
@@ -34,7 +35,9 @@ namespace Goblfin.CharactersSystem.Player
         public PlayerHideState HideState { get; private set; }
         
         public PlayerFallState FallState { get; private set; }
-
+        
+        public event Action<PlayerState> StateChanged;
+        
         private void Awake()
         {
             Player = GetComponent<PlayerManager>();
@@ -84,6 +87,7 @@ namespace Goblfin.CharactersSystem.Player
             Current?.Exit(this);
             Current = nextState;
             Current.Enter(this);
+            StateChanged?.Invoke(Current);
         }
     }
 }

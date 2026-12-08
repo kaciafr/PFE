@@ -8,6 +8,7 @@ namespace Goblfin.CharactersSystem.Player.States
         {
             ctx.Player.Stop();
             ctx.Player.Animator.Play(AnimIds.Idle, 0.25f);
+            CameraController.Instance.Request(ctx.Player.CameraDialogue);
         }
 
         public override void Tick(PlayerStateMachine ctx)
@@ -27,7 +28,10 @@ namespace Goblfin.CharactersSystem.Player.States
         {
             ctx.Player.Stop();
         }
-        
-        public override void Exit(PlayerStateMachine ctx){}
+
+        public override void Exit(PlayerStateMachine ctx)
+        {
+            CameraController.Instance.Release(ctx.Player.CameraDialogue);
+        }
     }
 }
