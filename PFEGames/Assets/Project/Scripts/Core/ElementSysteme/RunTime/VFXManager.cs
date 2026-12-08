@@ -11,8 +11,8 @@ namespace Goblfin
         public struct StateVisual
         {
             public States state;
-            public GameObject vfx;        
-            public Material material;   
+            public GameObject vfx;
+            public Material material;
         }
 
         [SerializeField] private Renderer[] renderers;
@@ -20,9 +20,13 @@ namespace Goblfin
 
         private Material[][] originalMaterials;
         private Dictionary<States, StateVisual> map;
+        private bool initialized;
 
-        private void Awake()
+        private void Init()
         {
+            if (initialized) return;
+            initialized = true;
+
             originalMaterials = new Material[renderers.Length][];
             for (int i = 0; i < renderers.Length; i++)
                 originalMaterials[i] = renderers[i].sharedMaterials;
@@ -31,10 +35,14 @@ namespace Goblfin
             foreach (StateVisual stateVisual in visuals) map[stateVisual.state] = stateVisual;
         }
 
+        private void Awake() => Init();
+
         private void OnEnable() => VfxState(States.normal);
 
         public void VfxState(States state)
         {
+            Init();
+
             foreach (var stateVisual in visuals)
                 if (stateVisual.vfx != null) stateVisual.vfx.SetActive(stateVisual.state == state);
 
