@@ -35,7 +35,7 @@ namespace Goblfin
                 PlayerCrouchState => (EyesExpression.Tense , MouthExpression.Tense),
                 PlayerHideState => (EyesExpression.Shine , MouthExpression.Tense),
                 PlayerDialogueState => (EyesExpression.Neutral, MouthExpression.Talking),
-                PlayerDieState => (EyesExpression.Closed, MouthExpression.Shocked),
+                PlayerDieState => (EyesExpression.Die, MouthExpression.Die),
                 _
                     => (EyesExpression.Neutral, MouthExpression.Neutral)
             };

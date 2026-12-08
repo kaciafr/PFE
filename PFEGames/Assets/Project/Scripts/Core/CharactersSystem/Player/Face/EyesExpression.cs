@@ -10,6 +10,7 @@ namespace Goblfin
         Shocked,
         Talking,
         Closed, 
-        Shine
+        Shine,
+        Die, 
     }
 }

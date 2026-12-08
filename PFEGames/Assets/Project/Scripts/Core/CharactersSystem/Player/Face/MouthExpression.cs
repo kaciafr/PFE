@@ -8,6 +8,7 @@ namespace Goblfin
         Effort,
         Tense,
         Shocked,
-        Talking
+        Talking,
+        Die,
     }
 }
