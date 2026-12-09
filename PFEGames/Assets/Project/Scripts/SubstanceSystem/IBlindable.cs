@@ -1,9 +1,8 @@
-using System.Numerics;
-
 namespace Goblfin.TrapSystem
 {
     public interface IBlindable
     {
-        void Blind (float duration); 
+        bool IsBlind { get; }
+        void Blind(float duration);
     }
 }

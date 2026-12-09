@@ -45,6 +45,10 @@ namespace Goblfin.CharactersSystem.Player.Component
         private Collider[] restoreColliders;
         private bool isAiming;
         private float currentSpeed;
+        private float chargeTimer;
+        private float currentArc;
+
+        public void AdjustArc(float delta) => currentArc = Mathf.Clamp(currentArc + delta, 0.1f, 1.5f);
 
         public bool IsHolding => heldObject != null;
         public bool IsHoldingCorpse { get; private set; }
@@ -109,7 +113,9 @@ namespace Goblfin.CharactersSystem.Player.Component
             IsHoldingCorpse = corpse != null;
             currentMaxSpeed = corpse != null ? corpse.MaxThrowSpeed : maxThrowSpeed;
             currentSpeed = minThrowSpeed;
-            
+            chargeTimer = 0f;
+            currentArc = upwardBias;
+
             initialParent = obj.transform.parent;
 
             heldObject.isKinematic = true;
@@ -137,15 +143,13 @@ namespace Goblfin.CharactersSystem.Player.Component
                 return;
             }
 
-            float speedPerSecond = range / chargeTime;
-            currentSpeed += speedPerSecond * deltaTime;
-
-            if (currentSpeed > currentMaxSpeed)
-                currentSpeed = minThrowSpeed + (currentSpeed - minThrowSpeed) % range;
+            chargeTimer += deltaTime;
+            currentSpeed = minThrowSpeed + Mathf.PingPong(chargeTimer / chargeTime, 1f) * range;
         }
 
         public void ResetPower()
         {
+            chargeTimer = 0f;
             currentSpeed = minThrowSpeed;
         }
 
@@ -173,6 +177,8 @@ namespace Goblfin.CharactersSystem.Player.Component
         {
             heldObject.transform.SetParent(initialParent);
             heldObject.isKinematic = false;
+            heldObject.interpolation = RigidbodyInterpolation.Interpolate;
+            heldObject.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
 
             FinishPendingRestore();
 
@@ -234,7 +240,7 @@ namespace Goblfin.CharactersSystem.Player.Component
             forward.y = 0f;
             forward.Normalize();
 
-            Vector3 direction = (forward + Vector3.up * upwardBias).normalized;
+            Vector3 direction = (forward + Vector3.up * currentArc).normalized;
             return direction * currentSpeed;
         }
 

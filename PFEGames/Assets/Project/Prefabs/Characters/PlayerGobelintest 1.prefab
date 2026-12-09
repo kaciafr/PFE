@@ -111,21 +111,23 @@ MonoBehaviour:
   rotate180: 1
   entries:
   - expression: 0
-    sprite: {fileID: -1966288827, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 1104042852110180186, guid: 6bbedb9079c6ff6489e719ae345fdb13, type: 3}
   - expression: 1
-    sprite: {fileID: -1563665555, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 2250316906074826550, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 2
-    sprite: {fileID: -499957841, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 1964122032, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 3
-    sprite: {fileID: 1857306836, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 1964122032, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 4
-    sprite: {fileID: -715755608, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: -629723966, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 5
-    sprite: {fileID: -2129126933, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 1964122032, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 6
-    sprite: {fileID: -408633318, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 652665315, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 7
-    sprite: {fileID: 122396836, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 31011603, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
+  - expression: 9
+    sprite: {fileID: 974324584, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
 --- !u!1 &223888856477639491
 GameObject:
   m_ObjectHideFlags: 0
@@ -2817,21 +2819,23 @@ MonoBehaviour:
   rotate180: 0
   entries:
   - expression: 0
-    sprite: {fileID: -1966288827, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 652665315, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 1
-    sprite: {fileID: -1563665555, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 2250316906074826550, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 2
-    sprite: {fileID: 1738334760, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 1964122032, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 3
-    sprite: {fileID: 1875521751, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: -629723966, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 4
-    sprite: {fileID: 230965913, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: -629723966, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 5
-    sprite: {fileID: 866348665, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 1964122032, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 6
-    sprite: {fileID: 1200766079, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 652665315, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
   - expression: 7
-    sprite: {fileID: -1319822173, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 31011603, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
+  - expression: 9
+    sprite: {fileID: 31011603, guid: 9c76eb0e45020fd409e9304134be4b9a, type: 3}
 --- !u!1 &6003848146066599473
 GameObject:
   m_ObjectHideFlags: 0
@@ -3549,19 +3553,21 @@ MonoBehaviour:
   rotate180: 0
   entries:
   - expression: 0
-    sprite: {fileID: -1907232813, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: -1489963683, guid: d324cc78891e6d843a4c638b5198157a, type: 3}
   - expression: 1
-    sprite: {fileID: 956953512, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 973582276, guid: d324cc78891e6d843a4c638b5198157a, type: 3}
   - expression: 2
-    sprite: {fileID: 2143909720, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 664722088, guid: d324cc78891e6d843a4c638b5198157a, type: 3}
   - expression: 3
-    sprite: {fileID: -859462877, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 1897344207, guid: d324cc78891e6d843a4c638b5198157a, type: 3}
   - expression: 4
-    sprite: {fileID: -1265951590, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: -1184191039, guid: d324cc78891e6d843a4c638b5198157a, type: 3}
   - expression: 5
-    sprite: {fileID: 1654839925, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 1348423331675706513, guid: d324cc78891e6d843a4c638b5198157a, type: 3}
   - expression: 6
-    sprite: {fileID: 1440775511, guid: 871b24c75f2e74d4c86364705f19f402, type: 3}
+    sprite: {fileID: 973582276, guid: d324cc78891e6d843a4c638b5198157a, type: 3}
+  - expression: 7
+    sprite: {fileID: -521020240, guid: d324cc78891e6d843a4c638b5198157a, type: 3}
 --- !u!1 &7206194841423209196
 GameObject:
   m_ObjectHideFlags: 0
@@ -4235,9 +4241,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ceb9a83ce15fc4348862510c5c59ffd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Core::Goblfin.WallCutoutTarget
-  radius: 0.3
+  radius: 1.2
   smoothness: 0.5
-  offset: {x: 0, y: 0, z: 0}
+  offset: {x: 0, y: 0.4, z: 0}
 --- !u!114 &2746307961173015258
 MonoBehaviour:
   m_ObjectHideFlags: 0
