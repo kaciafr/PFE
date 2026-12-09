@@ -54,6 +54,8 @@ namespace Goblfin.Player
 
         [field: SerializeField] public FaceController Face { get; private set; }
 
+        public GameObject ObjectGrabbed => Thrower != null ? Thrower.HeldObject : null;
+        
         [Header("Bruit")]
 
         [SerializeField, Range(0, 1), Tooltip("Bruit en crouch (0 = silence total).")]
@@ -267,7 +269,9 @@ namespace Goblfin.Player
         public void RagdollGrabing() => RagdollGrab.TryGrab();
         public void UnRagdollGrabing() => RagdollGrab.Release();
         public void Grab() => Grabber.Grab(Sensor.CrateInFront, Sensor.CrateHitPoint, Sensor.CrateHitNormal);
+
         public void UnGrab() => Grabber.UnGrab();
+        
 
         private const float GrabCooldown = 0.5f;
         private float grabBlockedUntil;

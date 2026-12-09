@@ -13,7 +13,7 @@ namespace Goblfin.PnjSystem
        private PointTime currentPoint;
        private float waitTimer;
        private bool isWaiting;
-       private bool finished;       // l'interaction du point a déjà été déclenchée par l'animation
+       private bool finished;
 
        public PatrolState(BrainPnj brainPnj)
        {
@@ -29,10 +29,6 @@ namespace Goblfin.PnjSystem
        public void UpdateState(BrainPnj brainPnj)
        {
           if (guard.RoutinePattern.Count == 0) return;
-          
-          
-
-          // en route vers le point
           if (!isWaiting)
           {
              if (!guard.Agent.pathPending && guard.Agent.remainingDistance <= guard.Agent.stoppingDistance + 0.1f)
@@ -43,7 +39,6 @@ namespace Goblfin.PnjSystem
              return;
           }
           
-          // arrêté : il se tourne dans la direction voulue par le point
           guard.transform.rotation = Quaternion.Slerp(
              guard.transform.rotation,
              currentPoint.TargetRotation,
@@ -54,19 +49,17 @@ namespace Goblfin.PnjSystem
           if (anim.IsRunning && anim.Tick(Time.deltaTime))
           {
              finished = true;
-             currentPoint.Finish(brainPnj);// la suite s'enchaîne à la fin de l'animation
+             currentPoint.Finish(brainPnj);
           }
 
-          // il repart quand le temps minimum ET l'animation sont terminés
           if (waitTimer > 0f || anim.IsRunning) return;
 
-          if (!finished) currentPoint.Finish(brainPnj);   // point sans animation : interaction à la fin de l'attente
+          if (!finished) currentPoint.Finish(brainPnj);
           LeavePoint();
        }
 
        public void ExitState(BrainPnj brainPnj)
        {
-          // un garde interrompu n'enchaîne rien et ne laisse pas de trigger armé
           if (anim.IsRunning && currentPoint != null)
              anim.Cancel(currentPoint.TriggerHash);
 
@@ -79,12 +72,12 @@ namespace Goblfin.PnjSystem
           waitTimer = point.MinTime;
           finished = false;
 
-          if (!point.HasAnimName) return;                 // pas d'animation : seul MinTime compte
+          if (!point.HasAnimName) return;
 
           if (brain.Animator != null && AnimWait.HasTrigger(brain.Animator, point.TriggerHash))
              anim.Begin(brain.Animator, point.TriggerHash, point.AnimDuration + 2f);
           else
-             anim.BeginDelay(point.AnimDuration);         // nom de trigger faux : durée de secours
+             anim.BeginDelay(point.AnimDuration);
        }
 
        private void LeavePoint()

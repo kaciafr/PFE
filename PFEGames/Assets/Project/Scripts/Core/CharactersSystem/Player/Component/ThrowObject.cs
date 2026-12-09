@@ -21,7 +21,6 @@ namespace Goblfin.CharactersSystem.Player.Component
         [SerializeField, Min(0f)]
         private float ignorePlayerTime = 0.3f;
 
-
         private float  currentMaxSpeed; 
         [Header("Trajectory")]
         [SerializeField, Range(10, 100)] private int linePoints = 25;
@@ -50,6 +49,7 @@ namespace Goblfin.CharactersSystem.Player.Component
         public bool IsHoldingCorpse { get; private set; }
         public float CurrentSpeed => currentSpeed;
         public float PowerPercent => Mathf.InverseLerp(minThrowSpeed, currentMaxSpeed, currentSpeed);
+        public GameObject HeldObject => heldObject != null ? heldObject.gameObject : null;
 
         private void Awake()
         {

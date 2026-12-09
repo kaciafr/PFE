@@ -16,7 +16,6 @@ namespace Goblfin.CharactersSystem.Player.Component
         private CapsuleCollider capsule;
         private PlayerMotor motor;
         private PlayerSettings settings;
-
         private Rigidbody grabbedCrate;
         private Vector3 grabOffset;
         private Vector3 localGrabPoint;
@@ -70,6 +69,7 @@ namespace Goblfin.CharactersSystem.Player.Component
 
             grabOffset = grabbedCrate.position - rb.position;
             grabOffset.y = 0f;
+            
         }
 
         public void UnGrab()

@@ -21,13 +21,13 @@ namespace Goblfin.TrapSystem
         {
             int version = ++blindVersion;
             isBlind = true;
-            brain.VisionNerf();
+            brain.Vision.VisionNerf();
             
             await Awaitable.WaitForSecondsAsync(duration, destroyCancellationToken);
             if (version != blindVersion) return;
 
             isBlind = false;
-            brain.VisionNormal();
+            brain.Vision.VisionNormal();
         }
     }
 }

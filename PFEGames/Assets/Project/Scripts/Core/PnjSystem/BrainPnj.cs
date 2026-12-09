@@ -264,15 +264,5 @@ namespace Goblfin.PnjSystem
 			Agent.speed = speed;
 		}
 		#endregion
-
-		public void VisionNerf()
-		{
-			throw new NotImplementedException();
-		}
-
-		public void VisionNormal()
-		{
-			throw new NotImplementedException();
-		}
 	}
 }
