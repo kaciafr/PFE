@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1346683634573574234
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1676531651465331300}
+  m_Layer: 11
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1676531651465331300
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346683634573574234}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4129076459966595749}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4523817810643772750
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -67,7 +98,7 @@ PrefabInstance:
     - target: {fileID: -5215299815803115452, guid: 8bac1153ef6bf704e95291402582c64c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 160638133ef3cba4699754b3d22b0ed7, type: 2}
+      objectReference: {fileID: 2100000, guid: 68d9464d0cd4fbf48a81abf378167c7f, type: 2}
     - target: {fileID: -1907838879631513576, guid: 8bac1153ef6bf704e95291402582c64c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 18.05
@@ -109,7 +140,10 @@ PrefabInstance:
     - {fileID: -1895488461082602452, guid: 8bac1153ef6bf704e95291402582c64c, type: 3}
     - {fileID: 5587279291480886787, guid: 8bac1153ef6bf704e95291402582c64c, type: 3}
     - {fileID: 3137949818321323681, guid: 8bac1153ef6bf704e95291402582c64c, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8bac1153ef6bf704e95291402582c64c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1676531651465331300}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8bac1153ef6bf704e95291402582c64c, type: 3}
       insertIndex: -1
@@ -141,3 +175,8 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.7806444, y: 2.989321, z: 2.766738}
   m_Center: {x: 0.000001390775, y: 1.4537336, z: 1.3007092}
+--- !u!4 &4129076459966595749 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8bac1153ef6bf704e95291402582c64c, type: 3}
+  m_PrefabInstance: {fileID: 4523817810643772750}
+  m_PrefabAsset: {fileID: 0}
