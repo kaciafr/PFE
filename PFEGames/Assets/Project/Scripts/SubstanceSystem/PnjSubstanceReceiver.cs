@@ -23,7 +23,7 @@ namespace Goblfin.TrapSystem
         {
             int version = ++blindVersion;
             IsBlind = true;
-            brain.VisionNerf();
+            brain.Vision.VisionNerf();
 
             try
             {
@@ -36,7 +36,7 @@ namespace Goblfin.TrapSystem
 
             if (version != blindVersion) return;
 
-            isBlind = false;
+            IsBlind = false;
             brain.Vision.VisionNormal();
         }
 
