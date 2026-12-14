@@ -13,8 +13,12 @@ namespace Goblfin.CharactersSystem.Player.States
         private float throwTimer;
         private float holdTimer;
         private bool pickupRelease;
-        private bool keepHeld; 
+        private bool keepHeld;
         private const float MinHoldTime = 0.2f;
+        private const float AimTurnSpeed = 45f;
+        private const float AimTurnSmoothing = 3f;
+        private float aimTurn;
+        private const float AimArcSpeed = 0.6f;
 
         public override void Enter(PlayerStateMachine ctx)
         {
@@ -23,6 +27,7 @@ namespace Goblfin.CharactersSystem.Player.States
             throwTimer = 0f;
             holdTimer = 0f;
             keepHeld = false;
+            aimTurn = 0f;
             pickupRelease = player.Input.InteractHeld;
             player.SetAiming(false);
 
@@ -93,7 +98,7 @@ namespace Goblfin.CharactersSystem.Player.States
                 holdTimer = 0f;
             }
 
-            bool moving = HasMoveInput(ctx);
+            bool moving = HasMoveInput(ctx) && !player.Input.InteractHeld;
             if (moving != isMoving)
             {
                 isMoving = moving;
@@ -122,9 +127,23 @@ namespace Goblfin.CharactersSystem.Player.States
         public override void FixedTick(PlayerStateMachine ctx)
         {
             if (isThrowing)
+            {
                 player.Stop();
-            else
-                MoveAt(ctx, player.Settings.Movement.WalkSpeed);
+                return;
+            }
+
+            if (player.Input.InteractHeld)
+            {
+                player.Stop();
+                Vector2 input = player.MoveInput;
+                aimTurn = Mathf.MoveTowards(aimTurn, input.x, AimTurnSmoothing * Time.fixedDeltaTime);
+                float yaw = aimTurn * AimTurnSpeed * Time.fixedDeltaTime;
+                player.Motor.Face(Quaternion.Euler(0f, yaw, 0f) * player.Motor.Forward);
+                player.Thrower.AdjustArc(input.y * AimArcSpeed * Time.fixedDeltaTime);
+                return;
+            }
+
+            MoveAt(ctx, player.Settings.Movement.WalkSpeed);
         }
 
         public override void Exit(PlayerStateMachine ctx)
