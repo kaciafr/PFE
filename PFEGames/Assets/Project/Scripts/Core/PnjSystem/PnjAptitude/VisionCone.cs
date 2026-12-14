@@ -86,7 +86,7 @@ namespace Goblfin.PnjSystem
 
 				float dist = Vector3.Distance(SensorOrigin, target.transform.position);
 
-				float noiseBonus = (brainPnj != null && brainPnj.isAlertedBySound) ? soundAlertMultiplier : 1f;
+				float noiseBonus = (brainPnj != null && brainPnj.IsAlertedBySound) ? soundAlertMultiplier : 1f;
 
 				if (dist <= contactDistance)
 					meter.Contact();

@@ -11,7 +11,7 @@ namespace Goblfin
     {
         public event Action TargetDetected;
 
-        [SerializeField] private List<RatBrain> brains = new();
+        [field: SerializeField] public List<RatBrain> Brains { get; private set; }
 
         private PlayerManager currentPlayer;
         private Transform target;
@@ -21,11 +21,11 @@ namespace Goblfin
 
         private void Start()
         {
-            foreach (var brain in GetComponentsInChildren<RatBrain>())
+            foreach (var brain in GetComponentsInParent<RatBrain>())
             {
-                if (!brains.Contains(brain))
+                if (!Brains.Contains(brain))
                 {
-                    brains.Add(brain);
+                    Brains.Add(brain);
                 }
             }
         }
@@ -69,6 +69,7 @@ namespace Goblfin
                 {
                     isFearing = true;
                     SendFear(currentPlayer.ObjectGrabbed.transform);
+                    Debug.Log("Fearing");
                 }
             }
             else
@@ -77,20 +78,21 @@ namespace Goblfin
                 {
                     isFearing = false;
                     SendChase(target);
+                    Debug.Log("Chase RatState");
                 }
             }
         }
 
         private void SendPatrol()
         {
-            foreach (var ratBrain in brains)
+            foreach (var ratBrain in Brains)
             {
                 ratBrain.RatGoTo(new RatPatrol());
             }
         }
         private void SendChase(Transform chaseTarget)
         {
-            foreach (var ratBrain in brains)
+            foreach (var ratBrain in Brains)
             {
                 ratBrain.RatGoTo(new RatChase(chaseTarget));
             }
@@ -98,7 +100,7 @@ namespace Goblfin
         private void SendFear(Transform fearTarget)
         {
             Debug.Log("SendFear");
-            foreach (var ratBrain in brains)
+            foreach (var ratBrain in Brains)
             {
                 ratBrain.RatGoTo(new RatFear(fearTarget));
             }

@@ -8,7 +8,7 @@ namespace Goblfin.PnjSystem
         private static readonly int WakeUpHash = Animator.StringToHash("WakeUp");
         private const float WakeUpTimeout = 5f; // Sécurité anti-blocage si la transition est absente
 
-        public StatePriority Priority => StatePriority.Ko;
+        public StatePriority Priority => StatePriority.KaijuPriority;
         public float AgentSpeed => 0;
 
         private float wakeUpTime;

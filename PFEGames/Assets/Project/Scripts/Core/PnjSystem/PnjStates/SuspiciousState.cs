@@ -5,7 +5,7 @@ namespace Goblfin.PnjSystem
 {
 	public class SuspiciousState : IPnjStates
 	{
-		public StatePriority Priority =>  StatePriority.Patrol;
+		public StatePriority Priority =>  StatePriority.NullPriority;
 		public float AgentSpeed { get; }
 		private VisionMeter meter;
 		private IDetected target;

@@ -5,7 +5,7 @@ namespace Goblfin.PnjSystem
 {
     public class PatrolState : IPnjStates
     {
-       public StatePriority Priority => StatePriority.Patrol;
+       public StatePriority Priority => StatePriority.NullPriority;
        public float AgentSpeed => GameMetrix.GuardPatrolSpeed;
 
        private readonly BrainPnj guard;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Goblfin.Player.States;
 using Goblfin.PnjSystem.Routine;
 using UnityEngine;
 using UnityEngine.AI;
@@ -9,26 +10,24 @@ namespace Goblfin.PnjSystem
 	public class BrainPnj : RagDoll
 	{
 		#region Settings
-		[SerializeField] private List<PnjAptitude> aptitudes = new List<PnjAptitude>();
+		[Header("Settings")]
+		[field:SerializeField] public Transform HouseTransform {get; private set;}
 		[field:SerializeField] public NavMeshAgent Agent {get; private set;}
 		[field:SerializeField] public List<PointTime> RoutinePattern {get; private set;} = new List<PointTime>();
-		public int currentStep;
 		[field:SerializeField] public Animator Animator {get; private set;}
-		public event Action<IPnjStates> OnStatesChanged;
-	
-		private Rigidbody[] ragdollRigidbodies;
-		private Collider mainCollider;
-		private ProblemAttraction findProblem;
-		
-		public IPnjStates PnjStates {get; private set;}
-		private IPnjStates pendingRequest;
-
+		[Header("Aptitude")]
 		[field:SerializeField] public AuditionCast Audition {get; private set;}
 		[field:SerializeField] public VisionCone Vision {get; private set;}
 		[field:SerializeField] public KillZone KillZone {get; private set;}
-		//[field:SerializeField] public PnjPatience Patience {get; private set;}
-		
-		[field:SerializeField]  public bool isAlertedBySound = false;
+		[field:SerializeField]  public bool IsAlertedBySound {get; private set;} = false;
+		public event Action<IPnjStates> OnStatesChanged;
+		private int currentStep;
+		private Rigidbody[] ragdollRigidbodies;
+		private Collider mainCollider;
+		private ProblemAttraction findProblem;
+		private List<PnjAptitude> aptitudes = new List<PnjAptitude>();
+		public IPnjStates PnjStates {get; private set;}
+		private IPnjStates pendingRequest;
 		private float soundAlertTimer = 0f;
 		#endregion
 		#region Configuration
@@ -60,7 +59,6 @@ namespace Goblfin.PnjSystem
 			KillZone = GetAptitude<KillZone>();
 			KillZone.enabled =  false;
 			
-			//Patience = GetAptitude<PnjPatience>();
 			if (Vision == null)
 			{
 				Debug.Log("No vision found");
@@ -142,12 +140,12 @@ namespace Goblfin.PnjSystem
 		#endregion
 		private void Update()
 		{
-			if (isAlertedBySound)
+			if (IsAlertedBySound)
 			{
 				soundAlertTimer -= Time.deltaTime;
 				if (soundAlertTimer <= 0f)
 				{
-					isAlertedBySound = false;
+					IsAlertedBySound = false;
 				}
 			}
 			PnjStates.UpdateState(this);
@@ -159,12 +157,10 @@ namespace Goblfin.PnjSystem
 			    && CanEnter(StatePriority.Resolve)  
 			    && Communication.IsFree
 			    && findProblem.TryFindProblem(out ElementSimulation element, out TypeOfProblem type)
-			    && Communication.TryTake(this))
+			    && Communication.TryTake(this) && this.PnjStates is not ScareState)
 			{
 				RequestState(new FindAResolveState(element, type));
 			}
-			
-			
 			if (CanEnter(StatePriority.Following) && TryFindChasingFriend(out BrainPnj friend))
 				RequestState(new FollowFriend(friend));
 			
@@ -211,7 +207,7 @@ namespace Goblfin.PnjSystem
 		
 		public void TriggerSoundAlert(float duration = 2f)
 		{
-			isAlertedBySound = true;
+			IsAlertedBySound = true;
 			soundAlertTimer = duration;
 		}
 		
@@ -220,7 +216,6 @@ namespace Goblfin.PnjSystem
 			if (!CanEnter(StatePriority.Suspicious)) return;
 			RequestState(new SurpriseState(target));
 		}
-
 		private void HandleTargetSound(ISondDetected target, Transform source)
 		{
 			TriggerSoundAlert(3f);
@@ -228,7 +223,6 @@ namespace Goblfin.PnjSystem
 			if (!CanEnter(StatePriority.Intrigue)) return;
 			RequestState(new IntrigueState(target, source));
 		}
-		
 		private bool TryFindChasingFriend(out BrainPnj friend)
 		{
 			friend = null;
@@ -257,7 +251,6 @@ namespace Goblfin.PnjSystem
 			float rate = targetSpeed > Agent.speed ? 3 : 8;
 			Agent.speed = Mathf.MoveTowards(Agent.speed, targetSpeed, rate * Time.deltaTime);
 		}
-		
 		public void SetSpeedImmediate(float speed)
 		{
 			targetSpeed = speed;

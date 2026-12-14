@@ -29,6 +29,7 @@ namespace Goblfin
         }
         public void RatGoTo(IRatState state)
         {
+            if (!Agent.enabled) return;
             PnjStates?.Exit(this);
             PnjStates = state;
             targetSpeed = state.TargetSpeed;
