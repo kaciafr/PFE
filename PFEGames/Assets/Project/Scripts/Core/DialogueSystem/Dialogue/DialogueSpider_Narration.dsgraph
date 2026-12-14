@@ -1,0 +1,1114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 61
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 12501, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: DialogueSpider_Narration
+  m_EditorClassIdentifier: UnityEditor.dll::Unity.GraphToolkit.Editor.Implementation.GraphObjectImp
+  m_GraphModel:
+    rid: 3836385401800491009
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3836385401800491009
+      type: {class: GraphModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 3154646656857251409
+          m_Value1: 12674588922900537831
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 519ed99d6b8ec72be76196f7782fe5af
+        m_Name: 
+        m_GraphNodeModels:
+        - rid: 3836385401800491012
+        - rid: 3836385401800491030
+        - rid: 3836385401800491041
+        - rid: 3836385401800491054
+        - rid: 3836385401800491065
+        - rid: 3836385401800491076
+        - rid: 3836385401800491087
+        - rid: 3836385401800491094
+        - rid: 3836385401800491105
+        - rid: 3836385401800491114
+        - rid: 3836385401800491200
+        m_GraphWireModels:
+        - rid: 3836385401800491048
+        - rid: 3836385401800491103
+        - rid: 3836385401800491104
+        - rid: 3836385401800491106
+        - rid: 3836385401800491113
+        m_GraphStickyNoteModels: []
+        m_GraphPlacematModels: []
+        m_GraphVariableModels: []
+        m_GraphPortalModels: []
+        m_SectionModels:
+        - rid: 3836385401800491010
+        m_LocalSubgraphs: []
+        m_LastKnownBounds:
+          serializedVersion: 2
+          x: 355.3333
+          y: 608
+          width: 4417.9995
+          height: 511.33325
+        m_GraphElementMetaData:
+        - m_Guid:
+            m_Value0: 3765502068999536377
+            m_Value1: 15728774706684623966
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: f93eb7672ec041345efc15d842d547da
+          m_Category: 0
+          m_Index: 0
+        - m_Guid:
+            m_Value0: 7855201242283278688
+            m_Value1: 2937913609115744497
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 60818045e947036df138219cdc90c528
+          m_Category: 0
+          m_Index: 1
+        - m_Guid:
+            m_Value0: 1321977927368203339
+            m_Value1: 4112182976416792976
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 4b5cb0b9eb9b58129041bb38a1681139
+          m_Category: 0
+          m_Index: 2
+        - m_Guid:
+            m_Value0: 13590696787718249980
+            m_Value1: 16134415794050641060
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: fc1dfdc9b8da9bbca42cd74eaef5e8df
+          m_Category: 2
+          m_Index: 0
+        - m_Guid:
+            m_Value0: 2619725732934215859
+            m_Value1: 7330037382710433034
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: b3687e98ac225b240a15cad22986b965
+          m_Category: 0
+          m_Index: 3
+        - m_Guid:
+            m_Value0: 2006881470870253949
+            m_Value1: 1652116728558374890
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 7df1889910e0d91beacf334d697fed16
+          m_Category: 0
+          m_Index: 4
+        - m_Guid:
+            m_Value0: 9236384454118685272
+            m_Value1: 10814963222403636071
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 583aaf7cb93a2e80675b482ac0771696
+          m_Category: 0
+          m_Index: 5
+        - m_Guid:
+            m_Value0: 2227795547695055039
+            m_Value1: 1002865413070954430
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: bf808f4c3fb8ea1ebe9f9e9fc7e4ea0d
+          m_Category: 0
+          m_Index: 6
+        - m_Guid:
+            m_Value0: 17026917953898375575
+            m_Value1: 13244040933837687209
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 9769d5a5aac34beca9c920340f49ccb7
+          m_Category: 0
+          m_Index: 7
+        - m_Guid:
+            m_Value0: 14668805672289384003
+            m_Value1: 6249069588335257147
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 43360b500a1192cb3b666b7dae27b956
+          m_Category: 2
+          m_Index: 1
+        - m_Guid:
+            m_Value0: 4441459645765559785
+            m_Value1: 8662840463396603595
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: e9a51616043ca33dcb86a2f680973878
+          m_Category: 2
+          m_Index: 2
+        - m_Guid:
+            m_Value0: 11804553641574655600
+            m_Value1: 16550940452252672600
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 70e6196afe32d2a358e22993a6c0b0e5
+          m_Category: 0
+          m_Index: 8
+        - m_Guid:
+            m_Value0: 5617347505691734839
+            m_Value1: 7018472634305519704
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 37b3ae60cbd3f44d58a094e9ac9f6661
+          m_Category: 2
+          m_Index: 3
+        - m_Guid:
+            m_Value0: 407163181143153703
+            m_Value1: 15910566789081340912
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 27dca789c188a605f01b526632b0cddc
+          m_Category: 2
+          m_Index: 4
+        - m_Guid:
+            m_Value0: 4817061377141000972
+            m_Value1: 3013863919638110711
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 0c4bbef5cca3d942f761654b4465d329
+          m_Category: 0
+          m_Index: 9
+        - m_Guid:
+            m_Value0: 10144295433790666346
+            m_Value1: 18075980784877986172
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 6ab6b543f3c6c78c7c6170d1c0c8dafa
+          m_Category: 0
+          m_Index: 10
+        m_EntryPoint:
+          rid: 3836385401800491012
+        m_Graph:
+          rid: 3836385401800491011
+    - rid: 3836385401800491010
+      type: {class: SectionModel, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 7719355577532972114
+          m_Value1: 2329725507289415623
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 527cc8b5ffa8206bc7ff266601d95420
+        m_Version: 2
+        m_Items: []
+        m_Title: 
+    - rid: 3836385401800491011
+      type: {class: DSDialogueGraph, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491012
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 3765502068999536377
+          m_Value1: 15728774706684623966
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: f93eb7672ec041345efc15d842d547da
+        m_Version: 2
+        m_Position: {x: 355.63132, y: 655.2943}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491013
+          - rid: 3836385401800491014
+          - rid: 3836385401800491015
+          - rid: 3836385401800491016
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491017
+    - rid: 3836385401800491013
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Intro 1
+    - rid: 3836385401800491014
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Tiens encore un autre\u2026 \xC0 la vue de la tronche tu ne dois pas \xEAtre plus d\xE9brouillard que le dernier mais bon\u2026 Je suppose que tu veux aller \xE0 l'\xE9tage du dessus."
+    - rid: 3836385401800491015
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491016
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 3836385401800491017
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491030
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 7855201242283278688
+          m_Value1: 2937913609115744497
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 60818045e947036df138219cdc90c528
+        m_Version: 2
+        m_Position: {x: 1312.2106, y: 620.26355}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491031
+          - rid: 3836385401800491032
+          - rid: 3836385401800491033
+          - rid: 3836385401800491034
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491035
+    - rid: 3836385401800491031
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Accepte
+    - rid: 3836385401800491032
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Mais ne me d\xE9\xE7ois pas comme les autres avant toi, ma patience a des limites."
+    - rid: 3836385401800491033
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 1
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491034
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 11400000, guid: 72d37151ca6e8d44395ecb74f39cc734, type: 2}
+    - rid: 3836385401800491035
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491041
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 1321977927368203339
+          m_Value1: 4112182976416792976
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 4b5cb0b9eb9b58129041bb38a1681139
+        m_Version: 2
+        m_Position: {x: 1786.2678, y: 626.90466}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491042
+          - rid: 3836385401800491043
+          - rid: 3836385401800491044
+          - rid: 3836385401800491045
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491046
+    - rid: 3836385401800491042
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Intro 2
+    - rid: 3836385401800491043
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Et bien je t'aide si tu arrives \xE0 faire taire ses sacs \xE0 viande d\u2019humains d\xE9go\xFBtants. Ils ne font que glousser et manger et mastiquer bruyamment."
+    - rid: 3836385401800491044
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491045
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 3836385401800491046
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491048
+      type: {class: WireModel, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 13590696787718249980
+          m_Value1: 16134415794050641060
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: fc1dfdc9b8da9bbca42cd74eaef5e8df
+        m_Version: 2
+        m_FromPortReference:
+          m_NodeModelGuid:
+            m_Value0: 2619725732934215859
+            m_Value1: 7330037382710433034
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: b3687e98ac225b240a15cad22986b965
+          m_UniqueId: NextDialogue
+          m_PortDirection: 2
+          m_PortOrientation: 0
+          m_Title: Next Dialogue
+        m_ToPortReference:
+          m_NodeModelGuid:
+            m_Value0: 17026917953898375575
+            m_Value1: 13244040933837687209
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: 9769d5a5aac34beca9c920340f49ccb7
+          m_UniqueId: DialogueConnection
+          m_PortDirection: 1
+          m_PortOrientation: 0
+          m_Title: Dialogue Connection
+    - rid: 3836385401800491054
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 2619725732934215859
+          m_Value1: 7330037382710433034
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: b3687e98ac225b240a15cad22986b965
+        m_Version: 2
+        m_Position: {x: 2242.319, y: 622.029}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491055
+          - rid: 3836385401800491056
+          - rid: 3836385401800491057
+          - rid: 3836385401800491058
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491059
+    - rid: 3836385401800491055
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Intro 3
+    - rid: 3836385401800491056
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Rooh et puis tant que t\u2019y es donne-moi le couvre-chef du bonhomme tout triste au bout de table. Je pourrais l\u2019ajouter \xE0 ma collection de troph\xE9es."
+    - rid: 3836385401800491057
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491058
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 3836385401800491059
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491065
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 2006881470870253949
+          m_Value1: 1652116728558374890
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 7df1889910e0d91beacf334d697fed16
+        m_Version: 2
+        m_Position: {x: 2770.426, y: 635.47235}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491066
+          - rid: 3836385401800491067
+          - rid: 3836385401800491068
+          - rid: 3836385401800491069
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491070
+    - rid: 3836385401800491066
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Rien fait
+    - rid: 3836385401800491067
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Je sais que vous \xEAtes une des esp\xE8ces les plus malignes, mais je t\u2019ai demand\xE9 de faire quelque chose nan ?"
+    - rid: 3836385401800491068
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491069
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 3836385401800491070
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491076
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 9236384454118685272
+          m_Value1: 10814963222403636071
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 583aaf7cb93a2e80675b482ac0771696
+        m_Version: 2
+        m_Position: {x: 3239.1592, y: 629.6423}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491077
+          - rid: 3836385401800491078
+          - rid: 3836385401800491079
+          - rid: 3836385401800491080
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491081
+    - rid: 3836385401800491077
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Humains faits
+    - rid: 3836385401800491078
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Enfiiiiin merciiii. Je n\u2019en pouvais plus de ses grands singes qui se prennent pour plus qu\u2019ils ne sont. Je me sens \xE0 nouveau bien et je vais pouvoir profiter du cr\xE9pitement du feu de ma chemin\xE9e sans un brouhaha incessant. Tu es le premier \xE0 avoir accompli cet exploit je suis impressionn\xE9e. Rapporte-moi le truc qui brille qui \xE9tait sur la t\xEAte de la grande asperge pour que le l\u2019ajoute a mes troph\xE9es et je te ferai passer."
+    - rid: 3836385401800491079
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491080
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 3836385401800491081
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491087
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 2227795547695055039
+          m_Value1: 1002865413070954430
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: bf808f4c3fb8ea1ebe9f9e9fc7e4ea0d
+        m_Version: 2
+        m_Position: {x: 3707.6003, y: 623.3002}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491088
+          - rid: 3836385401800491089
+          - rid: 3836385401800491090
+          - rid: 3836385401800491091
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491092
+    - rid: 3836385401800491088
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Couronne rendue
+    - rid: 3836385401800491089
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Aaahh enfin, je te remercie de me ramener ce troph\xE9e, je vais pouvoir me la p\xE9ter \xE0 la prochaine r\xE9union des cr\xE9atures clandestines. Je n\u2019aime pas bien les amis de la grande asperge toute triste. Mais lui \xE7a va, il ne parle presque jamais et a la d\xE9licatesse de manger en silence. Mais j\u2019ai en horreur son habitude d\u2019inviter des humains qui ne savent pas se tenir. Tiens d\u2019ailleurs, je t\u2019ai demand\xE9 de les faire taire nan ?? Aller va faire \xE7a, si tu y arrives, je t\u2019aide \xE0 passer."
+    - rid: 3836385401800491090
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491091
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 3836385401800491092
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491094
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 17026917953898375575
+          m_Value1: 13244040933837687209
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 9769d5a5aac34beca9c920340f49ccb7
+        m_Version: 2
+        m_Position: {x: 855.17993, y: 608.0385}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - __option_ChoiceCount
+          - QuestAction
+          - Quest
+          - ChoiceText0
+          - ChoiceText1
+          m_ValueList:
+          - rid: 3836385401800491095
+          - rid: 3836385401800491096
+          - rid: 3836385401800491097
+          - rid: 3836385401800491098
+          - rid: 3836385401800491099
+          - rid: 3836385401800491100
+          - rid: 3836385401800491101
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491102
+    - rid: 3836385401800491095
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Intro 4
+    - rid: 3836385401800491096
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Aller file, si tu fais tout \xE7a tu pourras grimper par ma chemin\xE9e."
+    - rid: 3836385401800491097
+      type: {class: 'Constant`1[[System.Int32, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: 2
+    - rid: 3836385401800491098
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491099
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 3836385401800491100
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: J'y vais !
+    - rid: 3836385401800491101
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Non merci.
+    - rid: 3836385401800491102
+      type: {class: DSMultipleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491103
+      type: {class: WireModel, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 14668805672289384003
+          m_Value1: 6249069588335257147
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 43360b500a1192cb3b666b7dae27b956
+        m_Version: 2
+        m_FromPortReference:
+          m_NodeModelGuid:
+            m_Value0: 3765502068999536377
+            m_Value1: 15728774706684623966
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: f93eb7672ec041345efc15d842d547da
+          m_UniqueId: NextDialogue
+          m_PortDirection: 2
+          m_PortOrientation: 0
+          m_Title: Next Dialogue
+        m_ToPortReference:
+          m_NodeModelGuid:
+            m_Value0: 1321977927368203339
+            m_Value1: 4112182976416792976
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: 4b5cb0b9eb9b58129041bb38a1681139
+          m_UniqueId: DialogueConnection
+          m_PortDirection: 1
+          m_PortOrientation: 0
+          m_Title: Dialogue Connection
+    - rid: 3836385401800491104
+      type: {class: WireModel, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 4441459645765559785
+          m_Value1: 8662840463396603595
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: e9a51616043ca33dcb86a2f680973878
+        m_Version: 2
+        m_FromPortReference:
+          m_NodeModelGuid:
+            m_Value0: 17026917953898375575
+            m_Value1: 13244040933837687209
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: 9769d5a5aac34beca9c920340f49ccb7
+          m_UniqueId: Choice0
+          m_PortDirection: 2
+          m_PortOrientation: 0
+          m_Title: Choice 1
+        m_ToPortReference:
+          m_NodeModelGuid:
+            m_Value0: 7855201242283278688
+            m_Value1: 2937913609115744497
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: 60818045e947036df138219cdc90c528
+          m_UniqueId: DialogueConnection
+          m_PortDirection: 1
+          m_PortOrientation: 0
+          m_Title: Dialogue Connection
+    - rid: 3836385401800491105
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 11804553641574655600
+          m_Value1: 16550940452252672600
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 70e6196afe32d2a358e22993a6c0b0e5
+        m_Version: 2
+        m_Position: {x: 1320.5, y: 889.5}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491107
+          - rid: 3836385401800491108
+          - rid: 3836385401800491109
+          - rid: 3836385401800491110
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491111
+    - rid: 3836385401800491106
+      type: {class: WireModel, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 5617347505691734839
+          m_Value1: 7018472634305519704
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 37b3ae60cbd3f44d58a094e9ac9f6661
+        m_Version: 2
+        m_FromPortReference:
+          m_NodeModelGuid:
+            m_Value0: 17026917953898375575
+            m_Value1: 13244040933837687209
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: 9769d5a5aac34beca9c920340f49ccb7
+          m_UniqueId: Choice1
+          m_PortDirection: 2
+          m_PortOrientation: 0
+          m_Title: Choice 2
+        m_ToPortReference:
+          m_NodeModelGuid:
+            m_Value0: 11804553641574655600
+            m_Value1: 16550940452252672600
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: 70e6196afe32d2a358e22993a6c0b0e5
+          m_UniqueId: DialogueConnection
+          m_PortDirection: 1
+          m_PortOrientation: 0
+          m_Title: Dialogue Connection
+    - rid: 3836385401800491107
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Refus
+    - rid: 3836385401800491108
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Si tu crois pouvoir mieux te demerder  que les autres  vas y hein !
+    - rid: 3836385401800491109
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491110
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 3836385401800491111
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491113
+      type: {class: WireModel, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 407163181143153703
+          m_Value1: 15910566789081340912
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 27dca789c188a605f01b526632b0cddc
+        m_Version: 2
+        m_FromPortReference:
+          m_NodeModelGuid:
+            m_Value0: 1321977927368203339
+            m_Value1: 4112182976416792976
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: 4b5cb0b9eb9b58129041bb38a1681139
+          m_UniqueId: NextDialogue
+          m_PortDirection: 2
+          m_PortOrientation: 0
+          m_Title: Next Dialogue
+        m_ToPortReference:
+          m_NodeModelGuid:
+            m_Value0: 2619725732934215859
+            m_Value1: 7330037382710433034
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: b3687e98ac225b240a15cad22986b965
+          m_UniqueId: DialogueConnection
+          m_PortDirection: 1
+          m_PortOrientation: 0
+          m_Title: Dialogue Connection
+    - rid: 3836385401800491114
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 4817061377141000972
+          m_Value1: 3013863919638110711
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 0c4bbef5cca3d942f761654b4465d329
+        m_Version: 2
+        m_Position: {x: 4345.333, y: 635.3334}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491116
+          - rid: 3836385401800491117
+          - rid: 3836385401800491118
+          - rid: 3836385401800491119
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491120
+    - rid: 3836385401800491116
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Ready
+    - rid: 3836385401800491117
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Et beh, tu ne ch\xF4me pas toi ! Tu es quand m\xEAme plus d\xE9brouillard que les autres de ta famille, sans offense bien s\xFBr. Mais je dois reconna\xEEtre que pour un ptit Gobflin, tu t\u2019en sors bien. Vous n'\xEAtes pas vraiment r\xE9put\xE9 pour votre efficacit\xE9\u2026 Non seulement tu arrives \xE0 faire taire ses grands singes, et en plus tu me rapporte le chapeau brillant ! Aller je te fais passer en premi\xE8re classe. Grimpe dont !\u201D"
+    - rid: 3836385401800491118
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 2
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491119
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 11400000, guid: 72d37151ca6e8d44395ecb74f39cc734, type: 2}
+    - rid: 3836385401800491120
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 
+    - rid: 3836385401800491200
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Guid:
+          m_Value0: 10144295433790666346
+          m_Value1: 18075980784877986172
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 6ab6b543f3c6c78c7c6170d1c0c8dafa
+        m_Version: 2
+        m_Position: {x: 4345.333, y: 900}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_DialogueName
+          - __option_Text
+          - QuestAction
+          - Quest
+          m_ValueList:
+          - rid: 3836385401800491201
+          - rid: 3836385401800491202
+          - rid: 3836385401800491203
+          - rid: 3836385401800491204
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 3836385401800491205
+    - rid: 3836385401800491201
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: Kra-Git Completed
+    - rid: 3836385401800491202
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: "Aller je te fais passer en premi\xE8re classe. Grimpe dont !"
+    - rid: 3836385401800491203
+      type: {class: EnumConstant, ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value:
+          m_EnumType:
+            m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_Value: 0
+        m_EnumType:
+          m_Identification: Goblfin.QuestSystem.QuestAction, Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3836385401800491204
+      type: {class: 'Constant`1[[QuestSO, Core]]', ns: Unity.GraphToolkit.Editor, asm: UnityEditor.GraphToolkitModule}
+      data:
+        m_Value: {fileID: 0}
+    - rid: 3836385401800491205
+      type: {class: DSSingleChoiceDialogueNode, ns: Goblfin.DialogueView.GraphToolkit, asm: Core}
+      data: 

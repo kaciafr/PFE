@@ -267,12 +267,10 @@ namespace Goblfin.PnjSystem
 
 		public void VisionNerf()
 		{
-			throw new NotImplementedException();
 		}
 
 		public void VisionNormal()
 		{
-			throw new NotImplementedException();
 		}
 	}
 }
