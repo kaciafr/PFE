@@ -21,7 +21,7 @@ namespace Goblfin.PnjSystem
 		[field:SerializeField] public KillZone KillZone {get; private set;}
 		[field:SerializeField]  public bool IsAlertedBySound {get; private set;} = false;
 		public event Action<IPnjStates> OnStatesChanged;
-		private int currentStep;
+		public int currentStep;
 		private Rigidbody[] ragdollRigidbodies;
 		private Collider mainCollider;
 		private ProblemAttraction findProblem;
