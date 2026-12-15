@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_GobflinBase
-  m_Shader: {fileID: -6465566751694194690, guid: 48201e7d0376c7a44857e59b522f32e6, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 31b47d5fb5821b246ae6fb07883fa27e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

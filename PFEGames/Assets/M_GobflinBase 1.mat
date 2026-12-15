@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_GobflinBase 1
-  m_Shader: {fileID: -6465566751694194690, guid: 48201e7d0376c7a44857e59b522f32e6, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 31b47d5fb5821b246ae6fb07883fa27e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -56,7 +56,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Noise:
-        m_Texture: {fileID: 2800000, guid: 32fa8f32d91dcba4db43430291bbd353, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
