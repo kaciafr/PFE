@@ -12,68 +12,55 @@ namespace Goblfin.PnjSystem
 		#region Settings
 		[Header("Settings")]
 		[field:SerializeField] public Transform HouseTransform {get; private set;}
-		[field:SerializeField] public NavMeshAgent Agent {get; private set;}
 		[field:SerializeField] public List<PointTime> RoutinePattern {get; private set;} = new List<PointTime>();
 		[field:SerializeField] public Animator Animator {get; private set;}
+		[field:SerializeField, HideInInspector] public NavMeshAgent Agent {get; private set;}
 		[Header("Aptitude")]
-		[field:SerializeField] public AuditionCast Audition {get; private set;}
-		[field:SerializeField] public VisionCone Vision {get; private set;}
-		[field:SerializeField] public KillZone KillZone {get; private set;}
+		[field:SerializeField, HideInInspector] public AuditionCast Audition {get; private set;}
+		[field:SerializeField, HideInInspector] public VisionCone Vision {get; private set;}
+		[field:SerializeField, HideInInspector] public KillZone KillZone {get; private set;}
 		[field:SerializeField]  public bool IsAlertedBySound {get; private set;} = false;
-		public event Action<IPnjStates> OnStatesChanged;
-		public int currentStep;
+		
+		
 		private Rigidbody[] ragdollRigidbodies;
 		private Collider mainCollider;
 		private ProblemAttraction findProblem;
 		private List<PnjAptitude> aptitudes = new List<PnjAptitude>();
+		
 		public IPnjStates PnjStates {get; private set;}
 		private IPnjStates pendingRequest;
 		private float soundAlertTimer = 0f;
+		private float targetSpeed;
+		
+		public event Action<IPnjStates> OnStatesChanged;
+
 		#endregion
 		#region Configuration
 
-		private float targetSpeed;
+		
 		private void Awake()
 		{
 			Agent = GetComponent<NavMeshAgent>();
-
 			ragdollRigidbodies = GetComponentsInChildren<Rigidbody>();
 			mainCollider = GetComponent<Collider>();
-
-			SetRagdollPhysics(false);
-
+			
 			PnjAptitude[] found = GetComponents<PnjAptitude>();
 			aptitudes.AddRange(found);
-
 			foreach (PnjAptitude aptitude in aptitudes)
 			{
 				aptitude.Init(this);
 			}
+			
+			Audition = GetAptitude<AuditionCast>();
+			Vision = GetAptitude<VisionCone>();
+			findProblem = GetAptitude<ProblemAttraction>();
+			KillZone = GetAptitude<KillZone>();
 		}
 		
 		private void Start()
 		{
 			PnjGoTo(new PatrolState(this));
-			findProblem = GetAptitude<ProblemAttraction>();
-			Vision = GetAptitude<VisionCone>();
-			KillZone = GetAptitude<KillZone>();
 			KillZone.enabled =  false;
-			
-			if (Vision == null)
-			{
-				Debug.Log("No vision found");
-			}
-			Audition = GetAptitude<AuditionCast>();
-			if (Audition == null)
-			{
-				Debug.Log("No audition found");
-			}
-			Vision.OnTargetSeen += HandleTargetSeen;
-			Audition.OnHearAlerte += HandleTargetSound;
-			if (findProblem == null)
-			{
-				Debug.Log("IL MANQUE UN TRUC LA");
-			}
 		}
 		
 		public T GetAptitude<T>() where T : PnjAptitude
@@ -89,54 +76,16 @@ namespace Goblfin.PnjSystem
 		private void OnEnable()
 		{
 			PnjRegistry.Register(this);
-			OnRagdoll += KoMode;
-			OnWakeUp += DisableRagdollPhysics;
+			Vision.OnTargetSeen += HandleTargetSeen;
+			Audition.OnHearAlerte += HandleTargetSound;
 		}
 		private void OnDisable()
 		{
 			Vision.OnTargetSeen -= HandleTargetSeen;
 			Audition.OnHearAlerte -= HandleTargetSound;
-			
-			OnRagdoll -= KoMode;
-			OnWakeUp -= DisableRagdollPhysics;
 			PnjRegistry.Unregister(this);
 		}
 
-		#endregion
-		#region Ragdoll
-		private void DisableRagdollPhysics()
-		{
-			Agent.enabled = true;
-			Transform hips = Animator.GetBoneTransform(HumanBodyBones.Hips);
-			Vector3 hipsPos = hips.position;
-			Quaternion hipsRot = hips.rotation;
-
-			SetRagdollPhysics(false);
-
-			if (NavMesh.SamplePosition(hipsPos, out NavMeshHit hit, 5f, NavMesh.AllAreas))
-			{
-				Agent.enabled = false;
-				
-				Quaternion yaw = Quaternion.Euler(0f, hipsRot.eulerAngles.y, 0f);
-				transform.SetPositionAndRotation(hit.position, yaw);
-		    
-				hips.SetPositionAndRotation(hipsPos, hipsRot);
-
-				Agent.Warp(hit.position);
-			}
-		}
-
-		public void SetRagdollPhysics(bool enableRagdoll)
-		{
-			if (ragdollRigidbodies != null)
-			{
-				foreach (Rigidbody rb in ragdollRigidbodies)
-					rb.isKinematic = !enableRagdoll;
-			}
-
-			if (mainCollider != null)
-				mainCollider.enabled = !enableRagdoll;
-		}
 		#endregion
 		private void Update()
 		{
@@ -160,13 +109,14 @@ namespace Goblfin.PnjSystem
 			    && Communication.TryTake(this) && this.PnjStates is not ScareState)
 			{
 				RequestState(new FindAResolveState(element, type));
+				return;
 			}
 			if (CanEnter(StatePriority.Following) && TryFindChasingFriend(out BrainPnj friend))
 				RequestState(new FollowFriend(friend));
 			
 		}
 		#region StateMachinManagement
-
+		
 		public void PnjGoTo(IPnjStates state)
 		{
 			PnjStates?.ExitState(this);
@@ -201,7 +151,6 @@ namespace Goblfin.PnjSystem
 			if (CanEnter(requested.Priority))
 				PnjGoTo(requested);
 		}
-		private void KoMode() => ForceState(new KoState());
 		#endregion
 		#region PnjAptitude
 		
@@ -250,11 +199,6 @@ namespace Goblfin.PnjSystem
 
 			float rate = targetSpeed > Agent.speed ? 3 : 8;
 			Agent.speed = Mathf.MoveTowards(Agent.speed, targetSpeed, rate * Time.deltaTime);
-		}
-		public void SetSpeedImmediate(float speed)
-		{
-			targetSpeed = speed;
-			Agent.speed = speed;
 		}
 		#endregion
 	}

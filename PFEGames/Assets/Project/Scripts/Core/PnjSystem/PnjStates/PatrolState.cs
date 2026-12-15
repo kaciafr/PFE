@@ -1,4 +1,3 @@
-using Goblfin.PnjSystem.Utilities;
 using UnityEngine;
 
 namespace Goblfin.PnjSystem
@@ -7,6 +6,8 @@ namespace Goblfin.PnjSystem
     {
        public StatePriority Priority => StatePriority.NullPriority;
        public float AgentSpeed => GameMetrix.GuardPatrolSpeed;
+       
+       private int currentStep;
 
        private readonly BrainPnj guard;
        private readonly AnimWait anim = new AnimWait();
@@ -34,7 +35,7 @@ namespace Goblfin.PnjSystem
              if (!guard.Agent.pathPending && guard.Agent.remainingDistance <= guard.Agent.stoppingDistance + 0.1f)
              {
                 isWaiting = true;
-                StartWait(brainPnj, guard.RoutinePattern[guard.currentStep]);
+                StartWait(brainPnj, guard.RoutinePattern[currentStep]);
              }
              return;
           }
@@ -83,14 +84,14 @@ namespace Goblfin.PnjSystem
        private void LeavePoint()
        {
           isWaiting = false;
-          guard.currentStep = (guard.currentStep + 1) % guard.RoutinePattern.Count;
+          currentStep = (currentStep + 1) % guard.RoutinePattern.Count;
           GoToCurrentPoint();
        }
 
        private void GoToCurrentPoint()
        {
           if (guard.RoutinePattern.Count == 0) return;
-          guard.Agent.destination = guard.RoutinePattern[guard.currentStep].transform.position;
+          guard.Agent.destination = guard.RoutinePattern[currentStep].transform.position;
        }
     }
 }

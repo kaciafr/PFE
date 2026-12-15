@@ -63,7 +63,6 @@ namespace Goblfin.PnjSystem
 
        public void ExitState(BrainPnj brainPnj)
        {
-          //brainPnj.Patience.AddOrRemovePatience(-10);
           guard.Agent.speed = GameMetrix.GuardPatrolSpeed;
        }
        
