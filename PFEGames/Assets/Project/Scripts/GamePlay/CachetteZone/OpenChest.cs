@@ -30,8 +30,6 @@ namespace Goblfin.Gameplay.CachetteZone
         [SerializeField] private float exitTurnAngle = 180f;
 
         [Header("Yeux")]
-        [SerializeField] private GameObject hiddenEyes;
-        [SerializeField] private Renderer eyesRenderer;
         [SerializeField] private float eyesFadeDuration = 0.4f;
         [SerializeField, Range(0f, 1f)] private float peekAmount = 0.2f;
         [SerializeField] private float peekDelay = 0.3f;
@@ -57,7 +55,6 @@ namespace Goblfin.Gameplay.CachetteZone
             closedRotation = lidChest.localRotation;
             openRotation = closedRotation * Quaternion.Euler(0f, 0f, rotation);
             peekRotation = Quaternion.Slerp(closedRotation, openRotation, peekAmount);
-            eyesMaterial = eyesRenderer.material;
         }
 
         private bool IsPlayerInFront()
@@ -91,7 +88,6 @@ namespace Goblfin.Gameplay.CachetteZone
                 .ChainCallback(() =>
                 {
                     eyesMaterial.SetFloat(GlowId, 0f);
-                    hiddenEyes.SetActive(true);
                 })
                 .Chain(Tween.LocalRotation(lidChest, peekRotation, peekDuration, Ease.OutBack, startDelay: peekDelay))
                 .Group(Tween.Custom(0f, 1f, eyesFadeDuration, v => eyesMaterial.SetFloat(GlowId, v), Ease.OutQuad, startDelay: peekDelay))
@@ -112,7 +108,6 @@ namespace Goblfin.Gameplay.CachetteZone
                 .Group(Tween.EulerAngles(player.transform, startAngles, turnedAngles, jumpDuration, Ease.InOutQuad, startDelay: takeoffDelay))
                 .ChainCallback(() =>
                 {
-                    hiddenEyes.SetActive(false);
                     player.SetVisible(true);
                     player.Animator.Play(AnimIds.Jump, 0.05f);
                 })
