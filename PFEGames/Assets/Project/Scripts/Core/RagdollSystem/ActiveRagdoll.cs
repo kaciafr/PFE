@@ -1,4 +1,3 @@
-using Goblfin.RagdollSystem;
 using UnityEngine;
 
 namespace Goblfin

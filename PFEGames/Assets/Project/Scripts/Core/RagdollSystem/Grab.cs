@@ -1,36 +1,14 @@
 using System.Collections.Generic;
 using Goblfin.PnjSystem;
-using Goblfin.PnjSystem.Utilities;
 using UnityEngine;
 
-namespace Goblfin.RagdollSystem
+namespace Goblfin
 {
 	public class Grab : MonoBehaviour
 	{
 		[SerializeField] private SpringJoint joint;
 		[field:SerializeField] public List<Rigidbody> pointJoint { get; private set; }= new List<Rigidbody>();
-		private ListPointGrab currentTarget;
 		private bool isGrabbing;
-
-		private void OnTriggerEnter(Collider other)
-		{
-			if (isGrabbing) return;
-
-			ListPointGrab pointGrab = other.GetComponentInParent<ListPointGrab>();
-			if (pointGrab == null)
-				return;
-
-			currentTarget = pointGrab;
-			foreach (Rigidbody rb in currentTarget.PointGrab)
-				pointJoint.Add(rb);
-		}
-
-		private void OnTriggerExit(Collider other)
-		{
-			if (isGrabbing) return;
-			currentTarget = null;
-			pointJoint.Clear();
-		}
 
 		public bool IsHolding => joint != null && joint.connectedBody != null;
 
