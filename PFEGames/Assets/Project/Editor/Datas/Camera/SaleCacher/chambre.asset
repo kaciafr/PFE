@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d813f24720e44c0afa84c5aa8adc669, type: 3}
   m_Name: chambre
   m_EditorClassIdentifier: Core::Goblfin.CameraState
-  followOffset: {x: 0, y: -0.04, z: 3.3}
+  followOffset: {x: -2.7, y: 3.58, z: 6.27}
   avoidWalls: 1
-  fov: 35.3
-  screenX: 0
-  screenY: 0.05
+  fov: 35.7
+  screenX: 0.06
+  screenY: 0.18
   followDirection: 1
-  smooth: 20
+  smooth: 1

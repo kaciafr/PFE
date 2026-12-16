@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d813f24720e44c0afa84c5aa8adc669, type: 3}
   m_Name: Toilette
   m_EditorClassIdentifier: Core::Goblfin.CameraState
-  followOffset: {x: 0, y: 3.85, z: 0}
+  followOffset: {x: 0, y: 3.39, z: 1.28}
   avoidWalls: 1
   fov: 37.3
   screenX: 0
   screenY: 0.05
   followDirection: 1
-  smooth: 20
+  smooth: 1

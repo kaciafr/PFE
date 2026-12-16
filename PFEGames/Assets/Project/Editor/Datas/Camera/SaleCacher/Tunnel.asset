@@ -18,4 +18,4 @@ MonoBehaviour:
   screenX: 0
   screenY: 0.05
   followDirection: 1
-  smooth: 20
+  smooth: 1

@@ -18,8 +18,6 @@ namespace Goblfin.CheeseInteracrt
         private void Awake()
         {
             logic = new TableLogic(settings, pnjSit, ratTelekinesi);
-            
-           
         }
 
         private void OnEnable()

@@ -4,6 +4,7 @@ using Goblfin.Player;
 using Goblfin.PnjSystem;
 using Goblfin.State;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Goblfin
 {
@@ -28,6 +29,8 @@ namespace Goblfin
                     Brains.Add(brain);
                 }
             }
+
+            RandomRatPoint();
         }
         private void FixedUpdate()
         {
@@ -103,6 +106,34 @@ namespace Goblfin
             foreach (var ratBrain in Brains)
             {
                 ratBrain.RatGoTo(new RatFear(fearTarget));
+            }
+        }
+        
+        private void RandomRatPoint()
+        {
+            if (Brains == null || Brains.Count == 0) return;
+
+            PointTime[] childPoints = GetComponentsInChildren<PointTime>(true);
+            if (childPoints.Length == 0) return;
+
+            foreach (var brain in Brains)
+            {
+                if (brain != null)
+                    brain.RoutinePattern.Clear();
+            }
+
+            for (int i = childPoints.Length - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (childPoints[i], childPoints[j]) = (childPoints[j], childPoints[i]);
+            }
+            for (int i = 0; i < childPoints.Length; i++)
+            {
+                RatBrain chosenBrain = Brains[Random.Range(0, Brains.Count)];
+                if (chosenBrain != null)
+                {
+                    chosenBrain.RoutinePattern.Add(childPoints[i]);
+                }
             }
         }
     }
