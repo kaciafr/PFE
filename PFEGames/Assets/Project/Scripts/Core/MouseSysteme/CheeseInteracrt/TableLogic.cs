@@ -57,7 +57,6 @@ namespace Goblfin.CheeseInteracrt
 
         private void HandleScareTriggered()
         {
-            Debug.Log("Bouuuuuu");
             foreach (var pnj in pnjSit)
             {
                 pnj.ForceState(new ScareState(pnj));
