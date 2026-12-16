@@ -36,7 +36,6 @@ public class OilPuddle : MonoBehaviour
             coatable.Coat(Coating.Oil);
 
         if (other.GetComponentInParent<ISlippable>() is not { } target) return;
-        if (other.GetComponentInParent<IBlindable>() is { IsBlind: false }) return;
 
         target.Slip(other.transform.forward);
     }

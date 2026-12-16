@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::QuestSO
   <QuestName>k__BackingField: "Retrouver la paix (arraign\xE9 "
   <Description>k__BackingField: 
-  <Requirements>k__BackingField: []
+  <Requirements>k__BackingField:
+  - <Item>k__BackingField: {fileID: 11400000, guid: 1399089e6448a46469eff466dee5ff79, type: 2}
+    <Amount>k__BackingField: 1
   <RemoveItemsOnTurnIn>k__BackingField: 1
