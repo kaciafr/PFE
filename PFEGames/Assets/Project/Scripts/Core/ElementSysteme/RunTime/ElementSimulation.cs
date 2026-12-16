@@ -38,6 +38,7 @@ namespace Goblfin
 		}
 		private void Awake()
 		{
+			if (Collider == null) Collider = GetComponent<Collider>();
 			ElementInfo[] found = GetComponents<ElementInfo>();
 			elementInfos.AddRange(found);
 			foreach (var elementInfo in elementInfos)
@@ -60,8 +61,8 @@ namespace Goblfin
 
 		public void Start()
 		{
-			hot.Stop();
-			burn.Stop();
+			if (hot) hot.Stop();
+			if (burn) burn.Stop();
 			ResetSimulation();
 		}
 

@@ -10,25 +10,16 @@ namespace Goblfin
 {
     public class RatTelekinesie : OverlapTrigger<PlayerManager>
     {
-        public event Action TargetDetected;
-
-        [field: SerializeField] public List<RatBrain> Brains { get; private set; }
-
+        [field:SerializeField,HideInInspector] public List<RatBrain> Brains { get; private set; }
         private PlayerManager currentPlayer;
         private Transform target;
         private bool isFearing;
 
         protected override Color GizmoColor => target == null ? Color.green : Color.red;
 
-        private void Start()
+        protected override void Awake()
         {
-            foreach (var brain in GetComponentsInParent<RatBrain>())
-            {
-                if (!Brains.Contains(brain))
-                {
-                    Brains.Add(brain);
-                }
-            }
+            Brains.AddRange(GetComponentsInChildren<RatBrain>());
 
             RandomRatPoint();
         }
@@ -45,8 +36,6 @@ namespace Goblfin
             currentPlayer = gobflin;
             target = gobflin.transform;
             isFearing = false;
-
-            TargetDetected?.Invoke();
             UpdateRatBehavior();
         }
 
