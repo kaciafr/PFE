@@ -6,16 +6,16 @@ namespace Goblfin.PnjSystem
 	public class SuspiciousState : IPnjStates
 	{
 		public StatePriority Priority =>  StatePriority.NullPriority;
-		public float AgentSpeed { get; }
 		private VisionMeter meter;
 		private IDetected target;
-
+		public float AgentSpeed { get; }
+		
 		public SuspiciousState(IDetected target)
 		{
 			this.target = target;
 		}
-
-		public void EnterState(BrainPnj brainPnj)
+		
+		public void EnterState(BrainPnj humainBrain)
 		{
 			meter.Reset();
 		}
@@ -44,11 +44,11 @@ namespace Goblfin.PnjSystem
 			{
 				brainPnj.PnjGoTo(new PatrolState(brainPnj));
 			}
+			
 		}
 
 		public void ExitState(BrainPnj brainPnj)
 		{
-			
 		}
 	}
 }

@@ -7,7 +7,6 @@ namespace Goblfin.PnjSystem
 	{
 		public StatePriority Priority => StatePriority.Suspicious;
 		public float AgentSpeed => 0;
-		private float timeBeSurprised = GameMetrix.TimeToBeSurprise;
 		private float time;
 		private IDetected target;
 		private Vector3 pnjPos;
@@ -42,7 +41,7 @@ namespace Goblfin.PnjSystem
 			}
 			
 			time += Time.deltaTime;
-			if (time >= timeBeSurprised)
+			if (time >= brainPnj.data.TimeToBeSurprise)
 				brainPnj.PnjGoTo(new ChaseState(target));
 		}
 

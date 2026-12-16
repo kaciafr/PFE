@@ -12,26 +12,26 @@ namespace Goblfin.PnjSystem
             this.objectblock = objectblock;
         }
         
-        public void EnterState(BrainPnj brainPnj)
+        public void EnterState(HumainBrain humainBrain)
         {
-            Communication.SomeoneIsIn(brainPnj);
-            brainPnj.transform.LookAt(objectblock.transform);
+            Communication.SomeoneIsIn(humainBrain);
+            humainBrain.transform.LookAt(objectblock.transform);
         }
         
-        public void UpdateState(BrainPnj brainPnj)
+        public void UpdateState(HumainBrain humainBrain)
         { 
-            brainPnj.Animator.SetTrigger("Kicking");
+            humainBrain.Animator.SetTrigger("Kicking");
             if(objectblock.DoorState is DoorBlockedState)
                 objectblock.Interact();
             else
             {
-                brainPnj.PnjGoTo(new PatrolState(brainPnj));
+                humainBrain.PnjGoTo(new PatrolState(humainBrain));
             }
         }
 
-        public void ExitState(BrainPnj brainPnj)
+        public void ExitState(HumainBrain humainBrain)
         {
-            Communication.EndAction(brainPnj);
+            Communication.EndAction(humainBrain);
         }
     }
 }

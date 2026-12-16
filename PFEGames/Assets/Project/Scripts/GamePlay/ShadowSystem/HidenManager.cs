@@ -61,7 +61,7 @@ namespace Goblfin.Gameplay
 
             float personal = noisy ? GameMetrix.IsPlayerNoise : GameMetrix.IsNotPlayerNoise;
 
-            IReadOnlyList<BrainPnj> all = PnjRegistry.All;
+            IReadOnlyList<HumainBrain> all = PnjRegistry.All;
             for (int i = 0; i < all.Count; i++)
             {
                 VisionCone vision = all[i].GetAptitude<VisionCone>();

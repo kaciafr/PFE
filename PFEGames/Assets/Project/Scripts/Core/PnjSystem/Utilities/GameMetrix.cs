@@ -6,20 +6,6 @@ namespace Goblfin.PnjSystem
 {
 	public static class GameMetrix
 	{
-
-		[Header("GardeSettings")]
-		public static float GuardPatrolSpeed { get; private set; } = 1f;
-		public static float GuardChaseSpeed { get; private set; } = 3;
-		public static float TimeToBeSurprise { get; private set; } = 0.3f;
-		public static float WakeUpTime { get; private set; } = 5f;
-		public static int SearchPointCount = 3;
-		public static float SearchRadius = 2f;        
-		public static float SearchWaitPerPoint = 1.5f;
-		public static float MaxMassGrab{ get; private set; } = 123f;
-		public static float MassNoGrab { get; set; } = 70f;
-		public static float IsPlayerNoise { get; set; } = 0.8f; 
-		public static float IsNotPlayerNoise { get; set; } = 0.5f; 
-
 		public static List<Vector3> SearchPointsGenerated(Vector3 center, float radius, int count)
 		{
 			List<Vector3> points = new List<Vector3>();

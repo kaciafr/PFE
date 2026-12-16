@@ -5,15 +5,15 @@ namespace Goblfin.PnjSystem
 {
 	public static class PnjRegistry
 	{
-		private static readonly List<BrainPnj> all = new List<BrainPnj>();
-		public static IReadOnlyList<BrainPnj> All => all;
+		private static readonly List<HumainBrain> all = new List<HumainBrain>();
+		public static IReadOnlyList<HumainBrain> All => all;
 
-		public static void Register(BrainPnj brain)
+		public static void Register(HumainBrain humainBrain)
 		{
-			if (!all.Contains(brain)) all.Add(brain);
+			if (!all.Contains(humainBrain)) all.Add(humainBrain);
 		}
 
-		public static void Unregister(BrainPnj brain) => all.Remove(brain);
+		public static void Unregister(HumainBrain humainBrain) => all.Remove(humainBrain);
 
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void Reset() => all.Clear();

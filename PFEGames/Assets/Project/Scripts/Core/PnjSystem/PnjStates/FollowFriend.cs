@@ -3,27 +3,27 @@ using UnityEngine;
 {
 	public class FollowFriend : IPnjStates
 	{
-		private BrainPnj friend;
+		private HumainBrain friend;
 		public StatePriority Priority => StatePriority.Following;
 		public float AgentSpeed => GameMetrix.GuardChaseSpeed;
 
-		public FollowFriend(BrainPnj friend)
+		public FollowFriend(HumainBrain friend)
 		{
 			this.friend = friend;
 		}
 
-		public void EnterState(BrainPnj brainPnj)
+		public void EnterState(HumainBrain humainBrain)
 		{
-			brainPnj.Agent.SetDestination(friend.transform.position);
+			humainBrain.Agent.SetDestination(friend.transform.position);
 		}
 
-		public void UpdateState(BrainPnj brainPnj)
+		public void UpdateState(HumainBrain humainBrain)
 		{
 			if(friend.PnjStates is not ChaseState)
-				brainPnj.PnjGoTo(new PatrolState(brainPnj));
+				humainBrain.PnjGoTo(new PatrolState(humainBrain));
 		}
 
-		public void ExitState(BrainPnj brainPnj)
+		public void ExitState(HumainBrain humainBrain)
 		{
 		}
 	}

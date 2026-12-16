@@ -23,7 +23,7 @@ namespace Goblfin.PnjSystem
 		private float lastScanTime;
 		private bool isSeeing;
 		private IDetected currentTarget;
-		private BrainPnj brainPnj;
+		private HumainBrain humainBrain;
 		public event Action<Vector3, IDetected> OnTargetSeen;
 		public event Action<Vector3> Target;
 		public event Action LostTarget;
@@ -31,7 +31,7 @@ namespace Goblfin.PnjSystem
 		protected override void OnEnable()
 		{
 			currentMinFactor = minFactor;
-			brainPnj = GetComponent<BrainPnj>();
+			humainBrain = GetComponent<HumainBrain>();
 			isSeeing = false;
 			meter ??= new VisionMeter(fillSpeed, decaySpeed);   
 			meter.Reset();                                          
@@ -45,7 +45,7 @@ namespace Goblfin.PnjSystem
 			return CanSeePoint(target.transform.position + Vector3.up * 1.2f);
 		}
 
-		public bool SeeFriendChasing(BrainPnj friend)
+		public bool SeeFriendChasing(HumainBrain friend)
 		{
 			if (friend == null || friend.PnjStates is not ChaseState) return false;
 			return CanSeePoint(friend.transform.position + Vector3.up * 1.2f, friend.transform);
@@ -86,7 +86,7 @@ namespace Goblfin.PnjSystem
 
 				float dist = Vector3.Distance(SensorOrigin, target.transform.position);
 
-				float noiseBonus = (brainPnj != null && brainPnj.IsAlertedBySound) ? soundAlertMultiplier : 1f;
+				float noiseBonus = (humainBrain != null && humainBrain.IsAlertedBySound) ? soundAlertMultiplier : 1f;
 
 				if (dist <= contactDistance)
 					meter.Contact();

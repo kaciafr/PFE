@@ -42,7 +42,7 @@ namespace Goblfin.Gameplay
                 DieStateChanged?.Invoke();
                 return;
             }
-            foreach (BrainPnj brainPnj in PnjRegistry.All)
+            foreach (HumainBrain brainPnj in PnjRegistry.All)
             {
                 GobflinStateColor(brainPnj.PnjStates);
             }

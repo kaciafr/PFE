@@ -21,51 +21,51 @@ namespace Goblfin.PnjSystem
 				cachedDetected = dangerTarget.GetComponentInParent<IDetected>();
 		}
 
-		public void EnterState(BrainPnj brainPnj)
+		public void EnterState(HumainBrain humainBrain)
 		{
-			vision = brainPnj.GetAptitude<VisionCone>();
+			vision = humainBrain.GetAptitude<VisionCone>();
 			//brainPnj.Patience.AddOrRemovePatience(0.5f);
 			Debug.Log(nameof(IntrigueState));
-			brainPnj.Agent.updateRotation = false;
-			brainPnj.Agent.SetDestination(targetPosition);
+			humainBrain.Agent.updateRotation = false;
+			humainBrain.Agent.SetDestination(targetPosition);
 		}
 
-		public void UpdateState(BrainPnj brainPnj)
+		public void UpdateState(HumainBrain humainBrain)
 		{
 			if (vision != null && cachedDetected != null && vision.CanSee(cachedDetected))
 			{
-				brainPnj.PnjGoTo(new ChaseState(cachedDetected));
+				humainBrain.PnjGoTo(new ChaseState(cachedDetected));
 				return; 
 			}
 			
-			Vector3 direction = brainPnj.transform.position - targetPosition;
+			Vector3 direction = humainBrain.transform.position - targetPosition;
 			direction.y = 0;
 			
 			if (sondTarget != null && sondTarget.Transform != null)
 			{
 				targetPosition = sondTarget.Transform.position;
-				brainPnj.Agent.SetDestination(targetPosition);
+				humainBrain.Agent.SetDestination(targetPosition);
 			}
 			
 			if (direction.sqrMagnitude > 0.001f)
 			{
 				Quaternion targetRotation = Quaternion.LookRotation(direction.normalized) * Quaternion.Euler(0, 180, 0);
-				brainPnj.transform.rotation = Quaternion.Slerp(brainPnj.transform.rotation, targetRotation, Time.deltaTime * 5f);
+				humainBrain.transform.rotation = Quaternion.Slerp(humainBrain.transform.rotation, targetRotation, Time.deltaTime * 5f);
 			}
 			
-			if (!brainPnj.Agent.pathPending && brainPnj.Agent.remainingDistance < 0.2f /*&& brainPnj.Patience.CurrentPatienceType >= PnjPatience.PatienceType.Anxious*/)
-				brainPnj.PnjGoTo(new SearchState(brainPnj,targetPosition));
+			if (!humainBrain.Agent.pathPending && humainBrain.Agent.remainingDistance < 0.2f /*&& brainPnj.Patience.CurrentPatienceType >= PnjPatience.PatienceType.Anxious*/)
+				humainBrain.PnjGoTo(new SearchState(humainBrain,targetPosition));
 
 			if (targetPosition == null)
 			{
-				brainPnj.PnjGoTo((new PatrolState(brainPnj)));
+				humainBrain.PnjGoTo((new PatrolState(humainBrain)));
 			}
 			
 		}
 
-		public void ExitState(BrainPnj brainPnj)
+		public void ExitState(HumainBrain humainBrain)
 		{
-			brainPnj.Agent.updateRotation = true;
+			humainBrain.Agent.updateRotation = true;
 		}
 	}
 }

@@ -4,23 +4,23 @@ namespace Goblfin.PnjSystem
 {
     public static class Communication
     {
-        private static BrainPnj owner;
+        private static HumainBrain owner;
 
         public static bool IsFree => owner == null;
 
-        public static bool TryTake(BrainPnj brain)
+        public static bool TryTake(HumainBrain humainBrain)
         {
-            if (owner != null && owner != brain) return false;
-            owner = brain;
+            if (owner != null && owner != humainBrain) return false;
+            owner = humainBrain;
             return true;
         }
 
-        public static void EndAction(BrainPnj brain)
+        public static void EndAction(HumainBrain humainBrain)
         {
-            if (owner == brain) owner = null;      
+            if (owner == humainBrain) owner = null;      
         }
 
-        public static bool SomeoneIsIn(BrainPnj brain) => !TryTake(brain);
+        public static bool SomeoneIsIn(HumainBrain humainBrain) => !TryTake(humainBrain);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset() => owner = null;

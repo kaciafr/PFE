@@ -27,27 +27,27 @@ namespace Goblfin.PnjSystem
           this.elementSim = elementSim;
        }
 
-       public void EnterState(BrainPnj brain)
+       public void EnterState(HumainBrain humainBrain)
        {
-          resolveAptitude = brain.GetAptitude<ProblemAttraction>();
+          resolveAptitude = humainBrain.GetAptitude<ProblemAttraction>();
 
-          brain.Agent.isStopped = false;
+          humainBrain.Agent.isStopped = false;
 
-          searchPoints = GameMetrix.SearchPointsGenerated(brain.transform.position, 5f, 10);
+          searchPoints = GameMetrix.SearchPointsGenerated(humainBrain.transform.position, 5f, 10);
           currentSearchIndex = 0;
           isWaiting = false;
           handedOver = false;
           nextScan = 0f;
 
           if (searchPoints.Count > 0)
-             brain.Agent.SetDestination(searchPoints[0]);
+             humainBrain.Agent.SetDestination(searchPoints[0]);
        }
 
-       public void UpdateState(BrainPnj brain)
+       public void UpdateState(HumainBrain humainBrain)
        {
           if (elementSim == null || !elementSim.IsOnFire || searchPoints.Count == 0)
           {
-             brain.PnjGoTo(new PatrolState(brain));
+             humainBrain.PnjGoTo(new PatrolState(humainBrain));
              return;
           }
 
@@ -59,7 +59,7 @@ namespace Goblfin.PnjSystem
                  && resolveAptitude.TryFindResolution(ResolveRegistry.WhatForWhat(problem), out ResolutionSource source))
              {
                 handedOver = true;
-                brain.PnjGoTo(new ResolveState(elementSim, source));
+                humainBrain.PnjGoTo(new ResolveState(elementSim, source));
                 return;
              }
           }
@@ -68,26 +68,26 @@ namespace Goblfin.PnjSystem
           if (isWaiting)
           {
              timer -= Time.deltaTime;
-             if (timer <= 0f) GoToNextPoint(brain);
+             if (timer <= 0f) GoToNextPoint(humainBrain);
           }
-          else if (!brain.Agent.pathPending && brain.Agent.remainingDistance < 0.5f)
+          else if (!humainBrain.Agent.pathPending && humainBrain.Agent.remainingDistance < 0.5f)
           {
              isWaiting = true;
              timer = GameMetrix.SearchWaitPerPoint;
           }
        }
 
-       public void ExitState(BrainPnj brain)
+       public void ExitState(HumainBrain humainBrain)
        {
-          brain.Agent.speed = GameMetrix.GuardPatrolSpeed;
-          if (!handedOver) Communication.EndAction(brain);
+          humainBrain.Agent.speed = GameMetrix.GuardPatrolSpeed;
+          if (!handedOver) Communication.EndAction(humainBrain);
        }
 
-       private void GoToNextPoint(BrainPnj brain)
+       private void GoToNextPoint(HumainBrain humainBrain)
        {
           currentSearchIndex = (currentSearchIndex + 1) % searchPoints.Count;
           isWaiting = false;
-          brain.Agent.SetDestination(searchPoints[currentSearchIndex]);
+          humainBrain.Agent.SetDestination(searchPoints[currentSearchIndex]);
        }
     }
 }

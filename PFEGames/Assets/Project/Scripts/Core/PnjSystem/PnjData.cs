@@ -1,0 +1,17 @@
+using UnityEngine;
+
+namespace Goblfin.PnjSystem
+{
+    public class PnjData : ScriptableObject
+    {
+        [field:SerializeField] public float GuardPatrolSpeed { get; private set; } = 1f;
+        [field:SerializeField] public float GuardChaseSpeed { get; private set; } = 3;
+        [field:SerializeField] public float TimeToBeSurprise { get; private set; } = 0.3f;
+        [field:SerializeField] public float WakeUpTime { get; private set; } = 5f;
+        [field:SerializeField] public int SearchPointCount = 3;
+        [field:SerializeField] public float SearchRadius = 2f;        
+        [field:SerializeField] public float SearchWaitPerPoint = 1.5f;
+        [field:SerializeField] public float IsPlayerNoise { get; set; } = 0.8f; 
+        [field:SerializeField] public float IsNotPlayerNoise { get; set; } = 0.5f; 
+    }
+}

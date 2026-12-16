@@ -16,15 +16,15 @@ namespace Goblfin.PnjSystem
         private bool isWakingUp;
         private readonly AnimWait anim = new AnimWait();
 
-        public void EnterState(BrainPnj brainPnj)
+        public void EnterState(HumainBrain humainBrain)
         {
-            brainPnj.Agent.enabled = false;
-            brainPnj.Animator.SetTrigger("KO");
+            humainBrain.Agent.enabled = false;
+            humainBrain.Animator.SetTrigger("KO");
             wakeUpTime = 0f;
             isWakingUp = false;
         }
 
-        public void UpdateState(BrainPnj brainPnj)
+        public void UpdateState(HumainBrain humainBrain)
         {
             if (!isWakingUp)
             {
@@ -32,7 +32,7 @@ namespace Goblfin.PnjSystem
                 if (wakeUpTime > maxWakeUpTime)
                 {
                     isWakingUp = true;
-                    anim.Begin(brainPnj.Animator, WakeUpHash, WakeUpTimeout);
+                    anim.Begin(humainBrain.Animator, WakeUpHash, WakeUpTimeout);
                 }
                 return;
             }
@@ -42,18 +42,18 @@ namespace Goblfin.PnjSystem
                 return;
 
             isWakingUp = false;
-            brainPnj.PnjGoTo(new SearchState(brainPnj, brainPnj.transform.position));
+            humainBrain.PnjGoTo(new SearchState(humainBrain, humainBrain.transform.position));
         }
 
-        public void ExitState(BrainPnj brainPnj)
+        public void ExitState(HumainBrain humainBrain)
         {
-            if (isWakingUp && brainPnj.Animator != null)
+            if (isWakingUp && humainBrain.Animator != null)
             {
                 anim.Cancel(WakeUpHash);
                 isWakingUp = false;
             }
 
-            brainPnj.Agent.enabled = true;
+            humainBrain.Agent.enabled = true;
         }
     }
 }

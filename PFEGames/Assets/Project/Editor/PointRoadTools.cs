@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Projet.Tools
 {
-    [CustomEditor(typeof(BrainPnj))]
+    [CustomEditor(typeof(HumainBrain))]
     public class PointRoadTools : UnityEditor.Editor
     {
        private bool placingPoints = false;
@@ -15,7 +15,7 @@ namespace Projet.Tools
        {
           DrawDefaultInspector();
 
-          BrainPnj brain = (BrainPnj)target;
+          HumainBrain humainBrain = (HumainBrain)target;
 
           EditorGUILayout.Space();
 
@@ -24,7 +24,7 @@ namespace Projet.Tools
              if (GUILayout.Button("Activer placement de points (clic dans la Scene)"))
              {
                 placingPoints = true;
-                EnsureRouteParent(brain);
+                EnsureRouteParent(humainBrain);
              }
           }
           else
@@ -37,21 +37,21 @@ namespace Projet.Tools
           if (GUILayout.Button("Vider la routine"))
           {
              // détruit aussi les GameObjects, pas juste la liste
-             foreach (PointTime pt in brain.RoutinePattern)
+             foreach (PointTime pt in humainBrain.RoutinePattern)
              {
                 if (pt != null)
                    Undo.DestroyObjectImmediate(pt.gameObject);
              }
 
-             brain.RoutinePattern.Clear();
-             EditorUtility.SetDirty(brain);
+             humainBrain.RoutinePattern.Clear();
+             EditorUtility.SetDirty(humainBrain);
           }
        }
 
-       private void EnsureRouteParent(BrainPnj brain)
+       private void EnsureRouteParent(HumainBrain humainBrain)
        {
           // si un parent existe déjà (nommé d'après le garde), on le réutilise
-          string parentName = $"{brain.gameObject.name}_PatrolRoute";
+          string parentName = $"{humainBrain.gameObject.name}_PatrolRoute";
           GameObject existing = GameObject.Find(parentName);
 
           if (existing != null)
@@ -70,7 +70,7 @@ namespace Projet.Tools
        {
           if (!placingPoints) return;
 
-          BrainPnj brain = (BrainPnj)target;
+          HumainBrain humainBrain = (HumainBrain)target;
           Event e = Event.current;
 
           if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
@@ -85,15 +85,15 @@ namespace Projet.Tools
 
              if (Physics.Raycast(ray, out RaycastHit hit))
              {
-                GameObject point = new GameObject($"PatrolPoint_{brain.RoutinePattern.Count}");
+                GameObject point = new GameObject($"PatrolPoint_{humainBrain.RoutinePattern.Count}");
                 point.transform.position = hit.point;
                 point.transform.SetParent(routeParent); // <- rangé dans le parent
 
                 PointTime pt = point.AddComponent<PointTime>();
-                brain.RoutinePattern.Add(pt);
+                humainBrain.RoutinePattern.Add(pt);
 
                 Undo.RegisterCreatedObjectUndo(point, "Créer point de patrouille");
-                EditorUtility.SetDirty(brain);
+                EditorUtility.SetDirty(humainBrain);
              }
 
              e.Use();

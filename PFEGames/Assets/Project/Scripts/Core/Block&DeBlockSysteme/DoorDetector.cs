@@ -26,7 +26,7 @@ namespace Goblfin
                 return;
             }
 
-            var pnj = other.GetComponentInParent<BrainPnj>();
+            var pnj = other.GetComponentInParent<HumainBrain>();
             if (pnj == null) return;
 
             if (IsBlockedFor(pnj))
@@ -39,7 +39,7 @@ namespace Goblfin
         {
             if (other.gameObject.layer == blockerLayer) return;
 
-            var pnj = other.GetComponentInParent<BrainPnj>();
+            var pnj = other.GetComponentInParent<HumainBrain>();
             if (pnj != null && !IsBlockedFor(pnj))
                 TryOpen(pnj);
         }
@@ -62,7 +62,7 @@ namespace Goblfin
             }
         }
 
-        private bool IsBlockedFor(BrainPnj pnj)
+        private bool IsBlockedFor(HumainBrain pnj)
         {
             if (!IsBlocked) return false;
 
@@ -76,7 +76,7 @@ namespace Goblfin
             return false;
         }
 
-        private void TryOpen(BrainPnj pnj)
+        private void TryOpen(HumainBrain pnj)
         {
             if (door.isOpen) return;
 

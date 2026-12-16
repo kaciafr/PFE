@@ -9,25 +9,25 @@ namespace Goblfin.PnjSystem
        
        private int currentStep;
 
-       private readonly BrainPnj guard;
+       private readonly HumainBrain guard;
        private readonly AnimWait anim = new AnimWait();
        private PointTime currentPoint;
        private float waitTimer;
        private bool isWaiting;
        private bool finished;
 
-       public PatrolState(BrainPnj brainPnj)
+       public PatrolState(HumainBrain humainBrain)
        {
-          guard = brainPnj;
+          guard = humainBrain;
        }
 
-       public void EnterState(BrainPnj brainPnj)
+       public void EnterState(HumainBrain humainBrain)
        {
           isWaiting = false;
           GoToCurrentPoint();
        }
 
-       public void UpdateState(BrainPnj brainPnj)
+       public void UpdateState(HumainBrain humainBrain)
        {
           if (guard.RoutinePattern.Count == 0) return;
           if (!isWaiting)
@@ -35,7 +35,7 @@ namespace Goblfin.PnjSystem
              if (!guard.Agent.pathPending && guard.Agent.remainingDistance <= guard.Agent.stoppingDistance + 0.1f)
              {
                 isWaiting = true;
-                StartWait(brainPnj, guard.RoutinePattern[currentStep]);
+                StartWait(humainBrain, guard.RoutinePattern[currentStep]);
              }
              return;
           }
@@ -50,16 +50,16 @@ namespace Goblfin.PnjSystem
           if (anim.IsRunning && anim.Tick(Time.deltaTime))
           {
              finished = true;
-             currentPoint.Finish(brainPnj);
+             currentPoint.Finish(humainBrain);
           }
 
           if (waitTimer > 0f || anim.IsRunning) return;
 
-          if (!finished) currentPoint.Finish(brainPnj);
+          if (!finished) currentPoint.Finish(humainBrain);
           LeavePoint();
        }
 
-       public void ExitState(BrainPnj brainPnj)
+       public void ExitState(HumainBrain humainBrain)
        {
           if (anim.IsRunning && currentPoint != null)
              anim.Cancel(currentPoint.TriggerHash);
@@ -67,7 +67,7 @@ namespace Goblfin.PnjSystem
           isWaiting = false;
        }
 
-       private void StartWait(BrainPnj brain, PointTime point)
+       private void StartWait(HumainBrain humainBrain, PointTime point)
        {
           currentPoint = point;
           waitTimer = point.MinTime;
@@ -75,8 +75,8 @@ namespace Goblfin.PnjSystem
 
           if (!point.HasAnimName) return;
 
-          if (brain.Animator != null && AnimWait.HasTrigger(brain.Animator, point.TriggerHash))
-             anim.Begin(brain.Animator, point.TriggerHash, point.AnimDuration + 2f);
+          if (humainBrain.Animator != null && AnimWait.HasTrigger(humainBrain.Animator, point.TriggerHash))
+             anim.Begin(humainBrain.Animator, point.TriggerHash, point.AnimDuration + 2f);
           else
              anim.BeginDelay(point.AnimDuration);
        }

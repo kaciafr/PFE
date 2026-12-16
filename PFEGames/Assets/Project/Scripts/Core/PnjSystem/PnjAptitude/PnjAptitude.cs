@@ -4,11 +4,11 @@ namespace Goblfin.PnjSystem
 {
 	public class PnjAptitude : MonoBehaviour
 	{
-		protected BrainPnj brain;
+		protected BrainPnj humainBrain;
 		
-		public virtual void Init(BrainPnj brain)
+		public virtual void Init(BrainPnj humainBrain)
 		{
-			this.brain = brain;
+			this.humainBrain = humainBrain;
 		}
 		
 	}

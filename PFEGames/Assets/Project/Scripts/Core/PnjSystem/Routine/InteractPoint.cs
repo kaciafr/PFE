@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Goblfin.PnjSystem
 {
     
-    public class InteractPoint : OverlapTrigger<BrainPnj>, IInteractable
+    public class InteractPoint : OverlapTrigger<HumainBrain>, IInteractable
     {
         [Header("Point Stop")]
         
@@ -17,7 +17,7 @@ namespace Goblfin.PnjSystem
         [Header("AnimInfo")]
         [SerializeField] private string animTriggerName;
 
-        private BrainPnj pnj;
+        private HumainBrain pnj;
         [SerializeField] private KillZone killZone;
         public event Action IsBoycotted;
         
@@ -41,19 +41,19 @@ namespace Goblfin.PnjSystem
             IsBoycotted?.Invoke();
         }
 
-        protected override void OnZoneEnter(BrainPnj target)
+        protected override void OnZoneEnter(HumainBrain target)
         {
             base.OnZoneEnter(target);
             
             pnj = target;
         }
 
-        protected override void OnZoneExit(BrainPnj target)
+        protected override void OnZoneExit(HumainBrain target)
         {
             pnj = null;
         }
 
-        public void Interact(BrainPnj target)
+        public void Interact(HumainBrain target)
         {
             pnj = target;
             Debug.Log(pnj);

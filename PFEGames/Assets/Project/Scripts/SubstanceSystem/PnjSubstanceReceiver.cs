@@ -3,27 +3,27 @@ using UnityEngine;
 
 namespace Goblfin.TrapSystem
 {
-    [RequireComponent(typeof(BrainPnj))]
+    [RequireComponent(typeof(HumainBrain))]
     public class PnjSubstanceReceiver : MonoBehaviour, ISlippable, IBlindable
     {
-        private BrainPnj brain;
+        private HumainBrain humainBrain;
         private int blindVersion;
 
         public bool IsBlind { get; private set; }
 
-        private void Awake() => brain = GetComponent<BrainPnj>();
+        private void Awake() => humainBrain = GetComponent<HumainBrain>();
 
         public void Slip(Vector3 direction)
         {
-            if (brain.PnjStates is KoState) return;
-            brain.ForceState(new KoState());
+            if (humainBrain.PnjStates is KoState) return;
+            humainBrain.ForceState(new KoState());
         }
 
         public async void Blind(float duration)
         {
             int version = ++blindVersion;
             IsBlind = true;
-            brain.Vision.VisionNerf();
+            humainBrain.Vision.VisionNerf();
 
             try
             {
@@ -37,7 +37,7 @@ namespace Goblfin.TrapSystem
             if (version != blindVersion) return;
 
             IsBlind = false;
-            brain.Vision.VisionNormal();
+            humainBrain.Vision.VisionNormal();
         }
 
         [ContextMenu("Test Slip")]

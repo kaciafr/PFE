@@ -14,25 +14,25 @@ namespace Goblfin.PnjSystem
 		{
 			this.problem = problem;
 		}
-		public void EnterState(BrainPnj brainPnj)
+		public void EnterState(HumainBrain humainBrain)
 		{
 			Debug.Log("Broke state entered");
-			brainPnj.Animator.SetBool("ResolveAction", isResolving);
-			brainPnj.Agent.SetDestination(problem.transform.position);
-			resolveAptitude = brainPnj.GetAptitude<ResolveProblem>();
+			humainBrain.Animator.SetBool("ResolveAction", isResolving);
+			humainBrain.Agent.SetDestination(problem.transform.position);
+			resolveAptitude = humainBrain.GetAptitude<ResolveProblem>();
 			
 		}
-		public void UpdateState(BrainPnj brainPnj)
+		public void UpdateState(HumainBrain humainBrain)
 		{
 			if (problem == null || problem.CurrentState is not BurningState)
 			{
-				brainPnj.PnjGoTo(new PatrolState(brainPnj));
+				humainBrain.PnjGoTo(new PatrolState(humainBrain));
 				return;
 			}
 			
 			if(resolveAptitude == null)
 			{
-				brainPnj.PnjGoTo(new PatrolState(brainPnj));
+				humainBrain.PnjGoTo(new PatrolState(humainBrain));
 				return;
 			}
 
@@ -40,10 +40,10 @@ namespace Goblfin.PnjSystem
 			{
 				if (isResolving)
 				{
-					FaceFire(brainPnj);
+					FaceFire(humainBrain);
 					isResolving = false;
 					resolveAptitude.Resolve(problem);
-					brainPnj.Agent.SetDestination(problem.transform.position);
+					humainBrain.Agent.SetDestination(problem.transform.position);
 				}
 				return;
 			}
@@ -52,21 +52,21 @@ namespace Goblfin.PnjSystem
 			{
 				isResolving = true;
 			}
-			FaceFire(brainPnj);
+			FaceFire(humainBrain);
 		}
 
-		public void ExitState(BrainPnj brainPnj)
+		public void ExitState(HumainBrain humainBrain)
 		{
 		}
 		
-		private void FaceFire(BrainPnj brainPnj)
+		private void FaceFire(HumainBrain humainBrain)
 		{
-			Vector3 dir = problem.transform.position - brainPnj.transform.position;
+			Vector3 dir = problem.transform.position - humainBrain.transform.position;
 			dir.y = 0f;
 			if (dir.sqrMagnitude < 0.001f) return;
 
-			brainPnj.transform.rotation = Quaternion.RotateTowards(
-				brainPnj.transform.rotation, Quaternion.LookRotation(dir), 360f *0.2f);
+			humainBrain.transform.rotation = Quaternion.RotateTowards(
+				humainBrain.transform.rotation, Quaternion.LookRotation(dir), 360f *0.2f);
 		}
 	
 	}
