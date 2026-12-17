@@ -9,17 +9,17 @@ namespace Goblfin.CheeseInteracrt
     public class TableLogic
     {
         private readonly TableData settings;
-        private readonly List<HumainBrain> pnjSit;
+        private readonly List<BrainPnj> pnjSit;
         private readonly RatTelekinesie  ratTelekinesie;
         
         public event Action<Transform> CheeseDetected;
         public event Action ScareTriggered;
 
-        public TableLogic(TableData settings, List<HumainBrain> pnjSit, RatTelekinesie ratTelekinesie)
+        public TableLogic(TableData settings, List<BrainPnj> pnjSit, RatTelekinesie ratTelekinesie)
         {
             this.settings = settings;
             this.ratTelekinesie = ratTelekinesie;
-            this.pnjSit = pnjSit ?? new List<HumainBrain>();
+            this.pnjSit = pnjSit ?? new List<BrainPnj>();
         }
         
         public void OnEnable()
@@ -59,7 +59,7 @@ namespace Goblfin.CheeseInteracrt
         {
             foreach (var pnj in pnjSit)
             {
-                pnj.ForceState(new ScareState(pnj));
+                pnj.ForceState(new ScareState());
             }
         }
         

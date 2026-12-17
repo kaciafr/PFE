@@ -12,19 +12,20 @@ namespace Goblfin.PnjSystem
         public float AgentSpeed => 0;
 
         private float wakeUpTime;
-        private float maxWakeUpTime = GameMetrix.WakeUpTime;
+        private float maxWakeUpTime;
         private bool isWakingUp;
         private readonly AnimWait anim = new AnimWait();
 
-        public void EnterState(HumainBrain humainBrain)
+        public void EnterState(BrainPnj brainPnj)
         {
-            humainBrain.Agent.enabled = false;
-            humainBrain.Animator.SetTrigger("KO");
+            maxWakeUpTime = brainPnj.data.WakeUpTime;
+            brainPnj.Agent.enabled = false;
+            brainPnj.Animator.SetTrigger("KO");
             wakeUpTime = 0f;
             isWakingUp = false;
         }
 
-        public void UpdateState(HumainBrain humainBrain)
+        public void UpdateState(BrainPnj brainPnj)
         {
             if (!isWakingUp)
             {
@@ -32,7 +33,7 @@ namespace Goblfin.PnjSystem
                 if (wakeUpTime > maxWakeUpTime)
                 {
                     isWakingUp = true;
-                    anim.Begin(humainBrain.Animator, WakeUpHash, WakeUpTimeout);
+                    anim.Begin(brainPnj.Animator, WakeUpHash, WakeUpTimeout);
                 }
                 return;
             }
@@ -42,18 +43,18 @@ namespace Goblfin.PnjSystem
                 return;
 
             isWakingUp = false;
-            humainBrain.PnjGoTo(new SearchState(humainBrain, humainBrain.transform.position));
+            brainPnj.PnjGoTo(new SearchState(brainPnj, brainPnj.transform.position));
         }
 
-        public void ExitState(HumainBrain humainBrain)
+        public void ExitState(BrainPnj brainPnj)
         {
-            if (isWakingUp && humainBrain.Animator != null)
+            if (isWakingUp && brainPnj.Animator != null)
             {
                 anim.Cancel(WakeUpHash);
                 isWakingUp = false;
             }
 
-            humainBrain.Agent.enabled = true;
+            brainPnj.Agent.enabled = true;
         }
     }
 }

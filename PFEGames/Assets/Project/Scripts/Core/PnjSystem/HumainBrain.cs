@@ -9,27 +9,11 @@ namespace Goblfin.PnjSystem
 {
 	public class HumainBrain : BrainPnj
 	{
-		#region Settings
+
 		private ProblemAttraction findProblem;
 		private IPnjStates pendingRequest;
 		private float targetSpeed;
 		
-		public event Action<IPnjStates> OnStatesChanged;
-
-		#endregion
-		private void Start()
-		{
-			PnjGoTo(new PatrolState(this));
-			KillZone.enabled =  false;
-		}
-		private void OnEnable()
-		{
-			PnjRegistry.Register(this);
-		}
-		private void OnDisable()
-		{
-			PnjRegistry.Unregister(this);
-		}
 		protected override void Think()
 		{
 			base.Think();

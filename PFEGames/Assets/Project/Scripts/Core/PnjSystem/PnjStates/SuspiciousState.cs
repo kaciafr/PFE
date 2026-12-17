@@ -8,16 +8,17 @@ namespace Goblfin.PnjSystem
 		public StatePriority Priority =>  StatePriority.NullPriority;
 		private VisionMeter meter;
 		private IDetected target;
-		public float AgentSpeed { get; }
+		public float AgentSpeed { get; set; }
 		
 		public SuspiciousState(IDetected target)
 		{
 			this.target = target;
 		}
 		
-		public void EnterState(BrainPnj humainBrain)
+		public void EnterState(BrainPnj brainPnj)
 		{
 			meter.Reset();
+			AgentSpeed = brainPnj.data.GuardPatrolSpeed;
 		}
 
 		public void UpdateState(BrainPnj brainPnj)

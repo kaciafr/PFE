@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace Goblfin.PnjSystem
 {
+    [CreateAssetMenu (fileName = "Data", menuName = "PnjSystem/Data")]
     public class PnjData : ScriptableObject
     {
         [field:SerializeField] public float GuardPatrolSpeed { get; private set; } = 1f;

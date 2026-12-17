@@ -16,8 +16,8 @@ namespace Goblfin.PnjSystem
         {
             Current?.ExitState(settings);
             Current = state;
-            settings.Move.SetTargetSpeed(state.AgentSpeed);
             Current?.EnterState(settings);
+            settings.Move.SetTargetSpeed(state.AgentSpeed);
         }
         
         public void ForceState(IPnjStates state) => PnjGoTo(state);

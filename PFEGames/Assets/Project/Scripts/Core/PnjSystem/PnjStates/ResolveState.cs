@@ -8,7 +8,7 @@ namespace Goblfin.PnjSystem
        private enum Phase { GoToSource, GoToProblem }
 
        public StatePriority Priority => StatePriority.Resolve;
-       public float AgentSpeed => GameMetrix.GuardChaseSpeed;
+       public float AgentSpeed { get; set; }
 
        private readonly ElementSimulation elementSim;
        private readonly ResolutionSource resolutionSource;
@@ -23,27 +23,29 @@ namespace Goblfin.PnjSystem
           this.resolutionSource = resolutionSource;
        }
 
-       public void EnterState(HumainBrain humainBrain)
+       public void EnterState(BrainPnj brainPnj)
        {
-          grabThings = humainBrain.GetAptitude<GrabThings>();
-          resolveProblem = humainBrain.GetAptitude<ResolveProblem>();
+          AgentSpeed = brainPnj.data.GuardChaseSpeed;
+          
+          grabThings = brainPnj.GetAptitude<GrabThings>();
+          resolveProblem = brainPnj.GetAptitude<ResolveProblem>();
 
-          humainBrain.Agent.isStopped = false;
-          humainBrain.Agent.SetDestination(resolutionSource.transform.position);
+          brainPnj.Agent.isStopped = false;
+          brainPnj.Agent.SetDestination(resolutionSource.transform.position);
           phase = Phase.GoToSource;
           arrivedTimer = 0f;
        }
 
-       public void UpdateState(HumainBrain humainBrain)
+       public void UpdateState(BrainPnj brainPnj)
        {
           if (resolveProblem == null || elementSim == null || resolutionSource == null
               || !elementSim.IsOnFire)
           {
-             humainBrain.PnjGoTo(new PatrolState(humainBrain));
+             brainPnj.PnjGoTo(new PatrolState(brainPnj));
              return;
           }
 
-          if (humainBrain.Agent.remainingDistance <= humainBrain.Agent.stoppingDistance + 0.5f)
+          if (brainPnj.Agent.remainingDistance <= brainPnj.Agent.stoppingDistance + 0.5f)
           {
              switch (phase)
              {
@@ -51,22 +53,23 @@ namespace Goblfin.PnjSystem
                    if (grabThings.Grab(resolutionSource.gameObject))
                    {
                       phase = Phase.GoToProblem;
-                      humainBrain.Agent.SetDestination(elementSim.transform.position);
+                      brainPnj.Agent.SetDestination(elementSim.transform.position);
                    }
-                   else if (Arrived(humainBrain))
+                   else if (Arrived(brainPnj))
                    {
                       arrivedTimer += Time.deltaTime;
                       if (arrivedTimer > 1f)
                       {
-                         humainBrain.PnjGoTo(new SearchState(humainBrain, humainBrain.transform.position));
+                         brainPnj.PnjGoTo(new SearchState(brainPnj, brainPnj.transform.position));
                       }
                    }
                    break;
 
                 case Phase.GoToProblem:
                    if (resolveProblem.CloseToTheProbleme(elementSim))
+                      
                    {
-                      humainBrain.Agent.speed = 0;
+                      brainPnj.Agent.speed = 0;
                       resolveProblem.Resolve(elementSim);
                    }
 
@@ -75,14 +78,14 @@ namespace Goblfin.PnjSystem
           }
        }
 
-       public void ExitState(HumainBrain humainBrain)
+       public void ExitState(BrainPnj brainPnj)
        {
           grabThings?.UnGrab();
-          humainBrain.Agent.isStopped = false;
-          Communication.EndAction(humainBrain);
+          brainPnj.Agent.isStopped = false;
+          Communication.EndAction(brainPnj);
        }
 
-       private static bool Arrived(HumainBrain humainBrain) =>
-          !humainBrain.Agent.pathPending && humainBrain.Agent.remainingDistance <= humainBrain.Agent.stoppingDistance + 0.5f;
+       private static bool Arrived(BrainPnj brainPnj) =>
+          !brainPnj.Agent.pathPending && brainPnj.Agent.remainingDistance <= brainPnj.Agent.stoppingDistance + 0.5f;
     }
 }

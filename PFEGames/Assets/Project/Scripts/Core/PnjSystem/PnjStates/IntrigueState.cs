@@ -5,7 +5,7 @@ namespace Goblfin.PnjSystem
 	public class IntrigueState : IPnjStates
 	{
 		public StatePriority Priority => StatePriority.Intrigue;
-		public float AgentSpeed => GameMetrix.GuardPatrolSpeed;
+		public float AgentSpeed {get; set;}
 		private Vector3 targetPosition;
 		private ISondDetected sondTarget;
 		private Transform dangerTarget;
@@ -21,51 +21,52 @@ namespace Goblfin.PnjSystem
 				cachedDetected = dangerTarget.GetComponentInParent<IDetected>();
 		}
 
-		public void EnterState(HumainBrain humainBrain)
+		public void EnterState(BrainPnj brainPnj)
 		{
-			vision = humainBrain.GetAptitude<VisionCone>();
+			AgentSpeed = brainPnj.data.GuardPatrolSpeed;
+			vision = brainPnj.GetAptitude<VisionCone>();
 			//brainPnj.Patience.AddOrRemovePatience(0.5f);
 			Debug.Log(nameof(IntrigueState));
-			humainBrain.Agent.updateRotation = false;
-			humainBrain.Agent.SetDestination(targetPosition);
+			brainPnj.Agent.updateRotation = false;
+			brainPnj.Agent.SetDestination(targetPosition);
 		}
 
-		public void UpdateState(HumainBrain humainBrain)
+		public void UpdateState(BrainPnj brainPnj)
 		{
 			if (vision != null && cachedDetected != null && vision.CanSee(cachedDetected))
 			{
-				humainBrain.PnjGoTo(new ChaseState(cachedDetected));
+				brainPnj.PnjGoTo(new ChaseState(cachedDetected));
 				return; 
 			}
 			
-			Vector3 direction = humainBrain.transform.position - targetPosition;
+			Vector3 direction = brainPnj.transform.position - targetPosition;
 			direction.y = 0;
 			
 			if (sondTarget != null && sondTarget.Transform != null)
 			{
 				targetPosition = sondTarget.Transform.position;
-				humainBrain.Agent.SetDestination(targetPosition);
+				brainPnj.Agent.SetDestination(targetPosition);
 			}
 			
 			if (direction.sqrMagnitude > 0.001f)
 			{
 				Quaternion targetRotation = Quaternion.LookRotation(direction.normalized) * Quaternion.Euler(0, 180, 0);
-				humainBrain.transform.rotation = Quaternion.Slerp(humainBrain.transform.rotation, targetRotation, Time.deltaTime * 5f);
+				brainPnj.transform.rotation = Quaternion.Slerp(brainPnj.transform.rotation, targetRotation, Time.deltaTime * 5f);
 			}
 			
-			if (!humainBrain.Agent.pathPending && humainBrain.Agent.remainingDistance < 0.2f /*&& brainPnj.Patience.CurrentPatienceType >= PnjPatience.PatienceType.Anxious*/)
-				humainBrain.PnjGoTo(new SearchState(humainBrain,targetPosition));
+			if (!brainPnj.Agent.pathPending && brainPnj.Agent.remainingDistance < 0.2f /*&& brainPnj.Patience.CurrentPatienceType >= PnjPatience.PatienceType.Anxious*/)
+				brainPnj.PnjGoTo(new SearchState(brainPnj,targetPosition));
 
 			if (targetPosition == null)
 			{
-				humainBrain.PnjGoTo((new PatrolState(humainBrain)));
+				brainPnj.PnjGoTo((new PatrolState(brainPnj)));
 			}
 			
 		}
 
-		public void ExitState(HumainBrain humainBrain)
+		public void ExitState(BrainPnj brainPnj)
 		{
-			humainBrain.Agent.updateRotation = true;
+			brainPnj.Agent.updateRotation = true;
 		}
 	}
 }

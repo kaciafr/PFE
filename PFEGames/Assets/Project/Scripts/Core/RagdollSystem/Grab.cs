@@ -9,6 +9,8 @@ namespace Goblfin
 		[SerializeField] private SpringJoint joint;
 		[field:SerializeField] public List<Rigidbody> pointJoint { get; private set; }= new List<Rigidbody>();
 		private bool isGrabbing;
+		
+		[SerializeField] private float grabForce = 23f;
 
 		public bool IsHolding => joint != null && joint.connectedBody != null;
 
@@ -28,7 +30,7 @@ namespace Goblfin
 				return;
 			}
 
-			if (pointJoint[0].mass > GameMetrix.MaxMassGrab)
+			if (pointJoint[0].mass > grabForce)
 			{
 				Debug.Log("Trop lourd");
 				return;

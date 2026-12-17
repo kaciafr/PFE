@@ -65,6 +65,7 @@ GameObject:
   - component: {fileID: 2572104419722307994}
   - component: {fileID: 5328876125150662768}
   - component: {fileID: 1771850931801409226}
+  - component: {fileID: 1535185321233854311}
   m_Layer: 0
   m_Name: Nape
   m_TagString: Untagged
@@ -168,7 +169,27 @@ MonoBehaviour:
   hot: {fileID: 6036974937700529082}
   burn: {fileID: 3089601118189055988}
   root: {fileID: 3359714246639714339}
-  vfxManager: {fileID: 0}
+  vfxManager: {fileID: 1535185321233854311}
+--- !u!114 &1535185321233854311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3359714246639714339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4cae5f598e5a664b9378d865e68fe1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::Goblfin.VFXManager
+  renderers: []
+  visuals:
+  - state: 0
+    vfx: {fileID: 3354952500470580404}
+    material: {fileID: 0}
+  - state: 1
+    vfx: {fileID: 6316576544576116986}
+    material: {fileID: 0}
 --- !u!1001 &3354805739608162350
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -226,6 +247,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fae56390502084a42aa42dcf229784a9, type: 3}
+--- !u!1 &3354952500470580404 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 428318617945242, guid: fae56390502084a42aa42dcf229784a9, type: 3}
+  m_PrefabInstance: {fileID: 3354805739608162350}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4487223386809929936 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1210197191061721342, guid: fae56390502084a42aa42dcf229784a9, type: 3}
@@ -313,5 +339,10 @@ ParticleSystem:
 --- !u!4 &5143676498195778718 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1210197191061721342, guid: 81636b04a7031e841947b07d8e4b0c88, type: 3}
+  m_PrefabInstance: {fileID: 6316713453420862560}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6316576544576116986 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 428318617945242, guid: 81636b04a7031e841947b07d8e4b0c88, type: 3}
   m_PrefabInstance: {fileID: 6316713453420862560}
   m_PrefabAsset: {fileID: 0}

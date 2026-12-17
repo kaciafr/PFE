@@ -11,7 +11,7 @@ namespace Goblfin
 			Debug.Log("Entering BurningState");
 			
 			currentHealth = element.GetInfo<Health>();
-			element.vfxManager.VfxState(VFXManager.States.fire);
+			element.VFXManager.VfxState(VFXManager.States.fire);
 		}
 
 		public void Update(ElementSimulation element)

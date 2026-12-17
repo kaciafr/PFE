@@ -10,7 +10,7 @@ namespace Goblfin
         public void Enter(ElementSimulation element)
         {
             Debug.Log("Entering NormalState");
-            element.vfxManager.VfxState(VFXManager.States.normal);
+            element.VFXManager.VfxState(VFXManager.States.normal);
         }
 
         public void Update(ElementSimulation element)

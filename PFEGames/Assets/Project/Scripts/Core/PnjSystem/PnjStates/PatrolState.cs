@@ -5,29 +5,27 @@ namespace Goblfin.PnjSystem
     public class PatrolState : IPnjStates
     {
        public StatePriority Priority => StatePriority.NullPriority;
-       public float AgentSpeed => GameMetrix.GuardPatrolSpeed;
-       
+       public float AgentSpeed { get; set; }
        private int currentStep;
 
-       private readonly HumainBrain guard;
+       private readonly BrainPnj guard;
        private readonly AnimWait anim = new AnimWait();
        private PointTime currentPoint;
        private float waitTimer;
        private bool isWaiting;
        private bool finished;
-
-       public PatrolState(HumainBrain humainBrain)
+       public PatrolState(BrainPnj brainPnj)
        {
-          guard = humainBrain;
+          guard = brainPnj;
        }
-
-       public void EnterState(HumainBrain humainBrain)
+       public void EnterState(BrainPnj brainPnj)
        {
+          AgentSpeed = brainPnj.data.GuardPatrolSpeed;
           isWaiting = false;
           GoToCurrentPoint();
        }
 
-       public void UpdateState(HumainBrain humainBrain)
+       public void UpdateState(BrainPnj brainPnj)
        {
           if (guard.RoutinePattern.Count == 0) return;
           if (!isWaiting)
@@ -35,7 +33,7 @@ namespace Goblfin.PnjSystem
              if (!guard.Agent.pathPending && guard.Agent.remainingDistance <= guard.Agent.stoppingDistance + 0.1f)
              {
                 isWaiting = true;
-                StartWait(humainBrain, guard.RoutinePattern[currentStep]);
+                StartWait(brainPnj, guard.RoutinePattern[currentStep]);
              }
              return;
           }
@@ -50,24 +48,24 @@ namespace Goblfin.PnjSystem
           if (anim.IsRunning && anim.Tick(Time.deltaTime))
           {
              finished = true;
-             currentPoint.Finish(humainBrain);
+             currentPoint.Finish(brainPnj);
           }
 
           if (waitTimer > 0f || anim.IsRunning) return;
 
-          if (!finished) currentPoint.Finish(humainBrain);
+          if (!finished) currentPoint.Finish(brainPnj);
           LeavePoint();
        }
 
-       public void ExitState(HumainBrain humainBrain)
+       public void ExitState(BrainPnj brainPnj)
        {
           if (anim.IsRunning && currentPoint != null)
              anim.Cancel(currentPoint.TriggerHash);
 
           isWaiting = false;
        }
-
-       private void StartWait(HumainBrain humainBrain, PointTime point)
+       
+       private void StartWait(BrainPnj humainBrain, PointTime point)
        {
           currentPoint = point;
           waitTimer = point.MinTime;

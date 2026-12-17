@@ -6,7 +6,7 @@ namespace Goblfin.Gameplay
 	{
 		[Header("References")]
 		[SerializeField] private Renderer targetRenderer;
-		[SerializeField] private ShaderManager shaderManager;
+		private ShaderManager shaderManager;
 		
 		[Header("Change Color Settings")]
 		[SerializeField] private float speed = 1f;
@@ -33,6 +33,7 @@ namespace Goblfin.Gameplay
 		
 		private void Awake()
 		{
+			shaderManager = FindAnyObjectByType<ShaderManager>();
 			Material source = targetRenderer.sharedMaterial;
 			mat = new Material(source);
 

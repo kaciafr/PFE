@@ -16,9 +16,8 @@ namespace Goblfin.PnjSystem
 			lastKnownPosition = target.transform.position;
 		}
 		public StatePriority Priority => StatePriority.Chase;
-		public float AgentSpeed => GameMetrix.GuardChaseSpeed;
-
-		public void EnterState(HumainBrain humainBrain)
+		public float AgentSpeed { get; set;}
+		public void EnterState(BrainPnj humainBrain)
 		{
 			Debug.Log("Chase State");
 			humainBrain.KillZone.enabled = true;
@@ -26,9 +25,9 @@ namespace Goblfin.PnjSystem
 			nextReachCheck = Time.time + 0.5f;
 		}
 
-		public void UpdateState(HumainBrain humainBrain)
+		public void UpdateState(BrainPnj brainPnj)
 		{
-			var canSee = humainBrain.Vision.CanSee(target);
+			var canSee = brainPnj.Vision.CanSee(target);
 			if (canSee)
 			{
 				lastKnownPosition = target.transform.position;
@@ -41,19 +40,19 @@ namespace Goblfin.PnjSystem
 					                    && thrower.InRange(lastKnownPosition)
 					                    && !thrower.CanReach(lastKnownPosition))
 					{
-						humainBrain.PnjGoTo(new ThrowState(target));
+						brainPnj.PnjGoTo(new ThrowState(target));
 						return;
 					}
 				}
-				humainBrain.Agent.SetDestination(lastKnownPosition);
+				brainPnj.Agent.SetDestination(lastKnownPosition);
 			}
-			if (!canSee && !humainBrain.Agent.pathPending && humainBrain.Agent.remainingDistance < 0.2f)
-				humainBrain.PnjGoTo(new SearchState(humainBrain,lastKnownPosition));
+			if (!canSee && !brainPnj.Agent.pathPending && brainPnj.Agent.remainingDistance < 0.2f)
+				brainPnj.PnjGoTo(new SearchState(brainPnj,lastKnownPosition));
 		}
 
-		public void ExitState(HumainBrain humainBrain)
+		public void ExitState(BrainPnj brainPnj)
 		{
-			humainBrain.KillZone.enabled = false;
+			brainPnj.KillZone.enabled = false;
 		}
 	}
 }

@@ -8,40 +8,43 @@ namespace Goblfin.PnjSystem
     public class SearchState : IPnjStates
     {
 	    public StatePriority Priority => StatePriority.Searching;
-       public float AgentSpeed => GameMetrix.GuardPatrolSpeed;
+       public float AgentSpeed { get; set;}
+       
        private float timer;
-       private HumainBrain guard;
+       private BrainPnj guard;
        private int currentSearchIndex;
        private Vector3 lastTargetPos;
        private List<Vector3> searchPoints = new List<Vector3>();
        private bool isWaiting;
-
-       private int searchPointCount = GameMetrix.SearchPointCount;
-       public SearchState(HumainBrain guard, Vector3 lastTargetPos)
+       
+       private int searchPointCount;
+       public SearchState(BrainPnj guard, Vector3 lastTargetPos)
        {
           this.guard = guard;
           this.lastTargetPos = lastTargetPos;
        }
-
-       public void EnterState(HumainBrain humainBrain)
-       { 
+       public void EnterState(BrainPnj brainPnj)
+       {
+          searchPointCount = brainPnj.data.SearchPointCount;
+          AgentSpeed = brainPnj.data.GuardPatrolSpeed;
+          var radius = brainPnj.data.SearchRadius;
+          
           timer = 0f;
           currentSearchIndex = 0;
           isWaiting = false;
           
           searchPointCount += 1;
-          searchPoints = GameMetrix.SearchPointsGenerated(lastTargetPos, GameMetrix.SearchRadius, searchPointCount);
+          searchPoints = GameMetrix.SearchPointsGenerated(lastTargetPos, radius, searchPointCount);
 
           if (searchPoints.Count > 0)
-             humainBrain.Agent.SetDestination(searchPoints[0]);
-          
+             brainPnj.Agent.SetDestination(searchPoints[0]);
        }
 
-       public void UpdateState(HumainBrain humainBrain)
+       public void UpdateState(BrainPnj brainPnj)
        {
           if (searchPoints.Count == 0)
           {
-             humainBrain.PnjGoTo(new PatrolState(guard));
+             brainPnj.PnjGoTo(new PatrolState(guard));
              return;
           }
 
@@ -49,35 +52,34 @@ namespace Goblfin.PnjSystem
           {
              timer -= Time.deltaTime;
              if (timer <= 0f)
-                GoToNextPoint(humainBrain);
+                GoToNextPoint(brainPnj);
           }
           else
           {
-             if (!humainBrain.Agent.pathPending && humainBrain.Agent.remainingDistance < 0.5f)
+             if (!brainPnj.Agent.pathPending && brainPnj.Agent.remainingDistance < 0.5f)
              {
                 isWaiting = true;
-                timer = GameMetrix.SearchWaitPerPoint;
+                timer = searchPointCount;
              }
           }
        }
 
-       public void ExitState(HumainBrain humainBrain)
+       public void ExitState(BrainPnj brainPnj)
        {
-          guard.Agent.speed = GameMetrix.GuardPatrolSpeed;
        }
        
-       private void GoToNextPoint(HumainBrain humainBrain)
+       private void GoToNextPoint(BrainPnj brainPnj )
        {
           currentSearchIndex++;
 
           if (currentSearchIndex >= searchPoints.Count)
           {
-             humainBrain.PnjGoTo(new PatrolState(guard));
+             brainPnj.PnjGoTo(new PatrolState(guard));
              return;
           }
 
           isWaiting = false;
-          humainBrain.Agent.SetDestination(searchPoints[currentSearchIndex]);
+          brainPnj.Agent.SetDestination(searchPoints[currentSearchIndex]);
        }
     }
 }

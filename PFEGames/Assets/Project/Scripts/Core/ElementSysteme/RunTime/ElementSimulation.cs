@@ -25,7 +25,7 @@ namespace Goblfin
 		[Header("References")]
 		[SerializeField] private GameObject root;
 		
-		[field:SerializeField] public VFXManager  vfxManager;
+		[field:SerializeField] public VFXManager  VFXManager { get; private set; }
 
 		public GameObject Root
 		{
@@ -38,6 +38,7 @@ namespace Goblfin
 		}
 		private void Awake()
 		{
+			VFXManager = GetComponent<VFXManager>();
 			if (Collider == null) Collider = GetComponent<Collider>();
 			ElementInfo[] found = GetComponents<ElementInfo>();
 			elementInfos.AddRange(found);

@@ -20,7 +20,7 @@ namespace Goblfin.PnjSystem
 
         private void Awake() => triggerHash = Animator.StringToHash(targetAnimName);
 
-        public void Finish(HumainBrain pnj)
+        public void Finish(BrainPnj pnj)
         {
             if (interacted || interactPoint == null || pnj == null) return;
             interacted = true;

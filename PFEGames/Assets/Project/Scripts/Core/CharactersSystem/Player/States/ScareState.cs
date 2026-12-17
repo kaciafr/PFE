@@ -7,31 +7,28 @@ namespace Goblfin.Player.States
     {
 
         public StatePriority Priority => StatePriority.KaijuPriority;
-        public float AgentSpeed => GameMetrix.GuardChaseSpeed + 1;
-        public ScareState(HumainBrain humainBrain)
-        {
-        }
-        public void EnterState(HumainBrain humainBrain)
+        public float AgentSpeed { get; set;}
+        public void EnterState(BrainPnj brainPnj)
         {
             Debug.Log("Entering ScareState");
+            AgentSpeed =  brainPnj.data.GuardChaseSpeed + 1;
         }
 
-        public void UpdateState(HumainBrain humainBrain)
+        public void UpdateState(BrainPnj brainPnj)
         {
-            if (humainBrain.Agent == null || !humainBrain.Agent.enabled || humainBrain.HouseTransform == null)
+            if (brainPnj.Agent == null || !brainPnj.Agent.enabled || brainPnj.HouseTransform == null)
                 return;
 
-            humainBrain.Agent.SetDestination(humainBrain.HouseTransform.position);
+            brainPnj.Agent.SetDestination(brainPnj.HouseTransform.position);
 
-            if (!humainBrain.Agent.pathPending && humainBrain.Agent.remainingDistance <= humainBrain.Agent.stoppingDistance + 0.25f)
+            if (!brainPnj.Agent.pathPending && brainPnj.Agent.remainingDistance <= brainPnj.Agent.stoppingDistance + 0.25f)
             {
-                humainBrain.gameObject.SetActive(false);
+                brainPnj.gameObject.SetActive(false);
             }
         }
 
-        public void ExitState(HumainBrain humainBrain)
+        public void ExitState(BrainPnj brainPnj)
         {
-            
         }
     }
 }

@@ -59,7 +59,7 @@ namespace Goblfin.Gameplay
             lastNoisy = noisy;
             lastHidden = hidden;
 
-            float personal = noisy ? GameMetrix.IsPlayerNoise : GameMetrix.IsNotPlayerNoise;
+            float personal = noisy ? player.Settings.StartToMakeNoise : 0;
 
             IReadOnlyList<HumainBrain> all = PnjRegistry.All;
             for (int i = 0; i < all.Count; i++)

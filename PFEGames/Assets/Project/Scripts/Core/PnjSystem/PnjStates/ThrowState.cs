@@ -6,10 +6,10 @@ namespace Goblfin.PnjSystem
     {
         public StatePriority Priority => StatePriority.Chase;
         public float AgentSpeed => 0;
-
+        
         private static readonly int ThrowHash = Animator.StringToHash("Throw");
-        private const float ThrowInterval = 2.5f;     // durée du geste + une pause : à régler sur la longueur du clip
-        private const float LostSightGrace = 5f;      // un rayon qui clignote ne le fait pas quitter l'état
+        private const float ThrowInterval = 2.5f;
+        private const float LostSightGrace = 5f;  
 
         private readonly IDetected target;
         private ThrowThingsManager thrower;
@@ -18,28 +18,28 @@ namespace Goblfin.PnjSystem
         private float nextThrowTime;
         private float lostSightTimer;
         private float previousSpeed;
-
+        
         public ThrowState(IDetected target)
         {
             this.target = target;
         }
-
-        public void EnterState(HumainBrain humainBrain)
+        
+        public void EnterState(BrainPnj brainPnj)
         {
             Debug.Log("Throw State");
-            thrower = humainBrain.GetAptitude<ThrowThingsManager>();
-            vision = humainBrain.GetAptitude<VisionCone>();
+            thrower = brainPnj.GetAptitude<ThrowThingsManager>();
+            vision = brainPnj.GetAptitude<VisionCone>();
 
-            previousSpeed = humainBrain.Agent.speed;
-            humainBrain.Agent.ResetPath();
-            humainBrain.Agent.velocity = Vector3.zero;      
+            previousSpeed = brainPnj.Agent.speed;
+            brainPnj.Agent.ResetPath();
+            brainPnj.Agent.velocity = Vector3.zero;      
 
             nextReachCheck = Time.time + 0.5f;
             nextThrowTime = Time.time;                    
             lostSightTimer = 0f;
         }
 
-        public void UpdateState(HumainBrain humainBrain)
+        public void UpdateState(BrainPnj brainPnj)
         {
             Vector3 targetPos = target.transform.position;
 
@@ -48,7 +48,7 @@ namespace Goblfin.PnjSystem
                 lostSightTimer += Time.deltaTime;
                 if (lostSightTimer > LostSightGrace)
                 {
-                    humainBrain.PnjGoTo(new SearchState(humainBrain, targetPos)); 
+                    brainPnj.PnjGoTo(new SearchState(brainPnj, targetPos)); 
                     return;
                 }
             }
@@ -60,13 +60,13 @@ namespace Goblfin.PnjSystem
             if (target == null || thrower == null || vision == null
                 || (thrower.RocksLeft == 0 && Time.time >= nextThrowTime))
             {
-                humainBrain.PnjGoTo(new SearchState(humainBrain, humainBrain.transform.position));
+                brainPnj.PnjGoTo(new SearchState(brainPnj, brainPnj.transform.position));
                 return;
             }
             
             if (!thrower.InRange(targetPos, 1.2f))
             {
-                humainBrain.PnjGoTo(new ChaseState(target));
+                brainPnj.PnjGoTo(new ChaseState(target));
                 return;
             }
 
@@ -75,34 +75,33 @@ namespace Goblfin.PnjSystem
                 nextReachCheck = Time.time + 0.5f;
                 if (thrower.CanReach(targetPos))
                 {
-                    humainBrain.PnjGoTo(new ChaseState(target));
+                    brainPnj.PnjGoTo(new ChaseState(target));
                     return;
                 }
             }
 
-            Vector3 direction = targetPos - humainBrain.transform.position;
+            Vector3 direction = targetPos - brainPnj.transform.position;
             direction.y = 0;
             if (direction.sqrMagnitude > 0.001f)
             {
-                humainBrain.transform.rotation = Quaternion.Slerp(
-                    humainBrain.transform.rotation,
+                brainPnj.transform.rotation = Quaternion.Slerp(
+                    brainPnj.transform.rotation,
                     Quaternion.LookRotation(direction),
                     Time.deltaTime * 8f);
             }
-
-            // un seul déclenchement par lancer
+            
             if (Time.time >= nextThrowTime && thrower.RocksLeft > 0)
             {
                 nextThrowTime = Time.time + ThrowInterval;
                 thrower.SetTarget(targetPos);
-                humainBrain.Animator.SetTrigger(ThrowHash);
+                brainPnj.Animator.SetTrigger(ThrowHash);
             }
         }
 
-        public void ExitState(HumainBrain humainBrain)
+        public void ExitState(BrainPnj brainPnj)
         {
-            humainBrain.Animator.ResetTrigger(ThrowHash);
-            humainBrain.Agent.speed = previousSpeed;
+            brainPnj.Animator.ResetTrigger(ThrowHash);
+            brainPnj.Agent.speed = previousSpeed;
         }
     }
 }

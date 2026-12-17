@@ -18,6 +18,8 @@ namespace Goblfin.CharactersSystem.Player.Data
         
         [field: SerializeField] public InteractSettings Interact { get; private set; } = InteractSettings.Default;
         [field: SerializeField] public DeathSettings Death { get; private set; } = DeathSettings.Default;
+        
+        [field: SerializeField, Min(0f)] public float StartToMakeNoise { get; private set; }
     }
 
     #endregion
@@ -42,7 +44,7 @@ namespace Goblfin.CharactersSystem.Player.Data
         [field: SerializeField , Range(0,1)] public float SprintRotationMultiplier { get; private set; }
         
         [field: SerializeField , Range(0,1)] public float AirRotationMultiplier { get; private set; }
-
+        
         #endregion
 
         #region Constructeur et valeurs par défaut

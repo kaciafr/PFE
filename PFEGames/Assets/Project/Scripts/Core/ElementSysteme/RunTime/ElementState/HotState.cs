@@ -9,7 +9,7 @@ namespace Goblfin
 		public void Enter(ElementSimulation element)
 		{
 			Debug.Log("Entering HotState");
-			element.vfxManager.VfxState(VFXManager.States.smoke);
+			element.VFXManager.VfxState(VFXManager.States.smoke);
 		}
 
 		public void Update(ElementSimulation element)

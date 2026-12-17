@@ -41,6 +41,7 @@ namespace Goblfin.PnjSystem
 		}
 		public bool CanSee(IDetected target)
 		{
+			
 			if(target ==  null) return false;
 			return CanSeePoint(target.transform.position + Vector3.up * 1.2f);
 		}
@@ -72,6 +73,7 @@ namespace Goblfin.PnjSystem
 		}
 		protected override void Scan()
 		{
+			
 			float dt = Mathf.Min(Time.time - lastScanTime, 0.25f);
 			lastScanTime = Time.time;
 
@@ -103,6 +105,7 @@ namespace Goblfin.PnjSystem
 				meter.Decrease(dt);
 				if (meter.Value <= 0f) currentTarget = null;
 			}
+			
 			if (currentMinFactor <= 0.02f) 
 			{
 				meter.Decrease(dt); 
