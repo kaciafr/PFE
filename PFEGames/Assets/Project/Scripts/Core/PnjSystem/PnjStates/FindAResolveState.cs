@@ -28,7 +28,7 @@ namespace Goblfin.PnjSystem
 
        public void EnterState(BrainPnj brainPnj)
        {
-          AgentSpeed = brainPnj.data.GuardPatrolSpeed;
+          AgentSpeed = brainPnj.Data.GuardPatrolSpeed;
           
           resolveAptitude = brainPnj.GetAptitude<ProblemAttraction>();
           brainPnj.Agent.isStopped = false;
@@ -73,7 +73,7 @@ namespace Goblfin.PnjSystem
           else if (!brainPnj.Agent.pathPending && brainPnj.Agent.remainingDistance < 0.5f)
           {
              isWaiting = true;
-             timer = brainPnj.data.SearchPointCount;
+             timer = brainPnj.Data.SearchPointCount;
           }
        }
 

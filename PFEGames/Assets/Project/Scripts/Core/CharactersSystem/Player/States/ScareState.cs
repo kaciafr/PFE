@@ -11,7 +11,7 @@ namespace Goblfin.Player.States
         public void EnterState(BrainPnj brainPnj)
         {
             Debug.Log("Entering ScareState");
-            AgentSpeed =  brainPnj.data.GuardChaseSpeed + 1;
+            AgentSpeed =  brainPnj.Data.GuardChaseSpeed + 1;
         }
 
         public void UpdateState(BrainPnj brainPnj)

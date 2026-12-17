@@ -20,7 +20,7 @@ namespace Goblfin.PnjSystem
        }
        public void EnterState(BrainPnj brainPnj)
        {
-          AgentSpeed = brainPnj.data.GuardPatrolSpeed;
+          AgentSpeed = brainPnj.Data.GuardPatrolSpeed;
           isWaiting = false;
           GoToCurrentPoint();
        }

@@ -25,7 +25,7 @@ namespace Goblfin.PnjSystem
 
        public void EnterState(BrainPnj brainPnj)
        {
-          AgentSpeed = brainPnj.data.GuardChaseSpeed;
+          AgentSpeed = brainPnj.Data.GuardChaseSpeed;
           
           grabThings = brainPnj.GetAptitude<GrabThings>();
           resolveProblem = brainPnj.GetAptitude<ResolveProblem>();

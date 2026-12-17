@@ -10,7 +10,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace ToolSaverio.Editor
+namespace TechArtTools.Editor
 {
     // =====================================================================================
     //  Mini-bibliothèque d'UI "iOS" (cartes arrondies, switch, slider, boutons pilule…)
@@ -308,8 +308,8 @@ namespace ToolSaverio.Editor
         private Vector3 lastPaintPoint;
         private bool strokeIsErase; // mode du trait en cours (fixé au clic)
 
-        private const float ROW_H = 48f;
-        private const float PALETTE_ROW_H = 52f;
+        private const float RowH = 48f;
+        private const float PaletteRowH = 52f;
 
         [MenuItem("Tools/TechArtTools/BrushAsset")]
         public static void ShowWindow()
@@ -406,7 +406,7 @@ namespace ToolSaverio.Editor
         private void DrawBrushSettings()
         {
             IosUI.SectionHeader("Pinceau");
-            var card = IosUI.BeginCard(4, ROW_H);
+            var card = IosUI.BeginCard(4, RowH);
 
             var r = card.Next();
             brushRadius = IosUI.SliderRow(r, "Rayon", brushRadius, 0.5f, 10f, IosUI.F(brushRadius) + " m");
@@ -430,7 +430,7 @@ namespace ToolSaverio.Editor
         private void DrawRandomization()
         {
             IosUI.SectionHeader("Randomisation");
-            var card = IosUI.BeginCard(3, ROW_H);
+            var card = IosUI.BeginCard(3, RowH);
 
             var r = card.Next();
             float newMin = IosUI.SliderRow(r, "Scale min", minScale, 0.1f, 3f, "×" + IosUI.F(minScale, "0.00"));
@@ -448,7 +448,7 @@ namespace ToolSaverio.Editor
         private void DrawContainer()
         {
             IosUI.SectionHeader("Conteneur");
-            var card = IosUI.BeginCard(1, ROW_H);
+            var card = IosUI.BeginCard(1, RowH);
             var r = card.Next();
             IosUI.RowLabel(r, "Parent");
             var field = new Rect(r.xMax - 16f - 200f, r.y + 13f, 200f, 22f);
@@ -471,12 +471,12 @@ namespace ToolSaverio.Editor
             }
 
             int count = prefabsToSpawn.Count;
-            var card = IosUI.Block(count * PALETTE_ROW_H + 68f);
+            var card = IosUI.Block(count * PaletteRowH + 68f);
             IosUI.Fill(card, palette.card, 14f);
 
             for (int i = 0; i < count; i++)
             {
-                var row = new Rect(card.x, card.y + i * PALETTE_ROW_H, card.width, PALETTE_ROW_H);
+                var row = new Rect(card.x, card.y + i * PaletteRowH, card.width, PaletteRowH);
                 DrawPrefabRow(row, i, i > 0);
             }
 
@@ -488,16 +488,15 @@ namespace ToolSaverio.Editor
         [Obsolete("Obsolete")]
         private void DrawPrefabRow(Rect row, int index, bool separator)
         {
-            var P = IosUI.P;
+            var p = IosUI.P;
             var prefab = prefabsToSpawn[index];
-            var e = Event.current;
 
             if (separator)
-                EditorGUI.DrawRect(new Rect(row.x + 64f, row.y, row.width - 64f, 1f), P.sep);
+                EditorGUI.DrawRect(new Rect(row.x + 64f, row.y, row.width - 64f, 1f), p.sep);
 
             // Miniature
             var tile = new Rect(row.x + 14f, row.y + 8f, 36f, 36f);
-            IosUI.Fill(tile, P.fill, 9f);
+            IosUI.Fill(tile, p.fill, 9f);
             if (prefab != null && IosUI.IsRepaint)
             {
                 Texture2D thumb = AssetPreview.GetAssetPreview(prefab);
@@ -513,16 +512,16 @@ namespace ToolSaverio.Editor
             // Bouton "Retirer" (traité avant la ligne pour avoir la priorité au clic)
             var remove = new Rect(row.xMax - 14f - 76f, row.y + 11f, 76f, 30f);
             int idx = index;
-            if (IosUI.PillButton(remove, "Retirer", IosUI.Tint(P.red), P.red, 15f))
+            if (IosUI.PillButton(remove, "Retirer", IosUI.Tint(p.red), p.red, 15f))
                 pending = () => { if (idx < prefabsToSpawn.Count) prefabsToSpawn.RemoveAt(idx); };
 
             // Textes
             float textX = tile.xMax + 14f;
             float textW = remove.x - 10f - textX;
-            string name = prefab != null ? prefab.name : "(prefab manquant)";
+            string names = prefab != null ? prefab.name : "(prefab manquant)";
             string path = prefab != null ? AssetDatabase.GetAssetPath(prefab) : "";
-            IosUI.Text(new Rect(textX, row.y + 8f, textW, 20f), IosUI.TruncEnd(name, textW, 7f), IosUI.Body, P.label);
-            IosUI.Text(new Rect(textX, row.y + 27f, textW, 16f), IosUI.TruncStart(path, textW, 5.8f), IosUI.Small, P.secondary);
+            IosUI.Text(new Rect(textX, row.y + 8f, textW, 20f), IosUI.TruncEnd(names, textW, 7f), IosUI.Body, p.label);
+            IosUI.Text(new Rect(textX, row.y + 27f, textW, 16f), IosUI.TruncStart(path, textW, 5.8f), IosUI.Small, p.secondary);
 
             // Clic sur la ligne = ping de l'asset
             if (IosUI.Tap(row, out _, out _) && prefab != null)
@@ -534,7 +533,7 @@ namespace ToolSaverio.Editor
 
         private void DrawDropZone(Rect zone)
         {
-            var P = IosUI.P;
+            var p = IosUI.P;
             var e = Event.current;
 
             bool dragOver = zone.Contains(e.mousePosition)
@@ -543,9 +542,9 @@ namespace ToolSaverio.Editor
                             && (e.type == EventType.DragUpdated || e.type == EventType.Repaint);
 
             bool tap = IosUI.Tap(zone, out bool hover, out _);
-            IosUI.Fill(zone, dragOver ? IosUI.Tint(P.blue, 0.25f) : hover ? P.sep : P.fill, 10f);
+            IosUI.Fill(zone, dragOver ? IosUI.Tint(p.blue, 0.25f) : hover ? p.sep : p.fill, 10f);
             IosUI.Text(zone, "Glisse des prefabs ici — ou clique pour ajouter la sélection",
-                IosUI.SmallCenter, dragOver ? P.blue : P.secondary);
+                IosUI.SmallCenter, dragOver ? p.blue : p.secondary);
 
             // Glisser-déposer
             if (zone.Contains(e.mousePosition))
@@ -558,8 +557,15 @@ namespace ToolSaverio.Editor
                 else if (e.type == EventType.DragPerform)
                 {
                     DragAndDrop.AcceptDrag();
-                    var dropped = DragAndDrop.objectReferences.OfType<GameObject>().Where(IsPrefabAsset).ToArray();
-                    pending = () => AddPrefabs(dropped);
+                    if (DragAndDrop.objectReferences != null)
+                    {
+                        var dropped = DragAndDrop.objectReferences.OfType<GameObject>().Where(IsPrefabAsset).ToArray();
+                        pending = () =>
+                        {
+                            AddPrefabs(dropped);
+                        };
+                    }
+
                     e.Use();
                 }
             }
@@ -710,7 +716,7 @@ namespace ToolSaverio.Editor
             else
             {
                 candidates = UnityEngine.Object
-                    .FindObjectsByType<GameObject>(FindObjectsSortMode.None)
+                    .FindObjectsByType<GameObject>()
                     .Where(go => !EditorUtility.IsPersistent(go))
                     .ToList();
             }

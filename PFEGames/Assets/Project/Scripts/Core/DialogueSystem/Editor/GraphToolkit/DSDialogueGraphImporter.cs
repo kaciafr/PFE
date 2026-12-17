@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Goblfin.DialogueSystem.Runtime.ScriptableObjects;
 using Goblfin.Scripts.Data;
 using Unity.GraphToolkit.Editor;
 using UnityEditor.AssetImporters;

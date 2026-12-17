@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Goblfin.DialogueView.Utilities;
 using UnityEngine;
 
-namespace Goblfin
+namespace Goblfin.DialogueSystem.Runtime.ScriptableObjects
 {
     public class DSDialogueContainerSO : ScriptableObject
     {

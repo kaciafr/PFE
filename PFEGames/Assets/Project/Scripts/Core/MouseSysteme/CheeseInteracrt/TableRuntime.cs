@@ -8,8 +8,8 @@ namespace Goblfin.CheeseInteracrt
     public class TableRuntime : MonoBehaviour
     {
         [SerializeField] private TableData settings;
-        [SerializeField] private List<BrainPnj> pnjSit = new();
-        [SerializeField] private RatTelekinesie ratTelekinesi = new();
+        [SerializeField] private List<BrainPnj> pnjSit;
+        [SerializeField] private RatTelekinesie ratTelekinesi;
         [SerializeField] private ElementSimulation elementSimulation;
 
         private TableLogic logic;

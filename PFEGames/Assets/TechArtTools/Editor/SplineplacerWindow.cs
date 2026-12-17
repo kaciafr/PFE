@@ -3,6 +3,7 @@
 // Menu : Tools > Spline Placer
 using System.Collections.Generic;
 using System.Linq;
+using TechArtTools.Editor;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

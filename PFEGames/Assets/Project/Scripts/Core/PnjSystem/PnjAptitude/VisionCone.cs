@@ -22,8 +22,6 @@ namespace Goblfin.PnjSystem
 		private VisionMeter meter;
 		private float lastScanTime;
 		private bool isSeeing;
-		private IDetected currentTarget;
-		private HumainBrain humainBrain;
 		public event Action<Vector3, IDetected> OnTargetSeen;
 		public event Action<Vector3> Target;
 		public event Action LostTarget;
@@ -35,7 +33,6 @@ namespace Goblfin.PnjSystem
 			isSeeing = false;
 			meter ??= new VisionMeter(fillSpeed, decaySpeed);   
 			meter.Reset();                                          
-			currentTarget = null;
 			lastScanTime = Time.time;
 			base.OnEnable();
 		}
@@ -84,7 +81,6 @@ namespace Goblfin.PnjSystem
 			if (target != null)
 			{
 				Remember(targetTransform);
-				currentTarget = target;
 
 				float dist = Vector3.Distance(SensorOrigin, target.transform.position);
 
@@ -103,7 +99,6 @@ namespace Goblfin.PnjSystem
 			else
 			{
 				meter.Decrease(dt);
-				if (meter.Value <= 0f) currentTarget = null;
 			}
 			
 			if (currentMinFactor <= 0.02f) 

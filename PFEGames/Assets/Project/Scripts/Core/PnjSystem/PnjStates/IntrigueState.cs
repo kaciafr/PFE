@@ -23,7 +23,7 @@ namespace Goblfin.PnjSystem
 
 		public void EnterState(BrainPnj brainPnj)
 		{
-			AgentSpeed = brainPnj.data.GuardPatrolSpeed;
+			AgentSpeed = brainPnj.Data.GuardPatrolSpeed;
 			vision = brainPnj.GetAptitude<VisionCone>();
 			//brainPnj.Patience.AddOrRemovePatience(0.5f);
 			Debug.Log(nameof(IntrigueState));

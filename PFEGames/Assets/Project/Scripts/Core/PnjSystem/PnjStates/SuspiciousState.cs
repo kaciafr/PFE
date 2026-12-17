@@ -18,7 +18,7 @@ namespace Goblfin.PnjSystem
 		public void EnterState(BrainPnj brainPnj)
 		{
 			meter.Reset();
-			AgentSpeed = brainPnj.data.GuardPatrolSpeed;
+			AgentSpeed = brainPnj.Data.GuardPatrolSpeed;
 		}
 
 		public void UpdateState(BrainPnj brainPnj)

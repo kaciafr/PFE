@@ -1,4 +1,6 @@
 using Goblfin;
+using Goblfin.DialogueSystem.Runtime;
+using Goblfin.DialogueSystem.Runtime.ScriptableObjects;
 using UnityEditor;
 using UnityEngine;
 

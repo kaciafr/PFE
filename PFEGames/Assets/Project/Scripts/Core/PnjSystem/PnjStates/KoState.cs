@@ -18,7 +18,7 @@ namespace Goblfin.PnjSystem
 
         public void EnterState(BrainPnj brainPnj)
         {
-            maxWakeUpTime = brainPnj.data.WakeUpTime;
+            maxWakeUpTime = brainPnj.Data.WakeUpTime;
             brainPnj.Agent.enabled = false;
             brainPnj.Animator.SetTrigger("KO");
             wakeUpTime = 0f;

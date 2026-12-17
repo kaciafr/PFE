@@ -20,9 +20,9 @@ namespace Goblfin.Gameplay
 		[SerializeField] private Color littleDanger;
 		[SerializeField] private Color hideColor;
 
-		private static readonly int CurrentColorId = UnityEngine.Shader.PropertyToID("_CurrentColor");
-		private static readonly int NewColorId     = UnityEngine.Shader.PropertyToID("_NewColor");
-		private static readonly int DissolveId     = UnityEngine.Shader.PropertyToID("_Dissolve");
+		private static readonly int CurrentColorId = Shader.PropertyToID("_CurrentColor");
+		private static readonly int NewColorId     = Shader.PropertyToID("_NewColor");
+		private static readonly int DissolveId     = Shader.PropertyToID("_Dissolve");
 		
 		[SerializeField]private Color currentColor;
 		[SerializeField]private Color pendingColor;

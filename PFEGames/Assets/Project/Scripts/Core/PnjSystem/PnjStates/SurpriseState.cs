@@ -41,7 +41,7 @@ namespace Goblfin.PnjSystem
 			}
 			
 			time += Time.deltaTime;
-			if (time >= brainPnj.data.TimeToBeSurprise)
+			if (time >= brainPnj.Data.TimeToBeSurprise)
 				brainPnj.PnjGoTo(new ChaseState(target));
 		}
 

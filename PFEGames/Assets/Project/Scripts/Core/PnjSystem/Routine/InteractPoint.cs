@@ -1,6 +1,5 @@
 using System;
 using Goblfin.CharactersSystem.Player.Interface;
-using Goblfin.Player;
 using UnityEngine;
 
 namespace Goblfin.PnjSystem
@@ -30,7 +29,7 @@ namespace Goblfin.PnjSystem
             killZone.OnDeath += Boycott;
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
             killZone.OnDeath -= Boycott;
         }

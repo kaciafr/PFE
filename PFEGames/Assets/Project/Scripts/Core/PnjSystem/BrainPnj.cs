@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using Goblfin.Player.States;
-using Goblfin.PnjSystem.Routine;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -13,7 +11,7 @@ namespace Goblfin.PnjSystem
 		[field:SerializeField] public List<PointTime> RoutinePattern {get; private set;} = new List<PointTime>();
 		[field:SerializeField] public Animator Animator {get; private set;}
 		[field:SerializeField] public bool IsAlertedBySound {get; private set;}
-		[field: SerializeField] public PnjData data{get; private set;}
+		[field: SerializeField] public PnjData Data{get; private set;}
 
 		public NavMeshAgent Agent {get; private set;}
 		public AuditionCast Audition {get; private set;}
@@ -22,7 +20,6 @@ namespace Goblfin.PnjSystem
 		public Move Move {get; private set;}
 
 		public IPnjStates PnjStates => stateMachine.Current;
-		public event System.Action<IPnjStates> OnStatesChanged;
 
 		[SerializeField, Min(0.02f)] private float thinkInterval = 0.2f;
 

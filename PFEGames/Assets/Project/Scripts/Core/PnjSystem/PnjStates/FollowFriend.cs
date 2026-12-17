@@ -14,7 +14,7 @@ using UnityEngine;
 
 		public void EnterState(BrainPnj brainPnj)
 		{
-			AgentSpeed = brainPnj.data.GuardChaseSpeed;
+			AgentSpeed = brainPnj.Data.GuardChaseSpeed;
 			brainPnj.Agent.SetDestination(friend.transform.position);
 		}
 

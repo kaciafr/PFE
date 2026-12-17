@@ -1,9 +1,8 @@
 using Goblfin.CharactersSystem.Player.Interface;
-using Goblfin.Player;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-namespace Goblfin
+namespace Goblfin.Player.Component
 {
     public class HandPrintReveal : MonoBehaviour
     {
@@ -20,7 +19,7 @@ namespace Goblfin
             decals = GetComponentsInChildren<DecalProjector>();
             interactable = GetComponentInParent<IInteractable>();
             throwable = GetComponentInParent<Rigidbody>();
-            player = FindFirstObjectByType<PlayerManager>();
+            player = FindAnyObjectByType<PlayerManager>();
             ApplyAlpha();
         }
 

@@ -22,7 +22,7 @@ namespace Goblfin
 
         private static void CountElementPrefabs(Dictionary<GameObject, int> needed)
         {
-            var sims = FindObjectsByType<ElementSimulation>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var sims = FindObjectsByType<ElementSimulation>(FindObjectsInactive.Include);
 
             var perData = new Dictionary<ElementData, int>();
             foreach (ElementSimulation sim in sims)
@@ -41,7 +41,7 @@ namespace Goblfin
 
         private static void CountRockPrefabs(Dictionary<GameObject, int> needed)
         {
-            var throwers = FindObjectsByType<ThrowThingsManager>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var throwers = FindObjectsByType<ThrowThingsManager>(FindObjectsInactive.Include);
 
             foreach (ThrowThingsManager thrower in throwers)
             {

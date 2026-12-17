@@ -1,10 +1,9 @@
-using System;
 using Goblfin.CharactersSystem.Player.Interface;
 using Goblfin.QuestSystem;
 using JetBrains.Annotations;
 using UnityEngine;
 
-namespace Goblfin
+namespace Goblfin.DialogueSystem.Runtime
 {
     public class DialogueTrigger : MonoBehaviour, IInteractable
     {
@@ -25,11 +24,12 @@ namespace Goblfin
         private static readonly int ReactionHash = Animator.StringToHash("Reaction");
 
 
-        private void Start()
+        /*private void Start()
         {
             if (animatorPnj == null) return;
+
             animatorPnj.Play("Idle");
-        }
+        }*/
 
 
         public void Interact()

@@ -1,4 +1,3 @@
-using System;
 using Goblfin.CharactersSystem.Player.Data;
 using Goblfin.CharactersSystem.Player.Interface;
 using Goblfin.Player;
@@ -51,7 +50,7 @@ namespace Goblfin.Gameplay.CachetteZone
 
         private void Start()
         {
-            player = FindFirstObjectByType<PlayerManager>();
+            player = FindAnyObjectByType<PlayerManager>();
             closedRotation = lidChest.localRotation;
             openRotation = closedRotation * Quaternion.Euler(0f, 0f, rotation);
             peekRotation = Quaternion.Slerp(closedRotation, openRotation, peekAmount);

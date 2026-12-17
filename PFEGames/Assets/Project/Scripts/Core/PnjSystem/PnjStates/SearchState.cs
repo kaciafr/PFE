@@ -25,9 +25,9 @@ namespace Goblfin.PnjSystem
        }
        public void EnterState(BrainPnj brainPnj)
        {
-          searchPointCount = brainPnj.data.SearchPointCount;
-          AgentSpeed = brainPnj.data.GuardPatrolSpeed;
-          var radius = brainPnj.data.SearchRadius;
+          searchPointCount = brainPnj.Data.SearchPointCount;
+          AgentSpeed = brainPnj.Data.GuardPatrolSpeed;
+          var radius = brainPnj.Data.SearchRadius;
           
           timer = 0f;
           currentSearchIndex = 0;

@@ -1,6 +1,4 @@
 using Runtime.Project.Scripts.Core;
-using UnityEngine;
-
 namespace Goblfin
 {
     public class NormalState : IElementState
@@ -9,7 +7,6 @@ namespace Goblfin
 	    
         public void Enter(ElementSimulation element)
         {
-            Debug.Log("Entering NormalState");
             element.VFXManager.VfxState(VFXManager.States.normal);
         }
 

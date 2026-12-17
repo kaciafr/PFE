@@ -1,4 +1,3 @@
-using Goblfin.CharactersSystem.Player;
 using Goblfin.Player;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -22,7 +21,7 @@ namespace Goblfin
 		void Awake()
 		{
 			Instance = this;
-			player = FindFirstObjectByType<PlayerManager>();
+			player = FindAnyObjectByType<PlayerManager>();
 
 			follow = vcam.GetComponent<CinemachineFollow>();
 			composer = vcam.GetComponent<CinemachineRotationComposer>();
@@ -43,8 +42,7 @@ namespace Goblfin
 		}
 
 		[Header("Debug")]
-		[SerializeField, Tooltip("Vue active en ce moment (lecture seule).")]
-		string activeState;
+		[Tooltip("Vue active en ce moment (lecture seule).")]
 
 		readonly System.Collections.Generic.List<CameraState> active = new();
 
@@ -64,8 +62,6 @@ namespace Goblfin
 
 		void Update()
 		{
-			activeState = current != null ? current.name : "aucune";
-
 			if (deoccluder != null)
 				deoccluder.enabled = current.avoidWalls;
 

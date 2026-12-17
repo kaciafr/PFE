@@ -1,8 +1,7 @@
 using System.Collections;
-using Goblfin.Player.Component;
 using UnityEngine;
 
-namespace Goblfin.CharactersSystem.Player.Component
+namespace Goblfin.Player.Component
 {
     [RequireComponent(typeof(LineRenderer))]
     public class ThrowObject : MonoBehaviour

@@ -11,7 +11,7 @@ namespace Goblfin.Gameplay.CachetteZone
         private bool busy;
         public bool CanInteract => !occupied && !busy && IsPlayerInFront();
 
-        [SerializeField] private int priority = 0;
+        [SerializeField] private int priority;
         public int Priority => priority;
 
         [Header("Références")]
@@ -26,7 +26,6 @@ namespace Goblfin.Gameplay.CachetteZone
         [SerializeField] private float closeDuration = 0.3f;
         [SerializeField] private float movePlayerDuration = 0.35f;
         [SerializeField] private Ease doorEase = Ease.OutBack;
-        [SerializeField] private float exitTurnAngle = 180f;
 
         private PlayerManager playerManager;
         private Quaternion closeRotationLeft;
@@ -37,7 +36,7 @@ namespace Goblfin.Gameplay.CachetteZone
 
         private void Start()
         {
-            playerManager = FindFirstObjectByType<PlayerManager>();
+            playerManager = FindAnyObjectByType<PlayerManager>();
 
             closeRotationLeft = doorLeft.localRotation;
             closeRotationRight = doorRight.localRotation;
