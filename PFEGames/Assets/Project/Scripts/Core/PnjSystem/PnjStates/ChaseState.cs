@@ -19,6 +19,7 @@ namespace Goblfin.PnjSystem
 		public float AgentSpeed { get; set;}
 		public void EnterState(BrainPnj humainBrain)
 		{
+			AgentSpeed = humainBrain.Data.GuardChaseSpeed;
 			Debug.Log("Chase State");
 			humainBrain.KillZone.enabled = true;
 			thrower = humainBrain.GetAptitude<ThrowThingsManager>();

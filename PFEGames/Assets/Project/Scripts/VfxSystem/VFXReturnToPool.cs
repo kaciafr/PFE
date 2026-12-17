@@ -1,16 +1,13 @@
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace Goblfin.VfxSystem
+public class VFXReturnToPool : MonoBehaviour
 {
-    public class VFXReturnToPool : MonoBehaviour
-    {
-        public ParticleSystem vfx;
-        public ObjectPool<ParticleSystem> pool;
+    public ParticleSystem vfx;
+    internal ObjectPool<ParticleSystem> pool;
 
-        private void OnParticleSystemStopped()
-        {
-            pool.Release(vfx);
-        }
+    private void OnParticleSystemStopped()
+    {
+        pool.Release(vfx);
     }
 }

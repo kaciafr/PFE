@@ -29,6 +29,7 @@ namespace Goblfin.Gameplay.CachetteZone
         [SerializeField] private float exitTurnAngle = 180f;
 
         [Header("Yeux")]
+        [SerializeField] private Renderer eyesRenderer;
         [SerializeField] private float eyesFadeDuration = 0.4f;
         [SerializeField, Range(0f, 1f)] private float peekAmount = 0.2f;
         [SerializeField] private float peekDelay = 0.3f;
@@ -44,7 +45,7 @@ namespace Goblfin.Gameplay.CachetteZone
         private bool occupied;
         private bool busy;
 
-        [SerializeField] private int priority = 0;
+        [SerializeField] private int priority;
         public bool CanInteract => !occupied && !busy && IsPlayerInFront();
         public int Priority => priority;
 
@@ -54,6 +55,13 @@ namespace Goblfin.Gameplay.CachetteZone
             closedRotation = lidChest.localRotation;
             openRotation = closedRotation * Quaternion.Euler(0f, 0f, rotation);
             peekRotation = Quaternion.Slerp(closedRotation, openRotation, peekAmount);
+            eyesMaterial = eyesRenderer.material;
+            eyesMaterial.SetFloat(GlowId, 0f);
+        }
+        
+        private void OnDestroy()
+        {
+            if (eyesMaterial != null) Destroy(eyesMaterial);
         }
 
         private bool IsPlayerInFront()

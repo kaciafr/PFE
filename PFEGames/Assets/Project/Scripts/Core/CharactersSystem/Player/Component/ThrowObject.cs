@@ -10,8 +10,6 @@ namespace Goblfin.Player.Component
         [SerializeField] private Transform releasePoint;
 
         [Header("Throw")]
-        [SerializeField, Min(0f)]
-        private float throwSpeed = 10f;
         [SerializeField, Range(0f, 1f)] private float upwardBias = 0.3f;
 
         [SerializeField, Min(0f)] private float minThrowSpeed = 5f;
@@ -98,7 +96,8 @@ namespace Goblfin.Player.Component
 
             landingMarker.position = point + normal * 0.02f;
             landingMarker.rotation = Quaternion.FromToRotation(Vector3.up, normal);
-            landingMarker.localScale = Vector3.one * markerSize * (1f + Mathf.Sin(Time.time * 6f) * markerPulse);
+            float scale = markerSize * (1f + Mathf.Sin(Time.time * 6f) * markerPulse);
+            landingMarker.localScale = Vector3.one * scale;
         }
 
         public void Hold(Rigidbody obj)
@@ -211,10 +210,10 @@ namespace Goblfin.Player.Component
             SetAiming(false);
         }
 
-        private void SetHeldCollidersEnabled(bool enabled)
+        private void SetHeldCollidersEnabled(bool isEnabled)
         {
             foreach (Collider col in heldColliders)
-                if (col != null && !col.isTrigger) col.enabled = enabled;
+                if (col != null && !col.isTrigger) col.enabled = isEnabled;
         }
 
         private void SetPlayerCollisionIgnored(Collider[] objectColliders, bool ignore)
@@ -257,7 +256,7 @@ namespace Goblfin.Player.Component
             for (int i = 1; i < linePoints; i++)
             {
                 float t = i * timeBetweenPoints;
-                Vector3 point = start + velocity * t + 0.5f * gravity * t * t;
+                Vector3 point = start + velocity * t + gravity * (0.5f * t * t);
 
                 Vector3 segment = point - previous;
                 if (Physics.Raycast(previous, segment.normalized, out RaycastHit hit, segment.magnitude,

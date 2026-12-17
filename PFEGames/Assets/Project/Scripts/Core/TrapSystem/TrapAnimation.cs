@@ -70,7 +70,7 @@ namespace Goblfin.TrapSystem
             {
                 var t = part.objet.transform;
                 currentSequence.Group(
-                    Tween.LocalRotation(t, t.localRotation, part.closedRot, closeSettings));
+                    Tween.LocalRotation(t, new TweenSettings<Quaternion>(part.closedRot, closeSettings)));
             }
 
             currentSequence.Chain(Tween.ShakeLocalPosition(
@@ -94,7 +94,7 @@ namespace Goblfin.TrapSystem
             {
                 var t = part.objet.transform;
                 currentSequence.Group(
-                    Tween.LocalRotation(t, t.localRotation, part.openRot, openSettings));
+                    Tween.LocalRotation(t, new TweenSettings<Quaternion>(part.openRot, openSettings)));
             }
         }
     }

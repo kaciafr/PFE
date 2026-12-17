@@ -29,6 +29,11 @@ namespace Goblfin.PnjSystem
         private NavMeshPath path;
         private float nextThrowTime;
         [field:SerializeField] public Vector3 TargetPos{get; private set;}
+
+        private void Awake()
+        {
+            agent = GetComponent<NavMeshAgent>();
+        }
         private void OnEnable() => RocksLeft = maxRocks;
         
         public bool InRange(Vector3 target, float margin = 1f) =>
