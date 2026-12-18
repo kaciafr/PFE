@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d813f24720e44c0afa84c5aa8adc669, type: 3}
   m_Name: CouloirUp
   m_EditorClassIdentifier: Core::Goblfin.CameraState
-  followOffset: {x: 0, y: 0.65, z: 4.14}
+  followOffset: {x: 5.16, y: 0.44, z: 0.59}
   avoidWalls: 1
-  fov: 35.3
+  fov: 42.8
   screenX: 0
   screenY: 0
   followDirection: 0
-  smooth: 100
+  smooth: 40
