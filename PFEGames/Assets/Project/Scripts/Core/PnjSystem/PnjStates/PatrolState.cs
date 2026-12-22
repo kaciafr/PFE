@@ -1,3 +1,4 @@
+using Goblfin.PnjSystem.FeedBack;
 using UnityEngine;
 
 namespace Goblfin.PnjSystem
@@ -20,6 +21,7 @@ namespace Goblfin.PnjSystem
        }
        public void EnterState(BrainPnj brainPnj)
        {
+          AlertManager.SetAlert(brainPnj, AlertStates.Calm);
           AgentSpeed = brainPnj.Data.GuardPatrolSpeed;
           isWaiting = false;
           GoToCurrentPoint();

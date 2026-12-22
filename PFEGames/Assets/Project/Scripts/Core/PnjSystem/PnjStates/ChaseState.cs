@@ -1,3 +1,4 @@
+using Goblfin.PnjSystem.FeedBack;
 using Goblfin.PnjSystem.Utilities;
 using UnityEngine;
 
@@ -17,12 +18,13 @@ namespace Goblfin.PnjSystem
 		}
 		public StatePriority Priority => StatePriority.Chase;
 		public float AgentSpeed { get; set;}
-		public void EnterState(BrainPnj humainBrain)
+		public void EnterState(BrainPnj brainPnj)
 		{
-			AgentSpeed = humainBrain.Data.GuardChaseSpeed;
+			AgentSpeed = brainPnj.Data.GuardChaseSpeed;
+			AlertManager.SetAlert(brainPnj, AlertStates.Chasing);
 			Debug.Log("Chase State");
-			humainBrain.KillZone.enabled = true;
-			thrower = humainBrain.GetAptitude<ThrowThingsManager>();
+			brainPnj.KillZone.enabled = true;
+			thrower = brainPnj.GetAptitude<ThrowThingsManager>();
 			nextReachCheck = Time.time + 0.5f;
 		}
 

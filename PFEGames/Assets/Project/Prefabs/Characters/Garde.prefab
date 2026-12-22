@@ -1320,6 +1320,7 @@ GameObject:
   - component: {fileID: 5732267498756245474}
   - component: {fileID: 1832180271137414552}
   - component: {fileID: 5040028747273603114}
+  - component: {fileID: 7982687104263779118}
   m_Layer: 12
   m_Name: Paladin WProp J Nordstrom
   m_TagString: Guard
@@ -1383,6 +1384,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: GamePlay::GamePlay.Animation.PlayAnimation
   humainBrain: {fileID: 30069336759854763}
   animator: {fileID: 1832180271137414552}
+--- !u!114 &7982687104263779118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4955870849720802648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5be9b5a9a69d246974186f254f0a62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::Goblfin.CharactersSystem.Player.PlayerAnimationEvents
 --- !u!1 &5073812333984696700
 GameObject:
   m_ObjectHideFlags: 0
@@ -2452,15 +2465,12 @@ GameObject:
   - component: {fileID: 5956264988208089001}
   - component: {fileID: 1960191244103734526}
   - component: {fileID: 5865955604385915622}
-  - component: {fileID: 8543819964279989890}
   - component: {fileID: 6191303730724366069}
-  - component: {fileID: 3564656795183459671}
   - component: {fileID: 7274633667537882091}
   - component: {fileID: 2795274875025048836}
   - component: {fileID: 2891823874206565701}
-  - component: {fileID: 4519675871785283991}
-  - component: {fileID: 1841762625087591803}
   - component: {fileID: 2263536262403500183}
+  - component: {fileID: 6140782861035887271}
   m_Layer: 12
   m_Name: Garde
   m_TagString: Guard
@@ -2526,7 +2536,9 @@ MonoBehaviour:
   - {fileID: 0}
   <Animator>k__BackingField: {fileID: 1832180271137414552}
   <IsAlertedBySound>k__BackingField: 0
-  <data>k__BackingField: {fileID: 11400000, guid: 80c0527e2d3db7b459984153ae78907e, type: 2}
+  <Data>k__BackingField: {fileID: 0}
+  lootPrefab: {fileID: 0}
+  equipementDespauwn: {fileID: 0}
   thinkInterval: 0.2
 --- !u!114 &5956264988208089001
 MonoBehaviour:
@@ -2604,20 +2616,6 @@ MonoBehaviour:
   detectedTargets: []
   <LastPos>k__BackingField: {x: 0, y: 0, z: 0}
   killRadius: 0.93
---- !u!114 &8543819964279989890
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7855507035447891060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 071bdb1c72a04e668af7eac1d8172c34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Core::Runtime.Project.Scripts.Core.ResolveProbleme
-  range: 5
-  humidityPerSecond: 25
 --- !u!114 &6191303730724366069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2632,20 +2630,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::Runtime.Project.Scripts.Core.ProblemeAttraction
   scanInterval: 0.25
   handledTypes: 0000000001000000i
---- !u!114 &3564656795183459671
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7855507035447891060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 071bdb1c72a04e668af7eac1d8172c34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Core::Goblfin.PnjSystem.ResolveProblem
-  range: 2
-  humidityPerSecond: 25
 --- !u!114 &7274633667537882091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2695,32 +2679,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcb38e37ca724ea39a9086eec43c6463, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Goblfin.TrapSystem.PnjSubstanceReceiver
---- !u!114 &4519675871785283991
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7855507035447891060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a65d40dfc483984ca778382fa18c4fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Core::Goblfin.LootPnj
-  lootPrefab: {fileID: 1576922005026157598, guid: 3826ef8ceca1bd245b69da0165efef62, type: 3}
-  equipementDespauwn: {fileID: 0}
---- !u!114 &1841762625087591803
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7855507035447891060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fcb38e37ca724ea39a9086eec43c6463, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Goblfin.TrapSystem.PnjSubstanceReceiver
 --- !u!114 &2263536262403500183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2733,6 +2691,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afd9b704a03041b5b7c012d37fd6bbb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Core::Goblfin.PnjSystem.NavMeshMove
+--- !u!114 &6140782861035887271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7855507035447891060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31c9280898114c2fb9a9a3b8966fb88b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::Goblfin.Player.Component.PlayerFootSteps
+  minVolume: 0.2
+  maxVolume: 1
+  playerManager: {fileID: 0}
+  brainPnj: {fileID: 0}
+  animEvents: {fileID: 0}
+  pnjSprintSpeed: 5
 --- !u!1 &7901568672524225800
 GameObject:
   m_ObjectHideFlags: 0

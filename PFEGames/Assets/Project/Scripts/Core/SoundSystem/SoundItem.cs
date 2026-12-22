@@ -23,4 +23,13 @@ namespace Goblfin.SoundSystem
         [Range(0f, 1f)]
         public float volume = 1f;
     }
+    
+    [System.Serializable]
+    public class AlertState
+    {
+        public SoundAlertType type;
+        public AudioClip clip;
+        [Range(0f, 1f)]
+        public float volume = 1f;
+    }
 }

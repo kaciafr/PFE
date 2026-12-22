@@ -17,6 +17,7 @@ namespace Goblfin.SoundSystem
         [Header("Sources Audio")]
         [SerializeField] private AudioSource musicSource;
         [SerializeField] private AudioSource sfxSource;
+        [SerializeField] private AudioSource alertSfxSource;
 
 
         [Header(" Tous les SFX")]
@@ -24,10 +25,13 @@ namespace Goblfin.SoundSystem
 
         [Header(" Toutes les Musiques")]
         [SerializeField] private MusicItem[] musics;
-
+        
+        [Header(" Toutes les Sound Alert")]
+        [SerializeField] private AlertState[] alerts;
 
         private Dictionary<SoundType, SoundItem> soundDict;
         private Dictionary<MusicType, MusicItem> musicDict;
+        private Dictionary<SoundAlertType, AlertState> alertSoundDict;
         
         private void Awake()
         {
@@ -47,31 +51,9 @@ namespace Goblfin.SoundSystem
         private void InitDictionaries()
         {
 
-            soundDict = new Dictionary<SoundType, SoundItem>();
-            foreach (SoundItem sound in sounds)
-            {
-                if (!soundDict.ContainsKey(sound.type))
-                {
-                    soundDict.Add(sound.type, sound);
-                }
-                else
-                {
-                    Debug.LogWarning("SoundType en double : " + sound.type);
-                }
-            }
-
-            musicDict = new Dictionary<MusicType, MusicItem>();
-            foreach (MusicItem music in musics)
-            {
-                if (!musicDict.ContainsKey(music.type))
-                {
-                    musicDict.Add(music.type, music);
-                }
-                else
-                {
-                    Debug.LogWarning("MusicType en double : " + music.type);
-                }
-            }
+            soundDict = SoundUtilities.InitializeDictionary(sounds,sound => sound.type);
+            musicDict = SoundUtilities.InitializeDictionary(musics,music => music.type);
+            alertSoundDict = SoundUtilities.InitializeDictionary(alerts, alert => alert.type);
         }
 
    
@@ -92,6 +74,24 @@ namespace Goblfin.SoundSystem
             sfxSource.pitch = Random.Range(sound.minPitch, sound.maxPitch);
 
             sfxSource.PlayOneShot(clip, sound.volume * sfxVolume * masterVolume * volumeScale);
+        }
+
+        public void PlayAlertSFX(SoundAlertType type, float volumeScale = 1f)
+        {
+            if (!alertSoundDict.TryGetValue(type, out AlertState alert))
+            {
+                Debug.LogWarning("Son d'alerte introuvable : " + type);
+                return;
+            }
+
+            if (alert.clip == null || alertSfxSource == null) return;
+
+            alertSfxSource.Stop();
+            alertSfxSource.clip = alert.clip;
+            alertSfxSource.loop = false;
+            alertSfxSource.volume = Mathf.Clamp01(sfxVolume * masterVolume * volumeScale);
+
+            alertSfxSource.Play();
         }
 
 

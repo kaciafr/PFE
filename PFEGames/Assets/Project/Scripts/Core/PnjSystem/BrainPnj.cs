@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Goblfin.PnjSystem.Data;
+using Goblfin.PnjSystem.FeedBack;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -12,6 +14,9 @@ namespace Goblfin.PnjSystem
 		[field:SerializeField] public Animator Animator {get; private set;}
 		[field:SerializeField] public bool IsAlertedBySound {get; private set;}
 		[field: SerializeField] public PnjData Data{get; private set;}
+		
+		[SerializeField] private GameObject lootPrefab;
+		[SerializeField] private GameObject equipementDespauwn;
 
 		public NavMeshAgent Agent {get; private set;}
 		public AuditionCast Audition {get; private set;}
@@ -27,6 +32,9 @@ namespace Goblfin.PnjSystem
 		private PnjStateMachine stateMachine;
 		private float soundAlertTimer;
 		private float thinkTimer;
+		private GameObject spawned;
+		private bool looted; 
+
 		
 		protected abstract IPnjStates CreateDefaultState();
 		protected virtual IPnjStates ReactToSight(IDetected target) => null;
@@ -64,6 +72,8 @@ namespace Goblfin.PnjSystem
 		{
 			if (Vision != null) Vision.OnTargetSeen -= HandleTargetSeen;
 			if (Audition != null) Audition.OnHearAlerte -= HandleTargetSound;
+			
+			AlertManager.UnRegisterAlert(this);
 		}
 
 		protected virtual void Update()
@@ -80,8 +90,13 @@ namespace Goblfin.PnjSystem
 				thinkTimer = thinkInterval;
 				Think();
 			}
-
 			stateMachine.Update();
+			
+			if (PnjStates is not KoState || looted) return;
+			looted = true;
+			spawned = Instantiate(lootPrefab, transform.position, Quaternion.identity);
+			equipementDespauwn.SetActive(true);
+
 		}
 
 		public T GetAptitude<T>() where T : PnjAptitude
@@ -116,5 +131,9 @@ namespace Goblfin.PnjSystem
 			IPnjStates reaction = ReactToSound(target, source);
 			if (reaction != null) RequestState(reaction);
 		}
+		
+		public bool CloseToTheProbleme(ElementSimulation probleme)=> (probleme.transform.position -  transform.position).sqrMagnitude <= Data.range;
+		
+		public void Resolve(ElementSimulation probleme) => probleme.AddHumidity(Data.humidityPerSecond); 
 	}
 }

@@ -5,12 +5,17 @@ namespace Goblfin.SoundSystem
         None, 
         Footstep,
         Jump,
-        Land 
+        Land,
     }
-    
-    
     public enum MusicType
     {
         None,
+    }
+    
+    public enum SoundAlertType
+    {
+        Calm,
+        Searching,
+        Chase,
     }
 }

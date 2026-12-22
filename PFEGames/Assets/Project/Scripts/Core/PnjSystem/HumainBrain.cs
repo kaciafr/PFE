@@ -13,7 +13,9 @@ namespace Goblfin.PnjSystem
 		private ProblemAttraction findProblem;
 		private IPnjStates pendingRequest;
 		private float targetSpeed;
-		
+
+		protected override void Start() =>PnjRegistry.Register(this);
+		protected void OnDestroy() => PnjRegistry.Unregister(this);
 		protected override void Think()
 		{
 			base.Think();
@@ -51,7 +53,6 @@ namespace Goblfin.PnjSystem
 			}
 			return false;
 		}
-		
 		protected override IPnjStates CreateDefaultState() => new PatrolState(this);
 		protected override IPnjStates ReactToSight(IDetected target) => new SurpriseState(target);
 		protected override IPnjStates ReactToSound(ISondDetected target, Transform source) => new IntrigueState(target, source);

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Goblfin.PnjSystem.FeedBack;
 using Goblfin.PnjSystem.Utilities;
 using PrimeTween;
 using UnityEngine;
@@ -25,6 +26,7 @@ namespace Goblfin.PnjSystem
        }
        public void EnterState(BrainPnj brainPnj)
        {
+          AlertManager.SetAlert(brainPnj, AlertStates.Searching);
           searchPointCount = brainPnj.Data.SearchPointCount;
           AgentSpeed = brainPnj.Data.GuardPatrolSpeed;
           var radius = brainPnj.Data.SearchRadius;

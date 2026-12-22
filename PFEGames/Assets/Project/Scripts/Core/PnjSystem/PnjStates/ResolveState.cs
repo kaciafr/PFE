@@ -13,7 +13,6 @@ namespace Goblfin.PnjSystem
        private readonly ElementSimulation elementSim;
        private readonly ResolutionSource resolutionSource;
        private GrabThings grabThings;
-       private ResolveProblem resolveProblem;
        private Phase phase;
        private float arrivedTimer;
 
@@ -28,7 +27,6 @@ namespace Goblfin.PnjSystem
           AgentSpeed = brainPnj.Data.GuardChaseSpeed;
           
           grabThings = brainPnj.GetAptitude<GrabThings>();
-          resolveProblem = brainPnj.GetAptitude<ResolveProblem>();
 
           brainPnj.Agent.isStopped = false;
           brainPnj.Agent.SetDestination(resolutionSource.transform.position);
@@ -38,7 +36,7 @@ namespace Goblfin.PnjSystem
 
        public void UpdateState(BrainPnj brainPnj)
        {
-          if (resolveProblem == null || elementSim == null || resolutionSource == null
+          if (elementSim == null || resolutionSource == null
               || !elementSim.IsOnFire)
           {
              brainPnj.PnjGoTo(new PatrolState(brainPnj));
@@ -66,11 +64,11 @@ namespace Goblfin.PnjSystem
                    break;
 
                 case Phase.GoToProblem:
-                   if (resolveProblem.CloseToTheProbleme(elementSim))
+                   if (brainPnj.CloseToTheProbleme(elementSim))
                       
                    {
                       brainPnj.Agent.speed = 0;
-                      resolveProblem.Resolve(elementSim);
+                      brainPnj.Resolve(elementSim);
                    }
 
                    break;
