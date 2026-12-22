@@ -14,9 +14,7 @@ namespace Goblfin
         private PlayerManager currentPlayer;
         private Transform target;
         private bool isFearing;
-
-        protected override Color GizmoColor => target == null ? Color.green : Color.red;
-
+        
         protected override void Awake()
         {
             Brains.AddRange(GetComponentsInChildren<RatBrain>());
