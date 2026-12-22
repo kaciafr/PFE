@@ -3,6 +3,7 @@ using Goblfin.CharactersSystem.Player.States;
 using Goblfin.Player;
 using Goblfin.Player.States;
 using Goblfin.PnjSystem;
+using Goblfin.PnjSystem.Runtime;
 using UnityEngine;
 namespace Goblfin.Gameplay
 {

@@ -13,8 +13,10 @@ namespace Goblfin.SoundSystem
         {
             var dictionary = new Dictionary<TKey, TValue>();
 
+            if (items == null) return dictionary;
             foreach (TValue item in items)
             {
+                if (item is null) continue;
                 TKey key = keySelector(item);
 
                 if (!dictionary.TryAdd(key, item))

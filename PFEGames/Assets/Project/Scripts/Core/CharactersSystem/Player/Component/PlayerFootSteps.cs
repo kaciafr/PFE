@@ -38,11 +38,13 @@ namespace Goblfin.Player.Component
 
         private void PlayStep()
         {
+            if (SoundManager.Instance == null) return;
             float speed;
             float maxSpeed;
 
             if (playerManager != null)
             {
+                if (playerManager.Settings == null) return;
                 speed = playerManager.HorizontalSpeed;
                 maxSpeed = playerManager.Settings.Movement.SprintSpeed;
             }

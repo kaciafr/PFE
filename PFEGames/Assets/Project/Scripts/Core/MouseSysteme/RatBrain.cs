@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Goblfin.PnjSystem;
+using Goblfin.PnjSystem.Runtime;
 using Goblfin.State;
 using UnityEngine;
 using UnityEngine.AI;

@@ -1,4 +1,5 @@
 using Goblfin.PnjSystem;
+using Goblfin.PnjSystem.Logic;
 using UnityEngine;
 
 namespace Goblfin.Player.States
@@ -11,17 +12,18 @@ namespace Goblfin.Player.States
         public void EnterState(BrainPnj brainPnj)
         {
             Debug.Log("Entering ScareState");
-            AgentSpeed =  brainPnj.Data.GuardChaseSpeed + 1;
+            AgentSpeed = brainPnj.Data.GuardChaseSpeed + 1;
+            if (brainPnj.HouseTransform != null) brainPnj.Move.MoveTo(brainPnj.HouseTransform.position);
         }
 
         public void UpdateState(BrainPnj brainPnj)
         {
-            if (brainPnj.Agent == null || !brainPnj.Agent.enabled || brainPnj.HouseTransform == null)
+            if (!brainPnj.Move.Ready || brainPnj.HouseTransform == null)
                 return;
 
-            brainPnj.Agent.SetDestination(brainPnj.HouseTransform.position);
+            brainPnj.Move.Track(brainPnj.HouseTransform.position);
 
-            if (!brainPnj.Agent.pathPending && brainPnj.Agent.remainingDistance <= brainPnj.Agent.stoppingDistance + 0.25f)
+            if (brainPnj.Move.Arrived(0.25f))
             {
                 brainPnj.gameObject.SetActive(false);
             }

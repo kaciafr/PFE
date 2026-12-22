@@ -496,10 +496,10 @@ MonoBehaviour:
   alerts:
   - type: 0
     clip: {fileID: 8300000, guid: 8c46add378ce8f64d8691863d8e320b9, type: 3}
-    volume: 0
+    volume: 1
   - type: 2
     clip: {fileID: 8300000, guid: 3a229c63184256a4e9da0304f49e7be6, type: 3}
-    volume: 0
+    volume: 1
   - type: 1
     clip: {fileID: 8300000, guid: 2e6cfa8193d3b0b42954b1892076332c, type: 3}
-    volume: 0
+    volume: 1

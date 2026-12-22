@@ -1,4 +1,5 @@
 using Goblfin.PnjSystem;
+using Goblfin.PnjSystem.Runtime;
 using UnityEngine;
 
 namespace Goblfin.Gameplay.Animation

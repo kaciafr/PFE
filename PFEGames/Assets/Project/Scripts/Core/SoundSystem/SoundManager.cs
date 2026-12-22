@@ -18,6 +18,7 @@ namespace Goblfin.SoundSystem
         [SerializeField] private AudioSource musicSource;
         [SerializeField] private AudioSource sfxSource;
         [SerializeField] private AudioSource alertSfxSource;
+        [SerializeField] private AudioSource dialogueSource;
 
 
         [Header(" Tous les SFX")]
@@ -33,6 +34,13 @@ namespace Goblfin.SoundSystem
         private Dictionary<MusicType, MusicItem> musicDict;
         private Dictionary<SoundAlertType, AlertState> alertSoundDict;
         
+        private float trackVolume = 1f;
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
         private void Awake()
         {
             if (Instance == null)
@@ -59,6 +67,7 @@ namespace Goblfin.SoundSystem
    
         public void PlaySFX(SoundType type , float volumeScale = 1f)
         {
+            if (sfxSource == null || soundDict == null) return;
             if (!soundDict.ContainsKey(type))
             {
                 Debug.LogWarning("Son pas trouvé : " + type);
@@ -71,6 +80,7 @@ namespace Goblfin.SoundSystem
 
             AudioClip clip = sound.clips[Random.Range(0, sound.clips.Length)];
 
+            if (clip == null) return;
             sfxSource.pitch = Random.Range(sound.minPitch, sound.maxPitch);
 
             sfxSource.PlayOneShot(clip, sound.volume * sfxVolume * masterVolume * volumeScale);
@@ -78,6 +88,7 @@ namespace Goblfin.SoundSystem
 
         public void PlayAlertSFX(SoundAlertType type, float volumeScale = 1f)
         {
+            if (alertSoundDict == null) return;
             if (!alertSoundDict.TryGetValue(type, out AlertState alert))
             {
                 Debug.LogWarning("Son d'alerte introuvable : " + type);
@@ -89,7 +100,7 @@ namespace Goblfin.SoundSystem
             alertSfxSource.Stop();
             alertSfxSource.clip = alert.clip;
             alertSfxSource.loop = false;
-            alertSfxSource.volume = Mathf.Clamp01(sfxVolume * masterVolume * volumeScale);
+            alertSfxSource.volume = Mathf.Clamp01(alert.volume * sfxVolume * masterVolume * volumeScale);
 
             alertSfxSource.Play();
         }
@@ -97,6 +108,7 @@ namespace Goblfin.SoundSystem
 
         public void PlayMusic(MusicType type)
         {
+            if (musicSource == null || musicDict == null) return;
             if (!musicDict.ContainsKey(type))
             {
                 Debug.LogWarning("Musique pas trouvée : " + type);
@@ -105,8 +117,14 @@ namespace Goblfin.SoundSystem
 
             MusicItem music = musicDict[type];
 
-            if (musicSource.clip == music.clip) return;
-
+            if (music.clip == null) return;
+            StopAllCoroutines();
+            trackVolume = music.volume;
+            if (musicSource.clip == music.clip && musicSource.isPlaying)
+            {
+                musicSource.volume = trackVolume * musicVolume * masterVolume;
+                return;
+            }
             musicSource.clip = music.clip;
             musicSource.volume = music.volume * musicVolume * masterVolume;
             musicSource.loop = true;
@@ -115,12 +133,18 @@ namespace Goblfin.SoundSystem
 
         public void PlayMusicWithFade(MusicType type, float fadeDuration = 1f)
         {
+            if (musicSource == null || musicDict == null) return;
             if (!musicDict.ContainsKey(type)) return;
 
             MusicItem music = musicDict[type];
 
-            if (musicSource.clip == music.clip) return;
-
+            if (music.clip == null) return;
+            if (fadeDuration <= 0f || musicSource.clip == music.clip)
+            {
+                PlayMusic(type);
+                return;
+            }
+            StopAllCoroutines();
             StartCoroutine(FadeMusic(music, fadeDuration));
         }
 
@@ -135,6 +159,8 @@ namespace Goblfin.SoundSystem
             }
 
             musicSource.Stop();
+            trackVolume = newMusic.volume;
+            musicSource.loop = true;
             musicSource.clip = newMusic.clip;
             musicSource.Play();
 
@@ -165,13 +191,13 @@ namespace Goblfin.SoundSystem
         public void SetMasterVolume(float value)
         {
             masterVolume = value;
-            musicSource.volume = musicVolume * masterVolume;
+            if (musicSource != null) musicSource.volume = trackVolume * musicVolume * masterVolume;
         }
 
         public void SetMusicVolume(float value)
         {
             musicVolume = value;
-            musicSource.volume = musicVolume * masterVolume;
+            if (musicSource != null) musicSource.volume = trackVolume * musicVolume * masterVolume;
         }
 
         public void SetSFXVolume(float value)
@@ -181,7 +207,8 @@ namespace Goblfin.SoundSystem
     
         public void StopMusic(float fadeDuration = 1f)
         {
-            StopAllCoroutines(); 
+            StopAllCoroutines();
+            if (musicSource == null) return;
 
             if (fadeDuration <= 0f)
             {
@@ -195,26 +222,37 @@ namespace Goblfin.SoundSystem
         
         public void StopSFX()
         {
+            if (sfxSource == null) return;
             sfxSource.Stop();
             sfxSource.clip = null;
         }
         
         public void PlayDialogueLoop(SoundType type)
         {
+            if (sfxSource == null || soundDict == null) return;
             if (!soundDict.ContainsKey(type)) return;
             SoundItem sound = soundDict[type];
             if (sound.clips == null || sound.clips.Length == 0) return;
             AudioClip clip = sound.clips[Random.Range(0, sound.clips.Length)];
-            sfxSource.clip   = clip;
-            sfxSource.loop   = true;
-            sfxSource.volume = sound.volume * sfxVolume * masterVolume;
-            sfxSource.Play();
+            if (clip == null) return;
+            if (dialogueSource == null || dialogueSource == sfxSource)
+            {
+                dialogueSource = sfxSource.gameObject.AddComponent<AudioSource>();
+                dialogueSource.playOnAwake = false;
+                dialogueSource.outputAudioMixerGroup = sfxSource.outputAudioMixerGroup;
+                dialogueSource.spatialBlend = sfxSource.spatialBlend;
+            }
+            dialogueSource.clip = clip;
+            dialogueSource.loop = true;
+            dialogueSource.volume = sound.volume * sfxVolume * masterVolume;
+            dialogueSource.Play();
         }
 
         public void StopDialogueLoop()
         {
-            sfxSource.loop = false;
-            sfxSource.Stop();
+            if (dialogueSource == null) return;
+            dialogueSource.Stop();
+            dialogueSource.clip = null;
         }
     }
 }

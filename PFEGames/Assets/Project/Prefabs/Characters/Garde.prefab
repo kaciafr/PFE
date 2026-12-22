@@ -2536,7 +2536,7 @@ MonoBehaviour:
   - {fileID: 0}
   <Animator>k__BackingField: {fileID: 1832180271137414552}
   <IsAlertedBySound>k__BackingField: 0
-  <Data>k__BackingField: {fileID: 0}
+  <Data>k__BackingField: {fileID: 11400000, guid: 80c0527e2d3db7b459984153ae78907e, type: 2}
   lootPrefab: {fileID: 0}
   equipementDespauwn: {fileID: 0}
   thinkInterval: 0.2
@@ -2629,7 +2629,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Core::Runtime.Project.Scripts.Core.ProblemeAttraction
   scanInterval: 0.25
-  handledTypes: 0000000001000000i
+  handledTypes: 00000000
 --- !u!114 &7274633667537882091
 MonoBehaviour:
   m_ObjectHideFlags: 0

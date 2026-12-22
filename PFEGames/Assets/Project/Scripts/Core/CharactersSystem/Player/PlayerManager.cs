@@ -6,6 +6,7 @@ using Goblfin.CharactersSystem.Player.Interface;
 using Goblfin.CharactersSystem.Player.States;
 using Goblfin.Player.Component;
 using Goblfin.PnjSystem;
+using Goblfin.PnjSystem.Runtime.PlayerSound;
 using UnityEngine;
 
 namespace Goblfin.Player
